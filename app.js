@@ -1090,3 +1090,30 @@ document.getElementById("btn-force-update").addEventListener("click", async () =
   }
   window.location.reload();
 });
+
+// 1. Eliminar frases con referencias fotográficas o créditos
+const PHOTO_RX = /(créditos:|crédito:|fotografiada|fotografiado|fotografía|fotografías|ilustración|cortesía de|imagen de|foto de)/i;
+
+for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
+  if (PHOTO_RX.test(ALL_QUIZ_POOL[i].q) || PHOTO_RX.test(ALL_QUIZ_POOL[i].info || "")) {
+    ALL_QUIZ_POOL.splice(i, 1);
+  }
+}
+
+// 2. Sincronizar etiqueta y contadores de Repasar tras cada respuesta
+const _syncAfterRecord = recordResult;
+recordResult = function(key, isCorrect, customPts = null) {
+  _syncAfterRecord(key, isCorrect, customPts);
+  updateMasteryCounts();
+  const badge = document.getElementById("quiz-badge");
+  if (badge) {
+    const diff = getDifficulty(key);
+    const labels = { new: "Nueva", easy: "Fácil", hard: "Difícil", "very-hard": "Muy difícil" };
+    badge.className = `badge ${diff}`;
+    badge.textContent = labels[diff];
+  }
+};
+
+document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+updateMasteryCounts();
+renderQuiz();

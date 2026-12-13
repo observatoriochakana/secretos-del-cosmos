@@ -1333,6 +1333,7 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
+// Bloque definitivo: Botón Escuchar en Diccionario + Motor de voz sin auto-interrupción
 function speakTextMobileSafe(rawText) {
   if (!("speechSynthesis" in window)) {
     showBonusToast("Este navegador no soporta lectura en voz alta");
@@ -1340,7 +1341,6 @@ function speakTextMobileSafe(rawText) {
   }
   const synth = window.speechSynthesis;
   const cleanText = rawText.replace(/[*#—–]/g, " ").replace(/°C/g, " grados Celsius").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim();
-
   const launch = () => {
     const u = new SpeechSynthesisUtterance(cleanText);
     window._currentUtterance = u;
@@ -1355,11 +1355,22 @@ function speakTextMobileSafe(rawText) {
     };
     synth.speak(u);
   };
-
-  if (synth.speaking || synth.pending) {
-    synth.cancel();
-    setTimeout(launch, 120);
-  } else {
-    launch();
-  }
+  if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(launch, 120); }
+  else { launch(); }
 }
+
+renderDictionary = function() {
+  const listEl = document.getElementById("dict-list");
+  if (!listEl) return;
+  const term = document.getElementById("dict-search").value.toLowerCase().trim();
+  const sel = dictCategorySelect.value;
+  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+  document.getElementById("dict-count").textContent = filtered.length;
+  const grouped = {};
+  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+};
+
+document.getElementById("btn-speak").onclick = () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (it) speakTextMobileSafe(`${it.title}. ${it.body}`); };
+document.getElementById("dict-list").onclick = e => { const b = e.target.closest(".dict-speak-btn"); if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak)); };
+renderDictionary();

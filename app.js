@@ -797,3 +797,28 @@ window.startChallenge = function(id) {
   ALL_QUIZ_POOL.length = 0;
   ALL_QUIZ_POOL.push(...origPool);
 };
+
+// Asignar automáticamente Bloque Temático (1 al 10) a TODAS las preguntas de libros y diccionario
+const BLOCK_KEYWORDS = [
+  { id: 7, rx: /cohete|sonda|nave|astronauta|nasa|apolo|voyager|hubble|webb|telescopio|estación espacial|satélite|misión|rover/i },
+  { id: 3, rx: /agujero negro|relatividad|einstein|horizonte de sucesos|singularidad|espacio-tiempo|ondas gravitacionales|hawking/i },
+  { id: 5, rx: /exoplaneta|tránsito|zona habitable|supertierra|júpiter caliente|trappist/i },
+  { id: 6, rx: /vida|extraterrestre|extremófilo|biofirma|seti|drake|orgánic|civilización/i },
+  { id: 10, rx: /mito|paradoja|olbers|fermi|astrología|tierra plana|creencia/i },
+  { id: 9, rx: /constelación|cielo nocturno|cenit|hemisferio|magnitud|binoculares|estrella polar|asterismo/i },
+  { id: 8, rx: /tierra|atmósfera|aurora|campo magnético|marea|eclipse|equinoccio|solsticio|estaciones/i },
+  { id: 2, rx: /estrella|supernova|enana|gigante roja|púlsar|magnetar|fusión nuclear|nebulosa|espectro/i },
+  { id: 4, rx: /galaxia|vía láctea|andrómeda|big bang|universo|cosmos|expansión|materia oscura|energía oscura|cuásar/i },
+  { id: 1, rx: /mercurio|venus|marte|júpiter|saturno|urano|neptuno|plutón|asteroide|cometa|luna|sol|órbita|planeta/i }
+];
+
+ALL_QUIZ_POOL.forEach((item, idx) => {
+  if (!item.block) {
+    const text = (item.q + " " + item.info).toLowerCase();
+    const match = BLOCK_KEYWORDS.find(bk => bk.rx.test(text));
+    item.block = match ? match.id : (idx % 10) + 1;
+  }
+  if (!item.level) item.level = "easy";
+});
+
+renderQuiz();

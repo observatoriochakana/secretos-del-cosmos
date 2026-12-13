@@ -1333,88 +1333,16 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-// Motor de voz nativo offline 100% compatible con Android Chrome, Safari iOS y PC
-function speakTextMobileSafe(rawText) {
-  if (!("speechSynthesis" in window)) {
-    showBonusToast("Este navegador no soporta lectura en voz alta");
-    return;
-  }
-
-  // 1. Desbloquear el canal de audio multimedia del teléfono en el toque del usuario
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) {
-      const ctx = new AudioCtx();
-      if (ctx.state === "suspended") ctx.resume();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      gain.gain.value = 0.0001;
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(0); osc.stop(0.02);
-    }
-  } catch (e) {}
-
-  const synth = window.speechSynthesis;
-  const cleanText = rawText
-    .replace(/[*#—–]/g, " ")
-    .replace(/°C/g, " grados Celsius")
-    .replace(/\n+/g, ". ")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-
-  // 2. Usar voz nativa local del sistema (sin forzar voces de red que fallan en Android)
-  const u = new SpeechSynthesisUtterance(cleanText);
-  window._currentUtterance = u;
-  u.lang = "es-ES";
-  u.rate = 0.95;
-  u.pitch = 1.0;
-  u.volume = 1.0;
-
-  let started = false;
-  u.onstart = () => {
-    started = true;
-    showBonusToast("Leyendo en voz alta...");
-  };
-  u.onerror = (ev) => {
-    if (!started) {
-      showBonusToast("Activa 'Servicios de voz de Google' en Ajustes > Accesibilidad > Texto a voz");
-    }
-  };
-
-  if (synth.speaking) synth.cancel();
-  synth.resume();
-  synth.speak(u);
-}
-
-document.getElementById("btn-speak").onclick = () => {
-  const it = STATE.filteredSecrets[STATE.currentIndex];
-  if (it) speakTextMobileSafe(`${it.title}. ${it.body}`);
-};
-
-document.getElementById("dict-list").onclick = e => {
-  const b = e.target.closest(".dict-speak-btn");
-  if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
-};
-
-// Motor de voz directo igual que Kimün App (con stopPropagation para evitar bloqueo táctil en móviles)
 function hablarTexto(texto) {
-  if (!STATE.soundOn) return;
-  if (!("speechSynthesis" in window) || !texto) return;
-
+  if (!STATE.soundOn || !("speechSynthesis" in window) || !texto) return;
   const limpio = texto.replace(/[*#—–]/g, " ").replace(/°C/g, " grados Celsius").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim();
   window.speechSynthesis.cancel();
-
   const voces = window.speechSynthesis.getVoices();
-  const vozEspanol =
-    voces.find((v) => v.lang === "es-CL") ||
-    voces.find((v) => v.lang.startsWith("es"));
-
+  const vozEspanol = voces.find(v => v.lang === "es-CL") || voces.find(v => v.lang.startsWith("es"));
   const utterance = new SpeechSynthesisUtterance(limpio);
   if (vozEspanol) utterance.voice = vozEspanol;
   utterance.lang = "es-CL";
   utterance.rate = 0.92;
-  utterance.pitch = 1.0;
-
   window.speechSynthesis.speak(utterance);
 }
 
@@ -1430,6 +1358,7 @@ renderDictionary = function() {
   listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" onclick="event.stopPropagation(); hablarTexto(decodeURIComponent('${encodeURIComponent(d.term + '. ' + d.def)}'))">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
 };
 
+document.getElementById("dict-list").onclick = null;
 document.getElementById("btn-speak").onclick = (e) => {
   e.stopPropagation();
   const it = STATE.filteredSecrets[STATE.currentIndex];

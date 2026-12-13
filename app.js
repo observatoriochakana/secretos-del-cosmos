@@ -556,14 +556,15 @@ btnNextQuizEl.onclick = () => { STATE.quizIndex++; renderQuiz(); };
 
 renderQuiz();
 
-// Reconstruir preguntas de Verdadero o Falso con frases 100 % completas y naturales
+// Reconstruir Verdadero o Falso usando siempre oraciones científicas completas
 ALL_QUIZ_POOL.forEach(item => {
   if (item.type !== "tf") return;
   const id = Number(item.key.replace("sv_", ""));
   const s = SECRETS.find(x => x.id === id);
   if (!s) return;
   const isTrue = id % 2 === 0;
-  let statement = s.title;
+  const firstBodySentence = (s.body.split("\n")[0] || "").trim();
+  let statement = (s.title.length < 48 && firstBodySentence.length > 25) ? firstBodySentence : s.title;
   if (!isTrue) {
     const swaps = [
       [/\bMercurio\b/, "Neptuno"], [/\bVenus\b/, "Urano"], [/\bMarte\b/, "Saturno"],
@@ -578,7 +579,7 @@ ALL_QUIZ_POOL.forEach(item => {
     if (!changed) {
       const mNum = statement.match(/\b(\d+)\b/);
       if (mNum) statement = statement.replace(mNum[1], String(Number(mNum[1]) + 17));
-      else statement = "La ciencia ha demostrado que es completamente falso que " + statement.charAt(0).toLowerCase() + statement.slice(1);
+      else statement = "Es científicamente falso que " + statement.charAt(0).toLowerCase() + statement.slice(1);
     }
   }
   item.q = `Verdadero o Falso: "${statement}"`;

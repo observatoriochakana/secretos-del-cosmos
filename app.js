@@ -1,13 +1,45 @@
 const STATE = {
   xp: Number(localStorage.getItem("cosmos_xp") || 0),
   learned: JSON.parse(localStorage.getItem("cosmos_learned") || "[]"),
+  favs: JSON.parse(localStorage.getItem("cosmos_favs") || "[]"),
   mastery: JSON.parse(localStorage.getItem("cosmos_mastery") || "{}"),
+  vuScore: Number(localStorage.getItem("cosmos_vu_score") || 0),
+  soundOn: localStorage.getItem("cosmos_sound") !== "off",
+  nightVision: localStorage.getItem("cosmos_night") === "on",
+  streak: Number(localStorage.getItem("cosmos_streak") || 1),
   currentIndex: 0,
   orderMode: "sequential",
   filteredSecrets: [...SECRETS],
   quizIndex: 0,
   challengeTimer: null
 };
+
+(function checkDailyStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  const last = localStorage.getItem("cosmos_last_day");
+  if (last && last !== today) {
+    const diffDays = Math.round((new Date(today) - new Date(last)) / 86400000);
+    STATE.streak = diffDays === 1 ? STATE.streak + 1 : 1;
+  }
+  localStorage.setItem("cosmos_last_day", today);
+  localStorage.setItem("cosmos_streak", STATE.streak);
+})();
+
+function playTone(type) {
+  if (!STATE.soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type === "ok" ? "sine" : "triangle";
+    osc.frequency.setValueAtTime(type === "ok" ? 520 : 220, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(type === "ok" ? 780 : 140, ctx.currentTime + 0.16);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+    osc.start(); osc.stop(ctx.currentTime + 0.18);
+  } catch (e) {}
+}
 
 function getDifficulty(key) {
   const rec = STATE.mastery[key];
@@ -23,42 +55,62 @@ function recordResult(key, isCorrect) {
   if (isCorrect) {
     STATE.mastery[key].right++;
     if (STATE.mastery[key].wrong > 0 && STATE.mastery[key].right >= 2) STATE.mastery[key].wrong--;
+    playTone("ok");
   } else {
     STATE.mastery[key].wrong++;
+    playTone("err");
   }
+  updateVuMeter(isCorrect ? 25 : -20);
   saveState();
+}
+
+function updateVuMeter(delta = 0) {
+  STATE.vuScore = Math.max(0, Math.min(1000, STATE.vuScore + delta));
+  localStorage.setItem("cosmos_vu_score", STATE.vuScore);
+  const ranks = [
+    { min: 0, label: "Nivel 1: Observador Nocturno" },
+    { min: 150, label: "Nivel 2: Aficionado Estelar" },
+    { min: 350, label: "Nivel 3: Explorador Orbital" },
+    { min: 650, label: "Nivel 4: Astrofísico" },
+    { min: 900, label: "Nivel 5: Maestro del Cosmos" }
+  ];
+  const rank = [...ranks].reverse().find(r => STATE.vuScore >= r.min) || ranks[0];
+  document.getElementById("vu-rank-title").textContent = rank.label;
+  document.getElementById("vu-score-label").textContent = `${STATE.vuScore} / 1000 PTS`;
+  const activeLeds = Math.round((STATE.vuScore / 1000) * 100);
+  document.getElementById("vu-meter-bar").innerHTML = Array.from({ length: 100 }, (_, i) => {
+    if (i >= activeLeds) return `<span class="vu-led"></span>`;
+    const cls = i < 50 ? "on-green" : i < 75 ? "on-yellow" : i < 90 ? "on-orange" : "on-peak";
+    return `<span class="vu-led ${cls}"></span>`;
+  }).join("");
 }
 
 function saveState() {
   localStorage.setItem("cosmos_xp", STATE.xp);
   localStorage.setItem("cosmos_learned", JSON.stringify(STATE.learned));
+  localStorage.setItem("cosmos_favs", JSON.stringify(STATE.favs));
   localStorage.setItem("cosmos_mastery", JSON.stringify(STATE.mastery));
+  document.getElementById("streak-display").textContent = `${STATE.streak}d`;
   document.getElementById("xp-display").textContent = `${STATE.xp} XP`;
-  document.getElementById("learned-display").textContent = `${STATE.learned.length}/1000`;
+  document.getElementById("learned-display").textContent = `${STATE.learned.length}/${SECRETS.length}`;
   updateMasteryCounts();
+  renderMedals();
 }
 
-function updateMasteryCounts() {
-  const cCounts = { easy: 0, hard: 0, "very-hard": 0 };
-  SECRETS.forEach(s => {
-    const d = STATE.learned.includes(s.id) && getDifficulty(`s_${s.id}`) === "new" ? "easy" : getDifficulty(`s_${s.id}`);
-    if (cCounts[d] !== undefined) cCounts[d]++;
-  });
-  const cm = document.getElementById("card-mastery-filter");
-  cm.options[1].textContent = `Aprendidas / Fáciles (${cCounts.easy})`;
-  cm.options[2].textContent = `Difíciles (${cCounts.hard})`;
-  cm.options[3].textContent = `Muy difíciles (${cCounts["very-hard"]})`;
+if (STATE.nightVision) document.body.classList.add("night-vision");
+document.getElementById("btn-night-vision").addEventListener("click", () => {
+  STATE.nightVision = !STATE.nightVision;
+  document.body.classList.toggle("night-vision", STATE.nightVision);
+  localStorage.setItem("cosmos_night", STATE.nightVision ? "on" : "off");
+});
 
-  const qCounts = { easy: 0, hard: 0, "very-hard": 0 };
-  QUIZ_QUESTIONS.forEach((_, idx) => {
-    const d = getDifficulty(`q_${idx}`);
-    if (qCounts[d] !== undefined) qCounts[d]++;
-  });
-  const qm = document.getElementById("quiz-mastery-filter");
-  qm.options[1].textContent = `Fáciles (${qCounts.easy})`;
-  qm.options[2].textContent = `Difíciles (${qCounts.hard})`;
-  qm.options[3].textContent = `Muy difíciles (${qCounts["very-hard"]})`;
-}
+const btnSound = document.getElementById("btn-sound-toggle");
+btnSound.textContent = STATE.soundOn ? "Sonido: ON" : "Sonido: OFF";
+btnSound.addEventListener("click", () => {
+  STATE.soundOn = !STATE.soundOn;
+  btnSound.textContent = STATE.soundOn ? "Sonido: ON" : "Sonido: OFF";
+  localStorage.setItem("cosmos_sound", STATE.soundOn ? "on" : "off");
+});
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -69,22 +121,48 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
+(function initDailyBanner() {
+  if (!SECRETS.length) return;
+  const dayNum = Math.floor(Date.now() / 86400000);
+  const daily = SECRETS[dayNum % SECRETS.length];
+  const banner = document.getElementById("daily-secret-banner");
+  banner.innerHTML = `<div><strong>Secreto del Día (#${daily.id}):</strong> ${daily.title}</div><button class="btn-secondary" id="btn-open-daily">Ver</button>`;
+  document.getElementById("btn-open-daily").addEventListener("click", () => {
+    document.getElementById("block-filter").value = "all";
+    document.getElementById("card-mastery-filter").value = "all";
+    document.getElementById("card-search").value = "";
+    applyCardFilters();
+    const idx = STATE.filteredSecrets.findIndex(s => s.id === daily.id);
+    if (idx >= 0) { STATE.currentIndex = idx; renderCard(); }
+  });
+})();
+
 const blockSelect = document.getElementById("block-filter");
-BLOCKS.forEach(b => {
-  const opt = document.createElement("option");
-  opt.value = b.id;
-  opt.textContent = `Bloque ${b.id}: ${b.name} (${b.range[0]}-${b.range[1]})`;
-  blockSelect.appendChild(opt);
-});
+BLOCKS.forEach(b => { const opt = document.createElement("option"); opt.value = b.id; opt.textContent = `Bloque ${b.id}: ${b.name} (${b.range[0]}-${b.range[1]})`; blockSelect.appendChild(opt); });
+
+function updateMasteryCounts() {
+  const c = { fav: STATE.favs.length, easy: 0, hard: 0, "very-hard": 0 };
+  SECRETS.forEach(s => {
+    const d = STATE.learned.includes(s.id) && getDifficulty(`s_${s.id}`) === "new" ? "easy" : getDifficulty(`s_${s.id}`);
+    if (c[d] !== undefined) c[d]++;
+  });
+  const cm = document.getElementById("card-mastery-filter");
+  cm.options[1].textContent = `Favoritas (${c.fav})`;
+  cm.options[2].textContent = `Aprendidas / Fáciles (${c.easy})`;
+  cm.options[3].textContent = `Difíciles (${c.hard})`;
+  cm.options[4].textContent = `Muy difíciles (${c["very-hard"]})`;
+}
 
 function applyCardFilters() {
   const bVal = blockSelect.value;
   const mVal = document.getElementById("card-mastery-filter").value;
+  const q = document.getElementById("card-search").value.toLowerCase().trim();
   STATE.filteredSecrets = SECRETS.filter(s => {
     const okBlock = bVal === "all" || s.block === Number(bVal);
     const diff = STATE.learned.includes(s.id) && getDifficulty(`s_${s.id}`) === "new" ? "easy" : getDifficulty(`s_${s.id}`);
-    const okDiff = mVal === "all" || diff === mVal;
-    return okBlock && okDiff;
+    const okDiff = mVal === "all" || (mVal === "fav" ? STATE.favs.includes(s.id) : diff === mVal);
+    const okSearch = !q || String(s.id) === q || s.title.toLowerCase().includes(q) || s.body.toLowerCase().includes(q);
+    return okBlock && okDiff && okSearch;
   }).sort((a, b) => a.id - b.id);
   STATE.currentIndex = 0;
   renderCard();
@@ -92,23 +170,20 @@ function applyCardFilters() {
 
 blockSelect.addEventListener("change", applyCardFilters);
 document.getElementById("card-mastery-filter").addEventListener("change", applyCardFilters);
+document.getElementById("card-search").addEventListener("input", applyCardFilters);
 
 const btnOrder = document.getElementById("btn-order-card");
 const btnRandom = document.getElementById("btn-random-card");
 btnOrder.addEventListener("click", () => { STATE.orderMode = "sequential"; btnOrder.classList.add("active-mode"); btnRandom.classList.remove("active-mode"); applyCardFilters(); });
-btnRandom.addEventListener("click", () => {
-  STATE.orderMode = "random"; btnRandom.classList.add("active-mode"); btnOrder.classList.remove("active-mode");
-  if (STATE.filteredSecrets.length > 1) { STATE.currentIndex = Math.floor(Math.random() * STATE.filteredSecrets.length); }
-  renderCard();
-});
+btnRandom.addEventListener("click", () => { STATE.orderMode = "random"; btnRandom.classList.add("active-mode"); btnOrder.classList.remove("active-mode"); if (STATE.filteredSecrets.length > 1) STATE.currentIndex = Math.floor(Math.random() * STATE.filteredSecrets.length); renderCard(); });
 
 function renderCard() {
   const list = STATE.filteredSecrets;
   const badge = document.getElementById("card-mastery-badge");
   if (!list.length) {
     document.getElementById("card-number").textContent = "0 resultados";
-    document.getElementById("card-title").textContent = "No hay tarjetas en esta categoría";
-    document.getElementById("card-body").textContent = "Cambia el filtro superior para ver más secretos.";
+    document.getElementById("card-title").textContent = "No hay tarjetas con ese filtro";
+    document.getElementById("card-body").textContent = "Prueba limpiando el buscador o cambiando la categoría.";
     badge.className = "badge"; badge.textContent = "-";
     return;
   }
@@ -121,42 +196,48 @@ function renderCard() {
   document.getElementById("card-category").textContent = blockObj ? blockObj.name : "";
   document.getElementById("card-title").textContent = item.title;
   document.getElementById("card-body").textContent = item.body;
+  document.getElementById("btn-fav").textContent = STATE.favs.includes(item.id) ? "En Favoritos" : "Favorito";
   document.getElementById("btn-mark-learned").textContent = STATE.learned.includes(item.id) ? "Aprendido (+10 XP)" : "Marcar aprendido";
 }
 
 document.getElementById("btn-prev").addEventListener("click", () => { if (STATE.filteredSecrets.length) { STATE.currentIndex = (STATE.currentIndex - 1 + STATE.filteredSecrets.length) % STATE.filteredSecrets.length; renderCard(); } });
-document.getElementById("btn-next").addEventListener("click", () => {
-  if (!STATE.filteredSecrets.length) return;
-  STATE.currentIndex = STATE.orderMode === "random" && STATE.filteredSecrets.length > 1 ? Math.floor(Math.random() * STATE.filteredSecrets.length) : (STATE.currentIndex + 1) % STATE.filteredSecrets.length;
-  renderCard();
+document.getElementById("btn-next").addEventListener("click", () => { if (!STATE.filteredSecrets.length) return; STATE.currentIndex = STATE.orderMode === "random" && STATE.filteredSecrets.length > 1 ? Math.floor(Math.random() * STATE.filteredSecrets.length) : (STATE.currentIndex + 1) % STATE.filteredSecrets.length; renderCard(); });
+document.getElementById("btn-fav").addEventListener("click", () => {
+  const item = STATE.filteredSecrets[STATE.currentIndex]; if (!item) return;
+  if (STATE.favs.includes(item.id)) STATE.favs = STATE.favs.filter(id => id !== item.id);
+  else STATE.favs.push(item.id);
+  saveState(); renderCard();
+});
+document.getElementById("btn-share").addEventListener("click", () => {
+  const item = STATE.filteredSecrets[STATE.currentIndex]; if (!item) return;
+  navigator.clipboard.writeText(`${item.title}\n\n${item.body}\n\n— 1.000 Secretos del Cosmos`).catch(() => {});
+  const btn = document.getElementById("btn-share"); btn.textContent = "Copiado"; setTimeout(() => btn.textContent = "Copiar", 1200);
 });
 document.getElementById("btn-mark-learned").addEventListener("click", () => {
   const item = STATE.filteredSecrets[STATE.currentIndex];
   if (item && !STATE.learned.includes(item.id)) { STATE.learned.push(item.id); STATE.xp += 10; recordResult(`s_${item.id}`, true); renderCard(); }
 });
 
-function getFilteredQuiz() {
-  const f = document.getElementById("quiz-mastery-filter").value;
-  return QUIZ_QUESTIONS.map((q, idx) => ({ ...q, qIdx: idx })).filter(item => f === "all" || getDifficulty(`q_${item.qIdx}`) === f);
-}
+const ALL_QUIZ_POOL = [
+  ...QUIZ_QUESTIONS.map((q, i) => ({ ...q, key: `q_${i}` })),
+  ...DICTIONARY.map((d, i) => {
+    const others = DICTIONARY.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 2);
+    const opts = [d.term, ...others.map(o => o.term)].sort(() => Math.random() - 0.5);
+    return { q: `¿Qué concepto astronómico corresponde a: "${d.def}"?`, options: opts, answer: opts.indexOf(d.term), info: `${d.term}: ${d.def}`, key: `dq_${i}` };
+  })
+];
+document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
 
 function renderQuiz() {
-  const list = getFilteredQuiz();
+  const f = document.getElementById("quiz-mastery-filter").value;
+  const list = ALL_QUIZ_POOL.filter(item => f === "all" || getDifficulty(item.key) === f);
   const badge = document.getElementById("quiz-badge");
-  document.getElementById("quiz-total").textContent = list.length;
-  if (!list.length) {
-    document.getElementById("quiz-index").textContent = "0";
-    document.getElementById("quiz-question").textContent = "No hay preguntas en esta categoría aún.";
-    document.getElementById("quiz-options").innerHTML = "";
-    document.getElementById("quiz-feedback").textContent = "";
-    badge.className = "badge"; badge.textContent = "-";
-    return;
-  }
+  if (!list.length) { document.getElementById("quiz-question").textContent = "No hay preguntas en esta categoría aún."; document.getElementById("quiz-options").innerHTML = ""; badge.textContent = "-"; return; }
   const qObj = list[STATE.quizIndex % list.length];
-  const diff = getDifficulty(`q_${qObj.qIdx}`);
+  const diff = getDifficulty(qObj.key);
   const labels = { new: "Nueva", easy: "Fácil", hard: "Difícil", "very-hard": "Muy difícil" };
   badge.className = `badge ${diff}`; badge.textContent = labels[diff];
-  document.getElementById("quiz-index").textContent = (STATE.quizIndex % list.length) + 1;
+  document.getElementById("quiz-index").textContent = `${(STATE.quizIndex % list.length) + 1} / ${list.length}`;
   document.getElementById("quiz-question").textContent = qObj.q;
   document.getElementById("quiz-feedback").textContent = "";
   document.getElementById("btn-next-question").classList.add("hidden");
@@ -166,116 +247,80 @@ function renderQuiz() {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#quiz-options .option-btn").forEach(b => b.disabled = true);
       const fb = document.getElementById("quiz-feedback");
-      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+20 XP). ${qObj.info}`; STATE.xp += 20; recordResult(`q_${qObj.qIdx}`, true); }
-      else { btn.classList.add("wrong"); document.querySelectorAll("#quiz-options .option-btn")[qObj.answer].classList.add("correct"); fb.textContent = `Incorrecto. ${qObj.info}`; recordResult(`q_${qObj.qIdx}`, false); }
+      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+20 XP). ${qObj.info}`; STATE.xp += 20; recordResult(qObj.key, true); }
+      else { btn.classList.add("wrong"); document.querySelectorAll("#quiz-options .option-btn")[qObj.answer].classList.add("correct"); fb.textContent = `Incorrecto. ${qObj.info}`; recordResult(qObj.key, false); }
       document.getElementById("btn-next-question").classList.remove("hidden");
     });
     opts.appendChild(btn);
   });
 }
-
 document.getElementById("quiz-mastery-filter").addEventListener("change", () => { STATE.quizIndex = 0; renderQuiz(); });
 document.getElementById("btn-next-question").addEventListener("click", () => { STATE.quizIndex++; renderQuiz(); });
 
 const dictCategorySelect = document.getElementById("dict-category-filter");
 [...new Set(DICTIONARY.map(d => d.theme))].forEach(theme => { const opt = document.createElement("option"); opt.value = theme; opt.textContent = theme; dictCategorySelect.appendChild(opt); });
-
 function renderDictionary() {
   const listEl = document.getElementById("dict-list");
   const term = document.getElementById("dict-search").value.toLowerCase().trim();
   const sel = dictCategorySelect.value;
   const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
   document.getElementById("dict-count").textContent = filtered.length;
-  const grouped = {};
-  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  const grouped = {}; filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
   listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><h4>${d.term}</h4><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
 }
-
 document.getElementById("dict-search").addEventListener("input", renderDictionary);
 dictCategorySelect.addEventListener("change", renderDictionary);
 
 function renderChallenges() {
   document.getElementById("challenges-list").innerHTML = CHALLENGES.map(c => `<div class="challenge-card"><div><h3>${c.title}</h3><p>${c.desc}</p></div><button class="btn-primary" onclick="startChallenge('${c.id}')">Iniciar (+${c.xp} XP)</button></div>`).join("");
 }
-
 window.startChallenge = function(id) {
   if (STATE.challengeTimer) clearInterval(STATE.challengeTimer);
-  const arena = document.getElementById("challenge-arena");
-  const ch = CHALLENGES.find(c => c.id === id);
-  const showErr = document.getElementById("chk-show-answer").checked;
+  const arena = document.getElementById("challenge-arena"), ch = CHALLENGES.find(c => c.id === id), showErr = document.getElementById("chk-show-answer").checked;
   arena.classList.remove("hidden");
   let seconds = 60, score = 0, step = 0, paused = false;
-  const pool = QUIZ_QUESTIONS.map((q, idx) => ({ ...q, qIdx: idx })).sort(() => Math.random() - 0.5);
-  STATE.challengeTimer = setInterval(() => {
-    if (paused) return;
-    seconds--;
-    const tEl = document.getElementById("ch-timer");
-    if (tEl) tEl.textContent = `${seconds}s`;
-    if (seconds <= 0) { clearInterval(STATE.challengeTimer); finishChallenge(); }
-  }, 1000);
+  const pool = [...ALL_QUIZ_POOL].sort(() => Math.random() - 0.5);
+  STATE.challengeTimer = setInterval(() => { if (paused) return; seconds--; const t = document.getElementById("ch-timer"); if (t) t.textContent = `${seconds}s`; if (seconds <= 0) { clearInterval(STATE.challengeTimer); finishChallenge(); } }, 1000);
   function renderStep() {
-    paused = false;
-    const q = pool[step % pool.length];
+    paused = false; const q = pool[step % pool.length];
     arena.innerHTML = `<div class="card-meta"><span>${ch.title} (${step + 1}/5)</span><span id="ch-timer">${seconds}s</span></div><h3>${q.q}</h3><div class="options-grid">${q.options.map((o, i) => `<button class="option-btn" data-i="${i}">${o}</button>`).join("")}</div><p id="ch-feedback" class="feedback hidden"></p><button id="ch-next" class="btn-primary hidden">Siguiente</button>`;
     const btns = arena.querySelectorAll(".option-btn");
     btns.forEach(b => b.addEventListener("click", () => {
-      btns.forEach(x => x.disabled = true);
-      const ok = Number(b.dataset.i) === q.answer;
-      recordResult(`q_${q.qIdx}`, ok);
+      btns.forEach(x => x.disabled = true); const ok = Number(b.dataset.i) === q.answer; recordResult(q.key, ok);
       if (ok) { score++; b.classList.add("correct"); setTimeout(nextStep, 350); }
-      else {
-        b.classList.add("wrong");
-        if (showErr) { paused = true; btns[q.answer].classList.add("correct"); const fb = document.getElementById("ch-feedback"); fb.textContent = `Correcta: ${q.options[q.answer]}. ${q.info}`; fb.classList.remove("hidden"); const nx = document.getElementById("ch-next"); nx.classList.remove("hidden"); nx.addEventListener("click", nextStep); }
-        else setTimeout(nextStep, 350);
-      }
+      else { b.classList.add("wrong"); if (showErr) { paused = true; btns[q.answer].classList.add("correct"); const fb = document.getElementById("ch-feedback"); fb.textContent = `Correcta: ${q.options[q.answer]}. ${q.info}`; fb.classList.remove("hidden"); const nx = document.getElementById("ch-next"); nx.classList.remove("hidden"); nx.addEventListener("click", nextStep); } else setTimeout(nextStep, 350); }
     }));
   }
   function nextStep() { step++; if (step >= 5) { clearInterval(STATE.challengeTimer); finishChallenge(); } else renderStep(); }
-  function finishChallenge() {
-    const earned = score >= 3 ? ch.xp : score * 15; STATE.xp += earned; saveState();
-    arena.innerHTML = `<h3>Reto finalizado</h3><p style="margin:0.5rem 0">Aciertos: ${score}/5 (+${earned} XP)</p><div class="arena-actions"><button class="btn-primary" onclick="startChallenge('${id}')">Nuevo Reto</button><button class="btn-secondary" onclick="document.getElementById('challenge-arena').classList.add('hidden')">Cerrar</button></div>`;
-  }
+  function finishChallenge() { const earned = score >= 3 ? ch.xp : score * 15; STATE.xp += earned; saveState(); arena.innerHTML = `<h3>Reto finalizado</h3><p style="margin:0.5rem 0">Aciertos: ${score}/5 (+${earned} XP)</p><div class="arena-actions"><button class="btn-primary" onclick="startChallenge('${id}')">Nuevo Reto</button><button class="btn-secondary" onclick="document.getElementById('challenge-arena').classList.add('hidden')">Cerrar</button></div>`; }
   renderStep();
 };
 
-document.getElementById("btn-reset-progress").addEventListener("click", () => { STATE.xp = 0; STATE.learned = []; STATE.mastery = {}; saveState(); applyCardFilters(); renderQuiz(); });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-saveState(); renderCard(); renderQuiz(); renderDictionary(); renderChallenges();
-
-let VU_SCORE = Number(localStorage.getItem("cosmos_vu_score") || 0);
-
-function updateVuMeter(delta = 0) {
-  VU_SCORE = Math.max(0, Math.min(1000, VU_SCORE + delta));
-  localStorage.setItem("cosmos_vu_score", VU_SCORE);
-  const ranks = [
-    { min: 0, label: "Nivel 1: Observador Nocturno" },
-    { min: 150, label: "Nivel 2: Aficionado Estelar" },
-    { min: 350, label: "Nivel 3: Explorador Orbital" },
-    { min: 650, label: "Nivel 4: Astrofísico" },
-    { min: 900, label: "Nivel 5: Maestro del Cosmos" }
+function renderMedals() {
+  const medals = [
+    { title: "Primer Paso Cósmico", desc: "Aprende tu primer secreto astronómico.", ok: STATE.learned.length >= 1 },
+    { title: "Explorador de 100 Secretos", desc: "Domina 100 tarjetas del universo.", ok: STATE.learned.length >= 100 },
+    { title: "Conquistador del Cosmos", desc: "Completa los 1.000 secretos del libro.", ok: STATE.learned.length >= 1000 },
+    { title: "Coleccionista Estelar", desc: "Guarda al menos 10 tarjetas en Favoritos.", ok: STATE.favs.length >= 10 },
+    { title: "Rango Astrofísico", desc: "Alcanza 650 puntos en el VU Meter.", ok: STATE.vuScore >= 650 },
+    { title: "Maestro del Cosmos", desc: "Llena al máximo (1000 PTS) el VU Meter.", ok: STATE.vuScore >= 1000 }
   ];
-  const currentRank = [...ranks].reverse().find(r => VU_SCORE >= r.min) || ranks[0];
-  document.getElementById("vu-rank-title").textContent = currentRank.label;
-  document.getElementById("vu-score-label").textContent = `${VU_SCORE} / 1000 PTS`;
-
-  const bar = document.getElementById("vu-meter-bar");
-  const activeLeds = Math.round((VU_SCORE / 1000) * 20);
-  bar.innerHTML = Array.from({ length: 20 }, (_, i) => {
-    if (i >= activeLeds) return `<span class="vu-led"></span>`;
-    const cls = i < 10 ? "on-green" : i < 15 ? "on-yellow" : i < 18 ? "on-orange" : "on-peak";
-    return `<span class="vu-led ${cls}"></span>`;
-  }).join("");
+  document.getElementById("medals-grid").innerHTML = medals.map(m => `<div class="medal-card ${m.ok ? "unlocked" : ""}"><h4>${m.title} ${m.ok ? "(Desbloqueada)" : ""}</h4><p>${m.desc}</p></div>`).join("");
 }
 
-const _origRecordResult = recordResult;
-recordResult = function(key, isCorrect) {
-  _origRecordResult(key, isCorrect);
-  updateVuMeter(isCorrect ? 25 : -20);
-};
-
-document.getElementById("btn-reset-progress").addEventListener("click", () => {
-  VU_SCORE = 0;
-  updateVuMeter(0);
+document.getElementById("btn-export-data").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(STATE)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "respaldo_secretos_cosmos.json"; a.click();
+});
+document.getElementById("input-import-data").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader(); r.onload = () => { try { Object.assign(STATE, JSON.parse(r.result)); saveState(); updateVuMeter(0); applyCardFilters(); renderQuiz(); } catch (err) {} }; r.readAsText(file);
 });
 
-updateVuMeter(0);
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; document.getElementById("btn-install-pwa").classList.remove("hidden"); });
+document.getElementById("btn-install-pwa").addEventListener("click", async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById("btn-install-pwa").classList.add("hidden"); });
+
+document.getElementById("btn-reset-progress").addEventListener("click", () => { STATE.xp = 0; STATE.learned = []; STATE.favs = []; STATE.mastery = {}; STATE.vuScore = 0; updateVuMeter(0); saveState(); applyCardFilters(); renderQuiz(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+updateVuMeter(0); saveState(); renderCard(); renderQuiz(); renderDictionary(); renderChallenges();

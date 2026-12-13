@@ -1,4 +1,4 @@
-const CACHE_NAME = "cosmos-1000-v1";
+const CACHE_NAME = "cosmos-1000-v5";
 const ASSETS = [
   "./",
   "./index.html",

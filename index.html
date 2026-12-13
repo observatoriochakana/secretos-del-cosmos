@@ -81,7 +81,15 @@
         <section id="tab-quiz" class="tab-panel">
       <div class="panel-header">
         <h2>Quiz Cósmico Infinito (<span id="quiz-pool-size">0</span> preguntas)</h2>
-        <div class="dict-controls">
+        <div class="quiz-controls-3">
+          <select id="quiz-type-filter">
+            <option value="all">Modalidad: Todas</option>
+            <option value="secret">Adivina el Secreto</option>
+            <option value="block">Bloque Temático</option>
+            <option value="tf">Verdadero o Falso</option>
+            <option value="data">Datos y Cifras</option>
+            <option value="dict">Diccionario</option>
+          </select>
           <select id="quiz-mastery-filter">
             <option value="all">Repasar: Todas</option>
             <option value="easy">Fáciles (0)</option>
@@ -157,6 +165,8 @@
       </div>
     </div>
   </div>
+
+    <div id="bonus-toast" class="bonus-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

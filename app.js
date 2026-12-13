@@ -241,3 +241,41 @@ window.startChallenge = function(id) {
 document.getElementById("btn-reset-progress").addEventListener("click", () => { STATE.xp = 0; STATE.learned = []; STATE.mastery = {}; saveState(); applyCardFilters(); renderQuiz(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 saveState(); renderCard(); renderQuiz(); renderDictionary(); renderChallenges();
+
+let VU_SCORE = Number(localStorage.getItem("cosmos_vu_score") || 0);
+
+function updateVuMeter(delta = 0) {
+  VU_SCORE = Math.max(0, Math.min(1000, VU_SCORE + delta));
+  localStorage.setItem("cosmos_vu_score", VU_SCORE);
+  const ranks = [
+    { min: 0, label: "Nivel 1: Observador Nocturno" },
+    { min: 150, label: "Nivel 2: Aficionado Estelar" },
+    { min: 350, label: "Nivel 3: Explorador Orbital" },
+    { min: 650, label: "Nivel 4: Astrofísico" },
+    { min: 900, label: "Nivel 5: Maestro del Cosmos" }
+  ];
+  const currentRank = [...ranks].reverse().find(r => VU_SCORE >= r.min) || ranks[0];
+  document.getElementById("vu-rank-title").textContent = currentRank.label;
+  document.getElementById("vu-score-label").textContent = `${VU_SCORE} / 1000 PTS`;
+
+  const bar = document.getElementById("vu-meter-bar");
+  const activeLeds = Math.round((VU_SCORE / 1000) * 20);
+  bar.innerHTML = Array.from({ length: 20 }, (_, i) => {
+    if (i >= activeLeds) return `<span class="vu-led"></span>`;
+    const cls = i < 10 ? "on-green" : i < 15 ? "on-yellow" : i < 18 ? "on-orange" : "on-peak";
+    return `<span class="vu-led ${cls}"></span>`;
+  }).join("");
+}
+
+const _origRecordResult = recordResult;
+recordResult = function(key, isCorrect) {
+  _origRecordResult(key, isCorrect);
+  updateVuMeter(isCorrect ? 25 : -20);
+};
+
+document.getElementById("btn-reset-progress").addEventListener("click", () => {
+  VU_SCORE = 0;
+  updateVuMeter(0);
+});
+
+updateVuMeter(0);

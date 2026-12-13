@@ -1238,3 +1238,53 @@ recordResult = function(key, isCorrect, customPts = null) {
     badge.textContent = labels[diff];
   }
 };
+
+// Mecánica completa de los 3 Escudos de Nave en Retos
+const shipSvg = (on) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="${on ? '#38bdf8' : '#26324d'}" style="vertical-align:middle;margin-left:4px;"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>`;
+
+updateShieldsUI = function() {
+  const el = document.getElementById("shields-display");
+  if (!el) return;
+  const icons = [0, 1, 2].map(i => shipSvg(i < SHIELDS)).join("");
+  el.innerHTML = `Escudos de Nave (${SHIELDS}/3): ${icons}`;
+};
+updateShieldsUI();
+
+document.getElementById("btn-recharge-shields").onclick = () => {
+  if (SHIELDS >= 3) { showBonusToast("Tus 3 escudos de nave ya están al máximo"); return; }
+  document.querySelector('.tab-btn[data-tab="quiz"]').click();
+  const qm = document.getElementById("quiz-mastery-filter");
+  qm.value = qm.options[2].textContent.includes("(0)") ? "all" : "hard";
+  STATE.quizIndex = 0; renderQuiz();
+  showBonusToast("Acierta preguntas en el Quiz para recargar tus escudos de nave");
+};
+
+const _startChWithShields = window.startChallenge;
+window.startChallenge = function(id) {
+  if (SHIELDS <= 0) {
+    showBonusToast("Sin escudos de nave (0/3). Pulsa 'Recargar repasando' para recuperarlos");
+    return;
+  }
+  _startChWithShields(id);
+};
+
+const _recordWithShields = recordResult;
+recordResult = function(key, isCorrect, customPts = null) {
+  const inChallenge = document.getElementById("tab-retos").classList.contains("active");
+  const inQuiz = document.getElementById("tab-quiz").classList.contains("active");
+  if (inChallenge && !isCorrect) {
+    SHIELDS = Math.max(0, SHIELDS - 1);
+    localStorage.setItem("cosmos_shields", SHIELDS);
+    updateShieldsUI();
+    if (SHIELDS === 0) {
+      clearInterval(STATE.challengeTimer);
+      document.getElementById("challenge-arena").innerHTML = `<h3>¡Escudos agotados (0/3)!</h3><p style="margin:0.5rem 0">Has perdido tus 3 naves. Repasa en el Quiz para recargar escudos.</p><button class="btn-primary" onclick="document.getElementById('btn-recharge-shields').click()">Ir a recargar escudos</button>`;
+    }
+  } else if (inQuiz && isCorrect && SHIELDS < 3) {
+    SHIELDS++;
+    localStorage.setItem("cosmos_shields", SHIELDS);
+    updateShieldsUI();
+    showBonusToast(`¡Escudo de nave recuperado! (${SHIELDS}/3)`);
+  }
+  _recordWithShields(key, isCorrect, customPts);
+};

@@ -1396,56 +1396,63 @@ document.getElementById("dict-list").onclick = e => {
   if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
 };
 
-// Bloque completo: Botón Escuchar en Diccionario + Motor de voz nativo móvil
+// Motor de voz híbrido: Audio MP3 real para móviles + respaldo offline local
+let ACTIVE_AUDIO = null;
+
 function speakTextMobileSafe(rawText) {
-  if (!("speechSynthesis" in window)) {
-    showBonusToast("Este navegador no soporta lectura en voz alta");
-    return;
+  const cleanText = rawText
+    .replace(/[*#—–]/g, " ")
+    .replace(/°C/g, " grados Celsius")
+    .replace(/\n+/g, ". ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+  if (ACTIVE_AUDIO) {
+    ACTIVE_AUDIO.pause();
+    ACTIVE_AUDIO = null;
   }
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtx) {
-      const ctx = new AudioCtx();
-      if (ctx.state === "suspended") ctx.resume();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      gain.gain.value = 0.0001;
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(0); osc.stop(0.02);
-    }
-  } catch (e) {}
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
 
-  const synth = window.speechSynthesis;
-  const cleanText = rawText.replace(/[*#—–]/g, " ").replace(/°C/g, " grados Celsius").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim();
-  const u = new SpeechSynthesisUtterance(cleanText);
-  window._currentUtterance = u;
-  u.lang = "es-ES";
-  u.rate = 0.95;
-  u.volume = 1.0;
+  // Dividir en fragmentos de hasta 180 caracteres para reproducción continua fluida
+  const chunks = cleanText.match(/.{1,180}(?:\s|$)/g) || [cleanText];
+  let idx = 0;
 
-  let started = false;
-  u.onstart = () => { started = true; showBonusToast("Leyendo en voz alta..."); };
-  u.onerror = () => {
-    if (!started) showBonusToast("Activa 'Servicios de voz de Google' en Ajustes > Accesibilidad > Texto a voz");
-  };
+  function playNextChunk() {
+    if (idx >= chunks.length) return;
+    const part = encodeURIComponent(chunks[idx].trim());
+    const url = `https://google.com{part}`;
+    const audio = new Audio(url);
+    ACTIVE_AUDIO = audio;
 
-  if (synth.speaking) synth.cancel();
-  synth.resume();
-  synth.speak(u);
+    audio.onplay = () => {
+      if (idx === 0) showBonusToast("Leyendo en voz alta...");
+    };
+    audio.onended = () => {
+      idx++;
+      playNextChunk();
+    };
+    audio.onerror = () => {
+      // Si no hay internet (modo offline), usar motor nativo del dispositivo
+      if ("speechSynthesis" in window) {
+        const u = new SpeechSynthesisUtterance(cleanText);
+        u.lang = "es-ES";
+        window.speechSynthesis.speak(u);
+      }
+    };
+    audio.play().catch(() => audio.onerror());
+  }
+
+  playNextChunk();
 }
 
-renderDictionary = function() {
-  const listEl = document.getElementById("dict-list");
-  if (!listEl) return;
-  const term = document.getElementById("dict-search").value.toLowerCase().trim();
-  const sel = dictCategorySelect.value;
-  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
-  document.getElementById("dict-count").textContent = filtered.length;
-  const grouped = {};
-  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
-  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+document.getElementById("btn-speak").onclick = () => {
+  const it = STATE.filteredSecrets[STATE.currentIndex];
+  if (it) speakTextMobileSafe(`${it.title}. ${it.body}`);
 };
 
-document.getElementById("btn-speak").onclick = () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (it) speakTextMobileSafe(`${it.title}. ${it.body}`); };
-document.getElementById("dict-list").onclick = e => { const b = e.target.closest(".dict-speak-btn"); if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak)); };
-renderDictionary();
+document.getElementById("dict-list").onclick = e => {
+  const b = e.target.closest(".dict-speak-btn");
+  if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
+};

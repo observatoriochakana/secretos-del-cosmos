@@ -135,7 +135,39 @@ const DICTIONARY = [
   { theme: "Observación e Instrumentos", term: "Paralaje estelar", def: "Desplazamiento aparente de una estrella cercana visto desde dos puntos opuestos de la órbita terrestre." },
   { theme: "Observación e Instrumentos", term: "Radioastronomía", def: "Estudio del universo captando ondas de radio emitidas por astros mediante radiotelescopios." },
   { theme: "Observación e Instrumentos", term: "Telescopio reflector", def: "Telescopio que usa espejos curvos para recoger y enfocar la luz." },
-  { theme: "Observación e Instrumentos", term: "Telescopio refractor", def: "Telescopio que utiliza lentes de vidrio para concentrar la luz y formar imagen." }
+  { theme: "Observación e Instrumentos", term: "Telescopio refractor", def: "Telescopio que utiliza lentes de vidrio para concentrar la luz y formar imagen." },
+
+  { theme: "Historia de la Astronomía", term: "Almagesto", def: "Tratado astronómico del siglo II escrito por Claudio Ptolomeo que describió el modelo geocéntrico durante más de mil años." },
+  { theme: "Historia de la Astronomía", term: "Arqueoastronomía", def: "Disciplina que estudia cómo las civilizaciones antiguas observaban, interpretaban y alineaban sus monumentos con los astros." },
+  { theme: "Historia de la Astronomía", term: "Astrolabio", def: "Instrumento astronómico antiguo usado para determinar la altura de las estrellas y calcular la hora y latitud." },
+  { theme: "Historia de la Astronomía", term: "Esfera armilar", def: "Modelo antiguo de la esfera celeste construido con anillos metálicos que representan los círculos principales del cielo." },
+  { theme: "Historia de la Astronomía", term: "Geocentrismo", def: "Antigua teoría que situaba a la Tierra inmóvil en el centro del universo con todos los astros girando a su alrededor." },
+  { theme: "Historia de la Astronomía", term: "Heliocentrismo", def: "Modelo astronómico propuesto por Aristarco y desarrollado por Copérnico que sitúa al Sol en el centro del Sistema Solar." },
+  { theme: "Historia de la Astronomía", term: "Lunas galileanas", def: "Las cuatro lunas mayores de Júpiter (Ío, Europa, Ganímedes y Calisto) descubiertas por Galileo Galilei en 1610." },
+  { theme: "Historia de la Astronomía", term: "Mecanismo de Anticitera", def: "Calculadora mecánica de engranajes de la antigua Grecia capaz de predecir posiciones astronómicas y eclipses." },
+  { theme: "Historia de la Astronomía", term: "Revolución copernicana", def: "Cambio científico del siglo XVI que desplazó a la Tierra del centro del cosmos e impulsó la astronomía moderna." },
+  { theme: "Historia de la Astronomía", term: "Sextante", def: "Instrumento óptico de precisión usado en navegación para medir el ángulo entre un astro y el horizonte." },
+  { theme: "Física y Luz", term: "Cero absoluto", def: "Temperatura mínima teórica posible (-273,15 °C o 0 Kelvin) donde cesa el movimiento térmico de los átomos." },
+  { theme: "Física y Luz", term: "Efecto Doppler", def: "Cambio aparente en la frecuencia de una onda de luz o sonido cuando la fuente se acerca o se aleja del observador." },
+  { theme: "Física y Luz", term: "Espectro electromagnético", def: "Conjunto completo de todas las radiaciones, desde ondas de radio hasta rayos gamma, incluida la luz visible." },
+  { theme: "Física y Luz", term: "Fotón", def: "Partícula elemental portadora de la luz y de toda forma de radiación electromagnética, sin masa en reposo." },
+  { theme: "Física y Luz", term: "Gravedad", def: "Fuerza fundamental de atracción entre masas y curvatura del espacio-tiempo que gobierna el movimiento del cosmos." },
+  { theme: "Física y Luz", term: "Neutrino", def: "Partícula subatómica casi sin masa y sin carga eléctrica producida en reacciones nucleares del Sol y supernovas." },
+  { theme: "Física y Luz", term: "Plasma", def: "Cuarto estado de la materia, un gas ionizado de electrones y núcleos libres que compone el 99 % de la materia visible." },
+  { theme: "Física y Luz", term: "Rayos cósmicos", def: "Partículas subatómicas de altísima energía que viajan por el espacio casi a la velocidad de la luz." },
+  { theme: "Física y Luz", term: "Rayos gamma", def: "Radiación electromagnética más energética del universo, producida en explosiones estelares y agujeros negros." },
+  { theme: "Física y Luz", term: "Velocidad de la luz", def: "Límite máximo de velocidad en el universo: 299.792 kilómetros por segundo en el vacío." },
+
+  { theme: "Astronáutica y Misiones", term: "Acoplamiento orbital", def: "Maniobra de precisión mediante la cual dos naves espaciales se unen en el espacio formando una sola estructura." },
+  { theme: "Astronáutica y Misiones", term: "Asistencia gravitatoria", def: "Técnica que usa la gravedad y movimiento de un planeta para acelerar o desviar una sonda espacial sin gastar combustible." },
+  { theme: "Astronáutica y Misiones", term: "Basura espacial", def: "Restos artificiales en órbita terrestre como satélites inactivos, etapas de cohetes y fragmentos de colisiones." },
+  { theme: "Astronáutica y Misiones", term: "Estación Espacial Internacional", def: "Laboratorio orbital tripulado permanentemente a unos 400 km de altura construido por cooperación internacional." },
+  { theme: "Astronáutica y Misiones", term: "Órbita baja terrestre (LEO)", def: "Región espacial situada entre 160 y 2.000 km de altitud donde operan la mayoría de satélites y estaciones espaciales." },
+  { theme: "Astronáutica y Misiones", term: "Punto de Lagrange", def: "Cada una de las cinco posiciones de equilibrio gravitacional entre dos cuerpos masivos donde un satélite permanece estable." },
+  { theme: "Astronáutica y Misiones", term: "Rover planetario", def: "Vehículo robótico diseñado para desplazarse y analizar la superficie de otro cuerpo celeste como Marte o la Luna." },
+  { theme: "Astronáutica y Misiones", term: "Sonda espacial", def: "Nave no tripulada equipada con instrumentos científicos enviada a explorar planetas, cometas o el espacio interestelar." },
+  { theme: "Astronáutica y Misiones", term: "Telescopio espacial", def: "Observatorio situado fuera de la atmósfera terrestre para captar luz sin distorsión ni bloqueo atmosférico." },
+  { theme: "Astronáutica y Misiones", term: "Velocidad de escape", def: "Velocidad mínima necesaria para vencer la atracción gravitatoria de un planeta sin propulsión adicional (11,2 km/s en la Tierra)." }
 ];
 
 const QUIZ_QUESTIONS = [

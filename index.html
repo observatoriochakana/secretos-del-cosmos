@@ -19,7 +19,6 @@
         <span id="xp-display">0 XP</span> | <span id="learned-display">0/1000</span>
       </div>
     </div>
-
     <nav class="tab-bar" role="tablist">
       <button class="tab-btn active" data-tab="tarjetas">Tarjetas</button>
       <button class="tab-btn" data-tab="quiz">Quiz</button>
@@ -28,22 +27,25 @@
     </nav>
   </header>
 
-  <main class="container">
-    <!-- SECCIÓN 1: TARJETAS -->
+    <main class="container">
     <section id="tab-tarjetas" class="tab-panel active">
       <div class="controls-row">
-        <select id="block-filter" aria-label="Filtrar por bloque temático">
-          <option value="all">Todos los bloques (1 - 1000)</option>
+        <select id="block-filter"><option value="all">Todos los bloques (1 - 1000)</option></select>
+        <select id="card-mastery-filter">
+          <option value="all">Repasar: Todas</option>
+          <option value="easy">Aprendidas / Fáciles (0)</option>
+          <option value="hard">Difíciles (0)</option>
+          <option value="very-hard">Muy difíciles (0)</option>
         </select>
         <div class="mode-buttons">
           <button id="btn-order-card" class="btn-secondary active-mode">En orden</button>
           <button id="btn-random-card" class="btn-secondary">Aleatorio</button>
         </div>
       </div>
-
       <article class="flashcard" id="flashcard">
         <div class="card-meta">
           <span id="card-number">Secreto #1</span>
+          <span id="card-mastery-badge" class="badge">Sin clasificar</span>
           <span id="card-category">Sistema Solar</span>
         </div>
         <h2 id="card-title">Cargando secreto...</h2>
@@ -56,14 +58,21 @@
       </article>
     </section>
 
-    <!-- SECCIÓN 2: QUIZ -->
     <section id="tab-quiz" class="tab-panel">
       <div class="panel-header">
-        <h2>Quiz Cósmico Rápido</h2>
-        <p>Pon a prueba lo que has aprendido en las tarjetas.</p>
+        <h2>Quiz Cósmico Inteligente</h2>
+        <div class="dict-controls">
+          <select id="quiz-mastery-filter">
+            <option value="all">Repasar: Todas</option>
+            <option value="easy">Fáciles (0)</option>
+            <option value="hard">Difíciles (0)</option>
+            <option value="very-hard">Muy difíciles (0)</option>
+          </select>
+          <div class="quiz-progress" style="align-self:center;">Pregunta <span id="quiz-index">1</span> de <span id="quiz-total">7</span></div>
+        </div>
       </div>
       <div id="quiz-box" class="card-box">
-        <div class="quiz-progress">Pregunta <span id="quiz-index">1</span> de <span id="quiz-total">5</span></div>
+        <div class="card-meta"><span id="quiz-badge" class="badge">Nueva</span></div>
         <h3 id="quiz-question">Pregunta</h3>
         <div id="quiz-options" class="options-grid"></div>
         <p id="quiz-feedback" class="feedback"></p>
@@ -71,32 +80,26 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 3: DICCIONARIO -->
     <section id="tab-diccionario" class="tab-panel">
       <div class="panel-header">
         <h2>Diccionario Astronómico (<span id="dict-count">0</span> conceptos)</h2>
         <div class="dict-controls">
-          <select id="dict-category-filter" aria-label="Filtrar diccionario por temática">
-            <option value="all">Todas las temáticas</option>
-          </select>
+          <select id="dict-category-filter"><option value="all">Todas las temáticas</option></select>
           <input type="search" id="dict-search" placeholder="Buscar concepto o definición..." />
         </div>
       </div>
       <div id="dict-list" class="dict-container"></div>
     </section>
 
-    <!-- SECCIÓN 4: RETOS DE CONOCIMIENTOS -->
     <section id="tab-retos" class="tab-panel">
       <div class="panel-header">
         <h2>Retos de Conocimientos</h2>
-        <p>Supera misiones rápidas para sumar experiencia astronómica.</p>
+        <p>Cada acierto o error actualiza tu nivel de dominio en toda la app.</p>
       </div>
-
       <label class="option-toggle-box" for="chk-show-answer">
         <input type="checkbox" id="chk-show-answer" checked />
         <span>Mostrar respuesta correcta en caso de error antes de pasar al siguiente</span>
       </label>
-
       <div class="challenges-row" id="challenges-list"></div>
       <div id="challenge-arena" class="card-box hidden"></div>
     </section>
@@ -106,7 +109,6 @@
     <span>Modo 100 % Offline activo</span>
     <button id="btn-reset-progress" class="btn-link">Reiniciar progreso</button>
   </footer>
-
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

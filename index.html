@@ -16,11 +16,13 @@
         <p class="subtitle">Ciencia extraordinaria contada en simple</p>
       </div>
       <div class="header-tools">
+        <button id="btn-font-dec" class="tool-btn" style="min-width:auto;" title="Reducir letra">A-</button>
+        <button id="btn-font-inc" class="tool-btn" style="min-width:auto;" title="Aumentar letra">A+</button>
         <button id="btn-install-pwa" class="tool-btn hidden" title="Instalar App">Instalar</button>
-        <button id="btn-night-vision" class="tool-btn" title="Visión Nocturna Astronómica">Luz Roja</button>
-        <button id="btn-sound-toggle" class="tool-btn" title="Activar/Silenciar Sonido">Sonido: ON</button>
+        <button id="btn-night-vision" class="tool-btn" title="Visión Nocturna">Luz Roja: OFF</button>
+        <button id="btn-sound-toggle" class="tool-btn" title="Sonido">Sonido: ON</button>
         <div class="stats-pill">
-          <span id="streak-display">1d</span> | <span id="xp-display">0 XP</span> | <span id="learned-display">0/1000</span>
+          <span id="streak-display">1d</span> | <span id="xp-display">0 PTS</span> | <span id="learned-display">0/1000</span>
         </div>
       </div>
     </div>
@@ -31,13 +33,15 @@
       </div>
       <div id="vu-meter-bar" class="vu-segments"></div>
     </div>
-    <nav class="tab-bar" role="tablist">
+    <nav class="tab-bar tab-bar-6" role="tablist">
       <button class="tab-btn active" data-tab="tarjetas">Tarjetas</button>
       <button class="tab-btn" data-tab="quiz">Quiz</button>
       <button class="tab-btn" data-tab="diccionario">Diccionario</button>
       <button class="tab-btn" data-tab="retos">Retos</button>
+      <button class="tab-btn" data-tab="lab">Cosmos Lab</button>
       <button class="tab-btn" data-tab="logros">Logros</button>
     </nav>
+
   </header>
 
     <main class="container">
@@ -81,6 +85,15 @@
           <button id="btn-share" class="btn-outline">Copiar</button>
           <button id="btn-next" class="btn-outline">Siguiente</button>
         </div>
+                <div class="card-actions-5">
+          <button id="btn-prev" class="btn-outline">Anterior</button>
+          <button id="btn-speak" class="btn-outline">Escuchar</button>
+          <button id="btn-fav" class="btn-outline">Favorito</button>
+          <button id="btn-share" class="btn-outline">Copiar</button>
+          <button id="btn-next" class="btn-outline">Siguiente</button>
+        </div>
+        <input type="text" id="card-note-input" placeholder="Escribe una nota personal o regla mnemotécnica para este secreto..." style="margin-top:0.55rem; font-size:0.84rem;" />
+
         <button id="btn-mark-learned" class="btn-primary full-btn" style="margin-top:0.6rem;">Marcar aprendido</button>
       </article>
     </section>
@@ -153,8 +166,39 @@
         <input type="checkbox" id="chk-show-answer" checked />
         <span>Mostrar respuesta correcta en caso de error antes de pasar al siguiente</span>
       </label>
+            <div id="shields-bar" class="daily-banner" style="padding:0.45rem 0.75rem;">
+        <span id="shields-display">Escudos de Nave: 3 / 3</span>
+        <button id="btn-recharge-shields" class="btn-secondary" style="padding:0.25rem 0.6rem; font-size:0.8rem;">Recargar repasando</button>
+      </div>
+
       <div class="challenges-row" id="challenges-list"></div>
       <div id="challenge-arena" class="card-box hidden"></div>
+    </section>
+
+        <section id="tab-lab" class="tab-panel">
+      <div class="panel-header">
+        <h2>Cosmos Lab — Herramientas Offline</h2>
+      </div>
+      <div class="dict-grid" style="margin-bottom:0.8rem;">
+        <div class="card-box">
+          <div class="card-meta"><span>Efemérides Hoy</span><span id="moon-phase-badge" class="badge easy">Luna</span></div>
+          <h3 id="moon-phase-title" style="margin-bottom:0.35rem;">Calculando fase lunar...</h3>
+          <p id="moon-phase-info" style="font-size:0.88rem; color:var(--muted);"></p>
+        </div>
+        <div class="card-box">
+          <div class="card-meta"><span>Calculadora Cósmica</span></div>
+          <div style="display:flex; gap:0.4rem; margin-bottom:0.5rem;">
+            <input type="number" id="calc-weight" placeholder="Tu peso (kg)" value="70" />
+            <input type="number" id="calc-age" placeholder="Tu edad (años)" value="30" />
+          </div>
+          <p id="calc-results" style="font-size:0.84rem; color:#dbeafe; line-height:1.45;"></p>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="card-meta"><span>Escala Comparativa del Universo</span><span id="scale-name" style="color:var(--accent);">Tierra</span></div>
+        <input type="range" id="universe-scale-slider" min="0" max="9" value="3" style="width:100%; margin:0.5rem 0;" />
+        <p id="scale-desc" style="font-size:0.9rem; color:#dbeafe;"></p>
+      </div>
     </section>
 
     <section id="tab-logros" class="tab-panel">
@@ -169,6 +213,7 @@
           <input type="file" id="input-import-data" accept=".json" class="hidden" />
         </label>
       </div>
+      <div id="domain-bars" style="margin-bottom:1rem;"></div>
       <div id="medals-grid" class="dict-grid"></div>
     </section>
   </main>

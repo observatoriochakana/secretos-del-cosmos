@@ -951,3 +951,119 @@ document.getElementById("btn-export-clean-data").addEventListener("click", () =>
   const blob = new Blob([JSON.stringify({ edits: ADMIN_EDITS, deleted: ADMIN_DELETED }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cambios_admin_cosmos.json"; a.click();
 });
+
+// 1. Tamaño de fuente dinámico + Lectura en voz alta (Web Speech API) + Gestos táctiles + Notas
+let FONT_SCALE = Number(localStorage.getItem("cosmos_font_scale") || 100);
+document.documentElement.style.fontSize = FONT_SCALE + "%";
+document.getElementById("btn-font-inc").onclick = () => { FONT_SCALE = Math.min(125, FONT_SCALE + 5); document.documentElement.style.fontSize = FONT_SCALE + "%"; localStorage.setItem("cosmos_font_scale", FONT_SCALE); };
+document.getElementById("btn-font-dec").onclick = () => { FONT_SCALE = Math.max(85, FONT_SCALE - 5); document.documentElement.style.fontSize = FONT_SCALE + "%"; localStorage.setItem("cosmos_font_scale", FONT_SCALE); };
+
+document.getElementById("btn-speak").onclick = () => {
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (!item || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(`${item.title}. ${item.body}`);
+  u.lang = "es-ES"; u.rate = 0.98;
+  window.speechSynthesis.speak(u);
+};
+
+const CARD_NOTES = JSON.parse(localStorage.getItem("cosmos_notes") || "{}");
+const noteInput = document.getElementById("card-note-input");
+noteInput.addEventListener("input", () => {
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (!item) return;
+  CARD_NOTES[item.id] = noteInput.value;
+  localStorage.setItem("cosmos_notes", JSON.stringify(CARD_NOTES));
+});
+
+const _renderCardFull = renderCard;
+renderCard = function() {
+  _renderCardFull();
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (item && noteInput) noteInput.value = CARD_NOTES[item.id] || "";
+};
+renderCard();
+
+let touchStartX = 0;
+const flashcardEl = document.getElementById("flashcard");
+flashcardEl.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+flashcardEl.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (dx < -60) document.getElementById("btn-next").click();
+  if (dx > 60) document.getElementById("btn-mark-learned").click();
+}, { passive: true });
+
+// 2. Cosmos Lab: Fase Lunar astronómica, Calculadora y Escala del Universo
+(function initCosmosLab() {
+  const synodic = 29.53058867;
+  const knownNewMoon = new Date("2000-01-06T18:14:00Z").getTime();
+  const age = (((Date.now() - knownNewMoon) / 86400000) % synodic + synodic) % synodic;
+  const illum = Math.round((1 - Math.cos((2 * Math.PI * age) / synodic)) * 50);
+  const phases = ["Luna Nueva", "Luna Creciente", "Cuarto Creciente", "Gibosa Creciente", "Luna Llena", "Gibosa Menguante", "Cuarto Menguante", "Luna Menguante"];
+  const phaseName = phases[Math.floor((age / synodic) * 8) % 8];
+  document.getElementById("moon-phase-title").textContent = `${phaseName} (${illum}% iluminada)`;
+  document.getElementById("moon-phase-info").textContent = `Edad lunar: ${age.toFixed(1)} días. ${illum < 25 ? "Cielo ideal para observar nebulosas y la Vía Láctea." : "Excelente noche para observar cráteres lunares y planetas."}`;
+
+  function updateCalc() {
+    const w = Number(document.getElementById("calc-weight").value) || 70;
+    const a = Number(document.getElementById("calc-age").value) || 30;
+    document.getElementById("calc-results").innerHTML =
+      `<strong>Luna:</strong> ${(w * 0.166).toFixed(1)} kg | <strong>Marte:</strong> ${(w * 0.38).toFixed(1)} kg · ${(a / 1.88).toFixed(1)} años marcianos<br>` +
+      `<strong>Júpiter:</strong> ${(w * 2.53).toFixed(1)} kg · ${(a / 11.86).toFixed(1)} años jovianos | <strong>Estrella de neutrones:</strong> ${(w * 140000000000).toExponential(1)} kg`;
+  }
+  document.getElementById("calc-weight").addEventListener("input", updateCalc);
+  document.getElementById("calc-age").addEventListener("input", updateCalc);
+  updateCalc();
+
+  const scales = [
+    ["Átomo de Hidrógeno (0,1 nanómetros)", "La unidad básica de la materia estelar: un protón y un electrón separados por vacío cuántico."],
+    ["Grano de polvo cósmico (0,1 milímetros)", "El tamaño real de las partículas que producen las estrellas fugaces al entrar en nuestra atmósfera."],
+    ["Asteroide Bennu (490 metros)", "Roca espacial primitiva visitada por sondas para estudiar los ingredientes originales del Sistema Solar."],
+    ["Planeta Tierra (12.742 kilómetros)", "Nuestro hogar rocoso con océanos líquidos y campo magnético protector."],
+    ["Planeta Júpiter (139.820 kilómetros)", "El gigante gaseoso donde cabrían más de 1.300 Tierras en su interior."],
+    ["El Sol (1,39 millones de kilómetros)", "Estrella enana amarilla que concentra el 99,86 % de toda la masa del Sistema Solar."],
+    ["Supergigante Betelgeuse (1.200 millones de km)", "Si estuviera en el lugar del Sol, engulliría las órbitas de Mercurio, Venus, la Tierra y Marte."],
+    ["Agujero Negro Sagitario A* (24 millones de km)", "El gigante de 4 millones de masas solares que habita en el centro de nuestra Vía Láctea."],
+    ["Galaxia Vía Láctea (100.000 años luz)", "Nuestra isla cósmica con más de 200.000 millones de estrellas."],
+    ["Universo Observable (93.000 millones de años luz)", "La frontera máxima desde la cual la luz ha podido llegar hasta nuestros telescopios desde el Big Bang."]
+  ];
+  const slider = document.getElementById("universe-scale-slider");
+  function updateScale() {
+    const s = scales[Number(slider.value)];
+    document.getElementById("scale-name").textContent = s[0];
+    document.getElementById("scale-desc").textContent = s[1];
+  }
+  slider.addEventListener("input", updateScale);
+  updateScale();
+})();
+
+// 3. Escudos en Retos, Gráfico de Dominio por Bloque y Exportar data.js limpio en Admin
+let SHIELDS = Number(localStorage.getItem("cosmos_shields") ?? 3);
+function updateShieldsUI() { document.getElementById("shields-display").textContent = `Escudos de Nave: ${SHIELDS} / 3`; }
+updateShieldsUI();
+
+document.getElementById("btn-recharge-shields").onclick = () => {
+  SHIELDS = 3; localStorage.setItem("cosmos_shields", 3); updateShieldsUI();
+  showBonusToast("Escudos de nave recargados al máximo (3/3)");
+};
+
+const _origRenderMedals = renderMedals;
+renderMedals = function() {
+  _origRenderMedals();
+  const domainEl = document.getElementById("domain-bars");
+  if (!domainEl) return;
+  domainEl.innerHTML = `<h3 style="font-size:0.95rem; color:var(--accent); margin-bottom:0.5rem;">Dominio por Bloque Temático</h3>` +
+    BLOCKS.map(b => {
+      const done = STATE.learned.filter(id => Math.floor((id - 1) / 100) + 1 === b.id).length;
+      return `<div class="domain-row"><div style="display:flex; justify-content:space-between;"><span>Bloque ${b.id}: ${b.name}</span><span>${done}/100</span></div><div class="domain-bar-bg"><div class="domain-bar-fill" style="width:${done}%"></div></div></div>`;
+    }).join("");
+};
+renderMedals();
+
+document.getElementById("btn-export-clean-data").onclick = () => {
+  const cleanBooks = typeof BOOK_QUIZZES !== "undefined"
+    ? BOOK_QUIZZES.filter(it => !ADMIN_DELETED.includes(it.key)).map(it => ADMIN_EDITS[it.key] ? { ...it, ...ADMIN_EDITS[it.key] } : it)
+    : [];
+  const blob = new Blob([JSON.stringify(cleanBooks, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "book_quizzes_limpio.json"; a.click();
+};

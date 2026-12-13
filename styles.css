@@ -467,3 +467,10 @@ body.night-vision {
 .admin-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; }
 .admin-item textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem; font-family: inherit; font-size: 0.88rem; margin: 0.4rem 0; resize: vertical; }
 .admin-item-actions { display: flex; gap: 0.45rem; justify-content: flex-end; }
+
+.tab-bar-6 { grid-template-columns: repeat(6, 1fr); }
+.card-actions-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.45rem; }
+.domain-row { margin-bottom: 0.45rem; font-size: 0.82rem; }
+.domain-bar-bg { background: var(--surface-2); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 2px; }
+.domain-bar-fill { background: var(--accent); height: 100%; transition: width 0.3s ease; }
+@media (max-width: 680px) { .tab-bar-6 { grid-template-columns: repeat(3, 1fr); } .card-actions-5 { grid-template-columns: repeat(3, 1fr); } }

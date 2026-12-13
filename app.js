@@ -97,10 +97,13 @@ function saveState() {
   renderMedals();
 }
 
+const btnNight = document.getElementById("btn-night-vision");
 if (STATE.nightVision) document.body.classList.add("night-vision");
-document.getElementById("btn-night-vision").addEventListener("click", () => {
+btnNight.textContent = STATE.nightVision ? "Luz Roja: ON" : "Luz Roja: OFF";
+btnNight.addEventListener("click", () => {
   STATE.nightVision = !STATE.nightVision;
   document.body.classList.toggle("night-vision", STATE.nightVision);
+  btnNight.textContent = STATE.nightVision ? "Luz Roja: ON" : "Luz Roja: OFF";
   localStorage.setItem("cosmos_night", STATE.nightVision ? "on" : "off");
 });
 

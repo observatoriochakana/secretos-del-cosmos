@@ -444,3 +444,9 @@ body.night-vision {
   background: rgba(19, 26, 43, 0.88);
   backdrop-filter: blur(8px);
 }
+
+.tool-btn {
+  min-width: 108px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

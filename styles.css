@@ -398,3 +398,17 @@ button:disabled { opacity: 0.75; cursor: default; }
 .vu-led.on-yellow { background: #eab308; }
 .vu-led.on-orange { background: #f97316; }
 .vu-led.on-peak { background: #38bdf8; box-shadow: 0 0 4px #38bdf8; }
+
+body.night-vision { --bg: #050000; --surface: #120202; --surface-2: #1f0404; --text: #ff4d4d; --muted: #b32424; --accent: #ff3333; --border: #3d0808; }
+body.night-vision .card-body { color: #ff6666; }
+.header-tools { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.tool-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.35rem 0.6rem; font-size: 0.78rem; border-radius: 8px; }
+.tab-bar { grid-template-columns: repeat(5, 1fr); }
+.daily-banner { background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12)); border: 1px solid var(--accent); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.card-actions-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.full-btn { width: 100%; }
+.backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
+.medal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; opacity: 0.48; }
+.medal-card.unlocked { opacity: 1; border-color: var(--accent); background: rgba(56,189,248,0.08); }
+.medal-card h4 { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.25rem; }
+@media (max-width: 600px) { .card-actions-4 { grid-template-columns: repeat(2, 1fr); } }

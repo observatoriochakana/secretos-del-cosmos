@@ -15,36 +15,46 @@
         <h1>1.000 Secretos del Cosmos</h1>
         <p class="subtitle">Ciencia extraordinaria contada en simple</p>
       </div>
-      <div class="stats-pill">
-        <span id="xp-display">0 XP</span> | <span id="learned-display">0/1000</span>
+      <div class="header-tools">
+        <button id="btn-install-pwa" class="tool-btn hidden" title="Instalar App">Instalar</button>
+        <button id="btn-night-vision" class="tool-btn" title="Visión Nocturna Astronómica">Luz Roja</button>
+        <button id="btn-sound-toggle" class="tool-btn" title="Activar/Silenciar Sonido">Sonido: ON</button>
+        <div class="stats-pill">
+          <span id="streak-display">1d</span> | <span id="xp-display">0 XP</span> | <span id="learned-display">0/1000</span>
+        </div>
       </div>
     </div>
-        <div class="vu-panel" aria-label="Medidor de nivel de conocimiento">
+    <div class="vu-panel" aria-label="Medidor de nivel de conocimiento">
       <div class="vu-header">
         <span id="vu-rank-title" class="vu-rank">Nivel 1: Observador Nocturno</span>
         <span id="vu-score-label" class="vu-db">0 / 1000 PTS</span>
       </div>
       <div id="vu-meter-bar" class="vu-segments"></div>
     </div>
-
     <nav class="tab-bar" role="tablist">
       <button class="tab-btn active" data-tab="tarjetas">Tarjetas</button>
       <button class="tab-btn" data-tab="quiz">Quiz</button>
       <button class="tab-btn" data-tab="diccionario">Diccionario</button>
       <button class="tab-btn" data-tab="retos">Retos</button>
+      <button class="tab-btn" data-tab="logros">Logros</button>
     </nav>
   </header>
 
     <main class="container">
     <section id="tab-tarjetas" class="tab-panel active">
+      <div id="daily-secret-banner" class="daily-banner"></div>
       <div class="controls-row">
         <select id="block-filter"><option value="all">Todos los bloques (1 - 1000)</option></select>
         <select id="card-mastery-filter">
           <option value="all">Repasar: Todas</option>
+          <option value="fav">Favoritas (0)</option>
           <option value="easy">Aprendidas / Fáciles (0)</option>
           <option value="hard">Difíciles (0)</option>
           <option value="very-hard">Muy difíciles (0)</option>
         </select>
+      </div>
+      <div class="controls-row">
+        <input type="search" id="card-search" placeholder="Buscar por palabra o saltar al # (ej. 450)..." />
         <div class="mode-buttons">
           <button id="btn-order-card" class="btn-secondary active-mode">En orden</button>
           <button id="btn-random-card" class="btn-secondary">Aleatorio</button>
@@ -58,17 +68,19 @@
         </div>
         <h2 id="card-title">Cargando secreto...</h2>
         <p id="card-body" class="card-body"></p>
-        <div class="card-actions">
+        <div class="card-actions-4">
           <button id="btn-prev" class="btn-outline">Anterior</button>
-          <button id="btn-mark-learned" class="btn-primary">Marcar aprendido</button>
+          <button id="btn-fav" class="btn-outline">Favorito</button>
+          <button id="btn-share" class="btn-outline">Copiar</button>
           <button id="btn-next" class="btn-outline">Siguiente</button>
         </div>
+        <button id="btn-mark-learned" class="btn-primary full-btn" style="margin-top:0.6rem;">Marcar aprendido</button>
       </article>
     </section>
 
-    <section id="tab-quiz" class="tab-panel">
+        <section id="tab-quiz" class="tab-panel">
       <div class="panel-header">
-        <h2>Quiz Cósmico Inteligente</h2>
+        <h2>Quiz Cósmico Infinito (<span id="quiz-pool-size">0</span> preguntas)</h2>
         <div class="dict-controls">
           <select id="quiz-mastery-filter">
             <option value="all">Repasar: Todas</option>
@@ -76,7 +88,7 @@
             <option value="hard">Difíciles (0)</option>
             <option value="very-hard">Muy difíciles (0)</option>
           </select>
-          <div class="quiz-progress" style="align-self:center;">Pregunta <span id="quiz-index">1</span> de <span id="quiz-total">7</span></div>
+          <div class="quiz-progress" style="align-self:center;">Pregunta <span id="quiz-index">1</span></div>
         </div>
       </div>
       <div id="quiz-box" class="card-box">
@@ -102,7 +114,7 @@
     <section id="tab-retos" class="tab-panel">
       <div class="panel-header">
         <h2>Retos de Conocimientos</h2>
-        <p>Cada acierto o error actualiza tu nivel de dominio en toda la app.</p>
+        <p>Cada acierto o error actualiza tu VU Meter y nivel de dominio.</p>
       </div>
       <label class="option-toggle-box" for="chk-show-answer">
         <input type="checkbox" id="chk-show-answer" checked />
@@ -110,6 +122,21 @@
       </label>
       <div class="challenges-row" id="challenges-list"></div>
       <div id="challenge-arena" class="card-box hidden"></div>
+    </section>
+
+    <section id="tab-logros" class="tab-panel">
+      <div class="panel-header">
+        <h2>Sala de Medallas y Respaldo</h2>
+        <p>Desbloquea insignias astronómicas y guarda una copia de tu progreso.</p>
+      </div>
+      <div class="backup-row">
+        <button id="btn-export-data" class="btn-secondary">Exportar respaldo (.json)</button>
+        <label class="btn-outline" style="cursor:pointer; text-align:center;">
+          Importar respaldo
+          <input type="file" id="input-import-data" accept=".json" class="hidden" />
+        </label>
+      </div>
+      <div id="medals-grid" class="dict-grid"></div>
     </section>
   </main>
 

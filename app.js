@@ -1325,26 +1325,51 @@ applyCardFilters = function() {
 };
 updateMasteryCounts();
 
-// Botón Escuchar en cada concepto del Diccionario
-renderDictionary = function() {
-  const listEl = document.getElementById("dict-list");
-  const term = document.getElementById("dict-search").value.toLowerCase().trim();
-  const sel = dictCategorySelect.value;
-  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
-  document.getElementById("dict-count").textContent = filtered.length;
-  const grouped = {};
-  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
-  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+// Motor de voz optimizado para Android, iPhone y PC (sin bloqueos de cancelación ni pérdida de voz)
+let AVAILABLE_VOICES = [];
+if ("speechSynthesis" in window) {
+  const loadVoices = () => { AVAILABLE_VOICES = window.speechSynthesis.getVoices(); };
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function speakTextMobileSafe(rawText) {
+  if (!("speechSynthesis" in window)) {
+    showBonusToast("Tu navegador no soporta lectura en voz alta");
+    return;
+  }
+  const synth = window.speechSynthesis;
+  const sentences = rawText.replace(/\n+/g, ". ").split(/(?<=[.?!])\s+/).map(s => s.trim()).filter(Boolean);
+
+  const speakQueue = (idx) => {
+    if (idx >= sentences.length) return;
+    const u = new SpeechSynthesisUtterance(sentences[idx]);
+    window._currentUtterance = u;
+    const voices = AVAILABLE_VOICES.length ? AVAILABLE_VOICES : synth.getVoices();
+    const esVoice = voices.find(v => /es[-_](CL|419|MX|ES|AR|US)/i.test(v.lang)) || voices.find(v => v.lang.toLowerCase().startsWith("es"));
+    if (esVoice) { u.voice = esVoice; u.lang = esVoice.lang; }
+    else { u.lang = "es-ES"; }
+    u.rate = 0.96;
+    u.volume = 1.0;
+    u.onend = () => speakQueue(idx + 1);
+    synth.resume();
+    synth.speak(u);
+  };
+
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+    setTimeout(() => speakQueue(0), 100);
+  } else {
+    speakQueue(0);
+  }
+}
+
+document.getElementById("btn-speak").onclick = () => {
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (item) speakTextMobileSafe(`${item.title}. ${item.body}`);
 };
 
-document.getElementById("dict-list").addEventListener("click", e => {
+document.getElementById("dict-list").onclick = e => {
   const btn = e.target.closest(".dict-speak-btn");
-  if (!btn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(decodeURIComponent(btn.dataset.speak));
-  u.lang = "es-ES";
-  u.rate = 0.98;
-  window.speechSynthesis.speak(u);
-});
-
-renderDictionary();
+  if (btn) speakTextMobileSafe(decodeURIComponent(btn.dataset.speak));
+};

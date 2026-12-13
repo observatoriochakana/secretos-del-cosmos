@@ -1396,63 +1396,37 @@ document.getElementById("dict-list").onclick = e => {
   if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
 };
 
-// Motor de voz híbrido: Audio MP3 real para móviles + respaldo offline local
-let ACTIVE_AUDIO = null;
-
-function speakTextMobileSafe(rawText) {
-  const cleanText = rawText
-    .replace(/[*#—–]/g, " ")
-    .replace(/°C/g, " grados Celsius")
-    .replace(/\n+/g, ". ")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-
-  if (ACTIVE_AUDIO) {
-    ACTIVE_AUDIO.pause();
-    ACTIVE_AUDIO = null;
-  }
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-
-  // Dividir en fragmentos de hasta 180 caracteres para reproducción continua fluida
-  const chunks = cleanText.match(/.{1,180}(?:\s|$)/g) || [cleanText];
-  let idx = 0;
-
-  function playNextChunk() {
-    if (idx >= chunks.length) return;
-    const part = encodeURIComponent(chunks[idx].trim());
-    const url = `https://google.com{part}`;
-    const audio = new Audio(url);
-    ACTIVE_AUDIO = audio;
-
-    audio.onplay = () => {
-      if (idx === 0) showBonusToast("Leyendo en voz alta...");
-    };
-    audio.onended = () => {
-      idx++;
-      playNextChunk();
-    };
-    audio.onerror = () => {
-      // Si no hay internet (modo offline), usar motor nativo del dispositivo
-      if ("speechSynthesis" in window) {
-        const u = new SpeechSynthesisUtterance(cleanText);
-        u.lang = "es-ES";
-        window.speechSynthesis.speak(u);
-      }
-    };
-    audio.play().catch(() => audio.onerror());
-  }
-
-  playNextChunk();
+// Motor de voz directo (idéntico al de kimun-app) + Botón Escuchar en Diccionario
+function speakTextClean(rawText) {
+  if (!("speechSynthesis" in window)) return;
+  const cleanText = rawText.replace(/[*#—–]/g, " ").replace(/°C/g, " grados Celsius").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim();
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  utterance.lang = "es-CL";
+  utterance.rate = 0.95;
+  window.speechSynthesis.speak(utterance);
 }
+
+renderDictionary = function() {
+  const listEl = document.getElementById("dict-list");
+  if (!listEl) return;
+  const term = document.getElementById("dict-search").value.toLowerCase().trim();
+  const sel = dictCategorySelect.value;
+  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+  document.getElementById("dict-count").textContent = filtered.length;
+  const grouped = {};
+  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+};
 
 document.getElementById("btn-speak").onclick = () => {
   const it = STATE.filteredSecrets[STATE.currentIndex];
-  if (it) speakTextMobileSafe(`${it.title}. ${it.body}`);
+  if (it) speakTextClean(`${it.title}. ${it.body}`);
 };
 
 document.getElementById("dict-list").onclick = e => {
   const b = e.target.closest(".dict-speak-btn");
-  if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
+  if (b) speakTextClean(decodeURIComponent(b.dataset.speak));
 };
+
+renderDictionary();

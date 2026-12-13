@@ -624,3 +624,13 @@ ALL_QUIZ_POOL.forEach(item => {
 });
 renderCard();
 renderQuiz();
+
+// Conectar las 2.338 preguntas limpias extraídas de los libros PDF
+if (typeof BOOK_QUIZZES !== "undefined" && BOOK_QUIZZES.length > 0) {
+  const cleanPool = ALL_QUIZ_POOL.filter(x => x.type !== "tf" && x.type !== "data");
+  ALL_QUIZ_POOL.length = 0;
+  ALL_QUIZ_POOL.push(...cleanPool, ...BOOK_QUIZZES);
+  ALL_QUIZ_POOL.sort(() => Math.random() - 0.5);
+  document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+  renderQuiz();
+}

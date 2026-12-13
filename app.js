@@ -1288,3 +1288,39 @@ recordResult = function(key, isCorrect, customPts = null) {
   }
   _recordWithShields(key, isCorrect, customPts);
 };
+
+// Repetición Espaciada real (SM-2) para tarjetas y preguntas
+const SRS_DATES = JSON.parse(localStorage.getItem("cosmos_srs_dates") || "{}");
+
+const _recordWithSRS = recordResult;
+recordResult = function(key, isCorrect, customPts = null) {
+  const prevInterval = SRS_DATES[key]?.interval || 0;
+  const nextInterval = isCorrect ? (prevInterval === 0 ? 1 : prevInterval === 1 ? 3 : prevInterval * 2) : 0;
+  SRS_DATES[key] = { interval: nextInterval, nextDue: Date.now() + nextInterval * 86400000 };
+  localStorage.setItem("cosmos_srs_dates", JSON.stringify(SRS_DATES));
+  _recordWithSRS(key, isCorrect, customPts);
+};
+
+const _updateCountsWithDue = updateMasteryCounts;
+updateMasteryCounts = function() {
+  _updateCountsWithDue();
+  const dueCount = SECRETS.filter(s => SRS_DATES[`s_${s.id}`] && SRS_DATES[`s_${s.id}`].nextDue <= Date.now()).length;
+  const cm = document.getElementById("card-mastery-filter");
+  if (cm && cm.options[1]?.value === "due") {
+    cm.options[1].textContent = `Repaso Hoy (${dueCount})`;
+  }
+};
+
+const _applyFiltersWithDue = applyCardFilters;
+applyCardFilters = function() {
+  const mVal = document.getElementById("card-mastery-filter").value;
+  if (mVal !== "due") return _applyFiltersWithDue();
+  const bVal = blockSelect.value;
+  STATE.filteredSecrets = SECRETS.filter(s =>
+    (bVal === "all" || s.block === Number(bVal)) &&
+    SRS_DATES[`s_${s.id}`] && SRS_DATES[`s_${s.id}`].nextDue <= Date.now()
+  );
+  STATE.currentIndex = 0;
+  renderCard();
+};
+updateMasteryCounts();

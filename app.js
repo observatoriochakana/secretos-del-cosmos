@@ -586,3 +586,41 @@ ALL_QUIZ_POOL.forEach(item => {
   item.answer = isTrue ? 0 : 1;
 });
 renderQuiz();
+
+// Reunir nombres propios compuestos (Vía Láctea, Sistema Solar, Big Bang, etc.) y reconstruir Verdadero/Falso
+SECRETS.forEach(s => {
+  s.title = s.title.replace(/\n+/g, " ").replace(/\s{2,}/g, " ").trim();
+  s.body = s.body.replace(/\n([A-ZÁÉÍÓÚÑ][a-záéíóúñ*]+)/g, " $1").replace(/\.\s*\./g, ".");
+});
+
+ALL_QUIZ_POOL.forEach(item => {
+  if (item.type !== "tf") return;
+  const id = Number(item.key.replace("sv_", ""));
+  const s = SECRETS.find(x => x.id === id);
+  if (!s) return;
+  const isTrue = id % 2 === 0;
+  const firstSentence = (s.body.split(/(?<=[.?!])\s+/)[0] || s.body).trim();
+  let statement = s.title.length < 48 && firstSentence.length > 25 ? firstSentence : s.title;
+  if (!isTrue) {
+    const swaps = [
+      [/\bMercurio\b/, "Neptuno"], [/\bVenus\b/, "Urano"], [/\bMarte\b/, "Saturno"],
+      [/\bJúpiter\b/, "Mercurio"], [/\bSaturno\b/, "Marte"], [/\bUrano\b/, "Venus"],
+      [/\bNeptuno\b/, "Júpiter"], [/\bla Tierra\b/, "Plutón"], [/\bla Luna\b/, "el Sol"],
+      [/\bel Sol\b/, "la Luna"], [/\baños luz\b/, "kilómetros"], [/\bkilómetros\b/, "años luz"]
+    ];
+    let changed = false;
+    for (const [rx, rep] of swaps) {
+      if (rx.test(statement)) { statement = statement.replace(rx, rep); changed = true; break; }
+    }
+    if (!changed) {
+      const mNum = statement.match(/\b(\d+)\b/);
+      if (mNum) statement = statement.replace(mNum[1], String(Number(mNum[1]) + 17));
+      else statement = "Es científicamente falso que " + statement.charAt(0).toLowerCase() + statement.slice(1);
+    }
+  }
+  item.q = `Verdadero o Falso: "${statement}"`;
+  item.info = `${s.title}. ${firstSentence}`;
+  item.answer = isTrue ? 0 : 1;
+});
+renderCard();
+renderQuiz();

@@ -1333,48 +1333,6 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-function speakTextMobileSafe(rawText) {
-  if (!("speechSynthesis" in window)) {
-    showBonusToast("Este navegador no tiene motor de voz");
-    return;
-  }
-  const synth = window.speechSynthesis;
-  const cleanText = rawText
-    .replace(/[*#—–]/g, " ")
-    .replace(/°C/g, " grados Celsius")
-    .replace(/\n+/g, ". ")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-
-  synth.cancel();
-  const u = new SpeechSynthesisUtterance(cleanText);
-  window._currentUtterance = u;
-
-  const voices = AVAILABLE_VOICES.length ? AVAILABLE_VOICES : synth.getVoices();
-  const esVoice = voices.find(v => /es[-_](CL|419|MX|ES|AR|US)/i.test(v.lang)) || voices.find(v => v.lang.toLowerCase().startsWith("es"));
-  if (esVoice) { u.voice = esVoice; u.lang = esVoice.lang; }
-  else { u.lang = "es-ES"; }
-
-  u.rate = 0.96;
-  u.pitch = 1.0;
-  u.volume = 1.0;
-  u.onstart = () => showBonusToast("Leyendo en voz alta...");
-  u.onerror = (ev) => showBonusToast("Activa 'Síntesis de voz de Google' en Ajustes del teléfono (" + (ev.error || "sin voz") + ")");
-
-  synth.speak(u);
-  if (synth.paused) synth.resume();
-}
-
-document.getElementById("btn-speak").onclick = () => {
-  const item = STATE.filteredSecrets[STATE.currentIndex];
-  if (item) speakTextMobileSafe(`${item.title}. ${item.body}`);
-};
-
-document.getElementById("dict-list").onclick = e => {
-  const btn = e.target.closest(".dict-speak-btn");
-  if (btn) speakTextMobileSafe(decodeURIComponent(btn.dataset.speak));
-};
-
 // Botón Escuchar en Diccionario + Motor de voz directo para móvil y PC
 function speakTextMobileSafe(rawText) {
   if (!("speechSynthesis" in window)) {

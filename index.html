@@ -187,10 +187,17 @@
         </div>
         <div class="card-box">
           <div class="card-meta"><span>Calculadora Cósmica</span></div>
-          <div style="display:flex; gap:0.4rem; margin-bottom:0.5rem;">
-            <input type="number" id="calc-weight" placeholder="Tu peso (kg)" value="70" />
-            <input type="number" id="calc-age" placeholder="Tu edad (años)" value="30" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.55rem;">
+            <label style="font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:2px;">
+              Peso (kg):
+              <input type="number" id="calc-weight" placeholder="Tu peso (kg)" value="70" />
+            </label>
+            <label style="font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:2px;">
+              Edad (años):
+              <input type="number" id="calc-age" placeholder="Tu edad (años)" value="30" />
+            </label>
           </div>
+
           <p id="calc-results" style="font-size:0.84rem; color:#dbeafe; line-height:1.45;"></p>
         </div>
       </div>

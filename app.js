@@ -324,3 +324,46 @@ document.getElementById("btn-install-pwa").addEventListener("click", async () =>
 document.getElementById("btn-reset-progress").addEventListener("click", () => { STATE.xp = 0; STATE.learned = []; STATE.favs = []; STATE.mastery = {}; STATE.vuScore = 0; updateVuMeter(0); saveState(); applyCardFilters(); renderQuiz(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 updateVuMeter(0); saveState(); renderCard(); renderQuiz(); renderDictionary(); renderChallenges();
+
+let COMBO_STREAK = Number(localStorage.getItem("cosmos_combo") || 0);
+
+recordResult = function(key, isCorrect) {
+  if (!STATE.mastery[key]) STATE.mastery[key] = { right: 0, wrong: 0 };
+  if (isCorrect) {
+    STATE.mastery[key].right++;
+    if (STATE.mastery[key].wrong > 0 && STATE.mastery[key].right >= 2) STATE.mastery[key].wrong--;
+    COMBO_STREAK++;
+    let pts = 1;
+    if (COMBO_STREAK % 10 === 0) {
+      pts += 10;
+      const dbLabel = document.getElementById("vu-score-label");
+      if (dbLabel) dbLabel.style.color = "#4ade80";
+      setTimeout(() => { if (dbLabel) dbLabel.style.color = ""; }, 1500);
+    }
+    playTone("ok");
+    updateVuMeter(pts);
+  } else {
+    STATE.mastery[key].wrong++;
+    COMBO_STREAK = 0;
+    playTone("err");
+    updateVuMeter(-1);
+  }
+  localStorage.setItem("cosmos_combo", COMBO_STREAK);
+  saveState();
+};
+
+// Separar párrafos pegados en textos importados desde Word
+SECRETS.forEach(s => {
+  s.body = s.body.replace(/([a-záéíóúñ\?\!\)])([A-ZÁÉÍÓÚÑ¿¡])/g, "$1\n$2");
+});
+renderCard();
+
+// Atajos de teclado: Flechas Izquierda/Derecha para navegar tarjetas y Espacio para Marcar aprendido
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const cardsActive = document.getElementById("tab-tarjetas").classList.contains("active");
+  if (!cardsActive) return;
+  if (e.key === "ArrowRight") document.getElementById("btn-next").click();
+  if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+  if (e.key === " ") { e.preventDefault(); document.getElementById("btn-mark-learned").click(); }
+});

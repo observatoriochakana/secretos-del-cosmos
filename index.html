@@ -142,8 +142,22 @@
 
   <footer class="app-footer">
     <span>Modo 100 % Offline activo</span>
+    <button id="btn-open-feedback" class="btn-link">Reportar un problema o dar sugestión</button>
     <button id="btn-reset-progress" class="btn-link">Reiniciar progreso</button>
   </footer>
+
+  <div id="feedback-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Reportar un problema o dar sugestión</h3>
+      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.65rem;">Para: edicioneschalkana@gmail.com</p>
+      <textarea id="feedback-text" rows="4" class="modal-textarea">Problema o sugestión para app 1.000 Secretos del Cosmos: </textarea>
+      <div class="arena-actions" style="justify-content:flex-end;">
+        <button id="btn-close-feedback" class="btn-secondary">Cancelar</button>
+        <button id="btn-send-feedback" class="btn-primary">Enviar mensaje</button>
+      </div>
+    </div>
+  </div>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

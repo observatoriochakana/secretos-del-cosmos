@@ -428,3 +428,8 @@ select, input[type="search"] { padding: 0.48rem 0.7rem; font-size: 0.88rem; }
 .card-body { font-size: 0.95rem; margin-bottom: 0.85rem; line-height: 1.45; }
 .card-actions-4 button, #btn-mark-learned { padding: 0.5rem 0.6rem; font-size: 0.85rem; }
 .app-footer { padding: 0.55rem; font-size: 0.75rem; }
+
+.modal-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 15, 0.78); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
+.modal-card { background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; padding: 1.25rem; width: 100%; max-width: 440px; }
+.modal-card h3 { font-size: 1.05rem; margin-bottom: 0.25rem; color: var(--accent); }
+.modal-textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 0.7rem; font-family: inherit; font-size: 0.92rem; resize: vertical; }

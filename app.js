@@ -367,3 +367,23 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
   if (e.key === " ") { e.preventDefault(); document.getElementById("btn-mark-learned").click(); }
 });
+
+const fbModal = document.getElementById("feedback-modal");
+const fbText = document.getElementById("feedback-text");
+const fbPrefix = "Problema o sugestión para app 1.000 Secretos del Cosmos: ";
+
+document.getElementById("btn-open-feedback").addEventListener("click", () => {
+  if (!fbText.value.startsWith(fbPrefix)) fbText.value = fbPrefix;
+  fbModal.classList.remove("hidden");
+  fbText.focus();
+  fbText.setSelectionRange(fbText.value.length, fbText.value.length);
+});
+
+document.getElementById("btn-close-feedback").addEventListener("click", () => fbModal.classList.add("hidden"));
+
+document.getElementById("btn-send-feedback").addEventListener("click", () => {
+  const subject = encodeURIComponent("Problema o sugestión para app 1.000 Secretos del Cosmos");
+  const body = encodeURIComponent(fbText.value.trim());
+  window.location.href = `mailto:edicioneschalkana@gmail.com{subject}&body=${body}`;
+  fbModal.classList.add("hidden");
+});

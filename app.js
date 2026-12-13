@@ -1324,3 +1324,27 @@ applyCardFilters = function() {
   renderCard();
 };
 updateMasteryCounts();
+
+// Botón Escuchar en cada concepto del Diccionario
+renderDictionary = function() {
+  const listEl = document.getElementById("dict-list");
+  const term = document.getElementById("dict-search").value.toLowerCase().trim();
+  const sel = dictCategorySelect.value;
+  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+  document.getElementById("dict-count").textContent = filtered.length;
+  const grouped = {};
+  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+};
+
+document.getElementById("dict-list").addEventListener("click", e => {
+  const btn = e.target.closest(".dict-speak-btn");
+  if (!btn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(decodeURIComponent(btn.dataset.speak));
+  u.lang = "es-ES";
+  u.rate = 0.98;
+  window.speechSynthesis.speak(u);
+});
+
+renderDictionary();

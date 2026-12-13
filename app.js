@@ -555,3 +555,33 @@ quizMasteryEl.onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
 btnNextQuizEl.onclick = () => { STATE.quizIndex++; renderQuiz(); };
 
 renderQuiz();
+
+// Reconstruir preguntas de Verdadero o Falso con frases 100 % completas y naturales
+ALL_QUIZ_POOL.forEach(item => {
+  if (item.type !== "tf") return;
+  const id = Number(item.key.replace("sv_", ""));
+  const s = SECRETS.find(x => x.id === id);
+  if (!s) return;
+  const isTrue = id % 2 === 0;
+  let statement = s.title;
+  if (!isTrue) {
+    const swaps = [
+      [/\bMercurio\b/, "Neptuno"], [/\bVenus\b/, "Urano"], [/\bMarte\b/, "Saturno"],
+      [/\bJúpiter\b/, "Mercurio"], [/\bSaturno\b/, "Marte"], [/\bUrano\b/, "Venus"],
+      [/\bNeptuno\b/, "Júpiter"], [/\bla Tierra\b/, "Plutón"], [/\bla Luna\b/, "el Sol"],
+      [/\bel Sol\b/, "la Luna"], [/\baños luz\b/, "kilómetros"], [/\bkilómetros\b/, "años luz"]
+    ];
+    let changed = false;
+    for (const [rx, rep] of swaps) {
+      if (rx.test(statement)) { statement = statement.replace(rx, rep); changed = true; break; }
+    }
+    if (!changed) {
+      const mNum = statement.match(/\b(\d+)\b/);
+      if (mNum) statement = statement.replace(mNum[1], String(Number(mNum[1]) + 17));
+      else statement = "La ciencia ha demostrado que es completamente falso que " + statement.charAt(0).toLowerCase() + statement.slice(1);
+    }
+  }
+  item.q = `Verdadero o Falso: "${statement}"`;
+  item.answer = isTrue ? 0 : 1;
+});
+renderQuiz();

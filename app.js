@@ -1067,3 +1067,26 @@ document.getElementById("btn-export-clean-data").onclick = () => {
   const blob = new Blob([JSON.stringify(cleanBooks, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "book_quizzes_limpio.json"; a.click();
 };
+
+// Eliminar cualquier pregunta que no esté en español y activar botón Actualizar
+const ES_WORDS_RX = /\b(el|la|los|las|un|una|unos|unas|del|al|por|para|con|sin|sobre|entre|como|más|pero|que|se|su|sus|es|son|fue|está|están)\b/i;
+const FOREIGN_RX = /\b(the|and|with|from|which|that|this|these|der|die|das|und|mit|vor|einem|einer|nicht|auch|abb|fig|chapter|dans|avec|pour|les|des)\b/i;
+
+for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
+  const txt = ALL_QUIZ_POOL[i].q;
+  if (!ES_WORDS_RX.test(txt) || FOREIGN_RX.test(txt)) {
+    ALL_QUIZ_POOL.splice(i, 1);
+  }
+}
+
+document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+updateMasteryCounts();
+renderQuiz();
+
+document.getElementById("btn-force-update").addEventListener("click", async () => {
+  if ("caches" in window) {
+    const keys = await caches.keys();
+    await Promise.all(keys.map(k => caches.delete(k)));
+  }
+  window.location.reload();
+});

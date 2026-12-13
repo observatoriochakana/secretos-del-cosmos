@@ -1196,3 +1196,45 @@ renderMedals = function() {
     }).join("");
 };
 renderMedals();
+
+// Unificar recordResult limpio: +1 PT (o puntos de reto) al acertar, -1 PT al fallar, y actualización inmediata en Logros
+recordResult = function(key, isCorrect, customPts = null) {
+  if (!STATE.mastery[key]) STATE.mastery[key] = { right: 0, wrong: 0 };
+  const inChallenge = document.getElementById("tab-retos").classList.contains("active");
+
+  if (isCorrect) {
+    STATE.mastery[key].right++;
+    if (STATE.mastery[key].wrong > 0 && STATE.mastery[key].right >= 2) STATE.mastery[key].wrong--;
+    if (inChallenge && !STATE.challengeKeys.includes(key)) {
+      STATE.challengeKeys.push(key);
+      localStorage.setItem("cosmos_challenge_keys", JSON.stringify(STATE.challengeKeys));
+    }
+    COMBO_STREAK++;
+    let pts = customPts !== null ? customPts : 1;
+    if (COMBO_STREAK % 10 === 0) {
+      pts += 10;
+      showBonusToast("¡Regalo de Racha! 10 aciertos seguidos: +10 PTS de bonificación");
+    }
+    playTone("ok");
+    updateVuMeter(pts);
+  } else {
+    STATE.mastery[key].wrong++;
+    if (STATE.mastery[key].right > 0) STATE.mastery[key].right--;
+    COMBO_STREAK = 0;
+    playTone("err");
+    updateVuMeter(-1);
+  }
+
+  localStorage.setItem("cosmos_combo", COMBO_STREAK);
+  saveState();
+  updateMasteryCounts();
+  renderMedals();
+
+  const badge = document.getElementById("quiz-badge");
+  if (badge) {
+    const diff = getDifficulty(key);
+    const labels = { new: "Nueva", easy: "Fácil", hard: "Difícil", "very-hard": "Muy difícil" };
+    badge.className = `badge ${diff}`;
+    badge.textContent = labels[diff];
+  }
+};

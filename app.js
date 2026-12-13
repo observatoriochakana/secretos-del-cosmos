@@ -822,3 +822,16 @@ ALL_QUIZ_POOL.forEach((item, idx) => {
 });
 
 renderQuiz();
+
+// Filtrar frases autorreferenciales o de índice de libros (ej. "En este apartado describo...")
+const META_BOOK_RX = /\b(en este apartado|este capítulo|este libro|esta sección|describo|explico|veremos|vimos|mencioné|presento|como se muestra|siguiente figura|anteriormente|más adelante|el autor|nos ocuparemos|en estas páginas)\b/i;
+
+for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
+  if (META_BOOK_RX.test(ALL_QUIZ_POOL[i].q)) {
+    ALL_QUIZ_POOL.splice(i, 1);
+  }
+}
+
+document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+updateMasteryCounts();
+renderQuiz();

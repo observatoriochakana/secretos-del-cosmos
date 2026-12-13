@@ -221,14 +221,50 @@ document.getElementById("btn-mark-learned").addEventListener("click", () => {
   if (item && !STATE.learned.includes(item.id)) { STATE.learned.push(item.id); STATE.xp += 10; recordResult(`s_${item.id}`, true); renderCard(); }
 });
 
+const SECRET_QUIZZES = SECRETS.flatMap((s, i) => {
+  const blockObj = BLOCKS.find(b => b.id === s.block);
+  const otherTitles = SECRETS.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.title);
+  const optsTitle = [s.title, ...otherTitles].sort(() => Math.random() - 0.5);
+
+  const otherBlocks = BLOCKS.filter(b => b.id !== s.block).sort(() => Math.random() - 0.5).slice(0, 3).map(b => b.name);
+  const optsBlock = [blockObj.name, ...otherBlocks].sort(() => Math.random() - 0.5);
+
+  const firstSentence = s.body.split("\n")[0];
+  const isTrue = i % 2 === 0;
+  const fakeS = SECRETS[(i + 37) % SECRETS.length];
+  const statement = isTrue ? s.title : `${s.title.split(":")[0]} ocurre exactamente igual que en ${fakeS.title.slice(0, 35)}...`;
+
+  return [
+    { q: `Según este dato: "${firstSentence}" ¿Cuál es el secreto correcto?`, options: optsTitle, answer: optsTitle.indexOf(s.title), info: `Secreto #${s.id}: ${s.title}`, key: `st_${s.id}` },
+    { q: `¿A qué área astronómica corresponde: "${s.title}"?`, options: optsBlock, answer: optsBlock.indexOf(blockObj.name), info: `Pertenece al Bloque ${s.block}: ${blockObj.name}.`, key: `sb_${s.id}` },
+    { q: `Verdadero o Falso: "${statement}"`, options: ["Verdadero", "Falso"], answer: isTrue ? 0 : 1, info: `${s.title}. ${firstSentence}`, key: `sv_${s.id}` }
+  ];
+});
+const DATA_QUIZZES = SECRETS.map(s => {
+  const m = s.body.match(/\b(\d+(?:[.,]\d+)?\s*(?:kilómetros|años luz|grados|días|horas|millones|billones|%|veces))\b/i);
+  if (!m) return null;
+  const realVal = m[1];
+  const num = parseFloat(realVal.replace(".", "").replace(",", "."));
+  if (isNaN(num) || num <= 1) return null;
+  const unit = realVal.replace(/^[\d.,\s]+/, "");
+  const fakes = [Math.round(num * 2) + " " + unit, Math.max(1, Math.round(num / 2)) + " " + unit, Math.round(num * 10) + " " + unit];
+  const opts = [...new Set([realVal, ...fakes])].slice(0, 4).sort(() => Math.random() - 0.5);
+  if (opts.length < 3) return null;
+  const masked = s.body.split("\n")[0].replace(realVal, "[ ___ ]");
+  return { q: `Completa el dato científico (${s.title}): "${masked}"`, options: opts, answer: opts.indexOf(realVal), info: `El valor exacto es ${realVal}.`, key: `sd_${s.id}` };
+}).filter(Boolean);
+
 const ALL_QUIZ_POOL = [
   ...QUIZ_QUESTIONS.map((q, i) => ({ ...q, key: `q_${i}` })),
   ...DICTIONARY.map((d, i) => {
-    const others = DICTIONARY.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 2);
+    const others = DICTIONARY.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 3);
     const opts = [d.term, ...others.map(o => o.term)].sort(() => Math.random() - 0.5);
     return { q: `¿Qué concepto astronómico corresponde a: "${d.def}"?`, options: opts, answer: opts.indexOf(d.term), info: `${d.term}: ${d.def}`, key: `dq_${i}` };
-  })
-];
+  }),
+  ...SECRET_QUIZZES,
+  ...DATA_QUIZZES
+].sort(() => Math.random() - 0.5);
+
 document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
 
 function renderQuiz() {

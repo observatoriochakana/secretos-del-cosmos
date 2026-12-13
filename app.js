@@ -250,7 +250,7 @@ function renderQuiz() {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#quiz-options .option-btn").forEach(b => b.disabled = true);
       const fb = document.getElementById("quiz-feedback");
-      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+20 XP). ${qObj.info}`; STATE.xp += 20; recordResult(qObj.key, true); }
+      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+1 XP). ${qObj.info}`; STATE.xp += 20; recordResult(qObj.key, true); }
       else { btn.classList.add("wrong"); document.querySelectorAll("#quiz-options .option-btn")[qObj.answer].classList.add("correct"); fb.textContent = `Incorrecto. ${qObj.info}`; recordResult(qObj.key, false); }
       document.getElementById("btn-next-question").classList.remove("hidden");
     });
@@ -402,3 +402,12 @@ renderCard = function() {
   }
 };
 renderCard();
+
+// Sincronizar contador superior (PTS) exactamente con el VU Meter (+1 PT / +10 bonus)
+const _origSaveState = saveState;
+saveState = function() {
+  STATE.xp = STATE.vuScore;
+  _origSaveState();
+  document.getElementById("xp-display").textContent = `${STATE.vuScore} PTS`;
+};
+saveState();

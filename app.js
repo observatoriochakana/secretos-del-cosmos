@@ -221,45 +221,49 @@ document.getElementById("btn-mark-learned").addEventListener("click", () => {
   if (item && !STATE.learned.includes(item.id)) { STATE.learned.push(item.id); STATE.xp += 10; recordResult(`s_${item.id}`, true); renderCard(); }
 });
 
+SECRETS.forEach(s => {
+  const splitTitle = s.title.match(/^([^.?!]+[.?!]?)([A-ZÁÉÍÓÚÑ¿¡].*)$/);
+  if (splitTitle && splitTitle[1].length > 15) {
+    s.title = splitTitle[1].trim();
+    s.body = (splitTitle[2] + "\n" + s.body).trim();
+  }
+  s.body = s.body.replace(/([a-záéíóúñ\?\!\)])([A-ZÁÉÍÓÚÑ¿¡])/g, "$1\n$2");
+});
+
 const SECRET_QUIZZES = SECRETS.flatMap((s, i) => {
   const blockObj = BLOCKS.find(b => b.id === s.block);
   const otherTitles = SECRETS.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.title);
   const optsTitle = [s.title, ...otherTitles].sort(() => Math.random() - 0.5);
-
   const otherBlocks = BLOCKS.filter(b => b.id !== s.block).sort(() => Math.random() - 0.5).slice(0, 3).map(b => b.name);
   const optsBlock = [blockObj.name, ...otherBlocks].sort(() => Math.random() - 0.5);
-
   const firstSentence = s.body.split("\n")[0];
   const isTrue = i % 2 === 0;
   const fakeS = SECRETS[(i + 37) % SECRETS.length];
-  const statement = isTrue ? s.title : `${s.title.split(":")[0]} ocurre exactamente igual que en ${fakeS.title.slice(0, 35)}...`;
-
+  const statement = isTrue ? s.title : `${s.title.split(":")[0]} ocurre igual que en ${fakeS.title.slice(0, 40)}...`;
   return [
-    { q: `Según este dato: "${firstSentence}" ¿Cuál es el secreto correcto?`, options: optsTitle, answer: optsTitle.indexOf(s.title), info: `Secreto #${s.id}: ${s.title}`, key: `st_${s.id}` },
-    { q: `¿A qué área astronómica corresponde: "${s.title}"?`, options: optsBlock, answer: optsBlock.indexOf(blockObj.name), info: `Pertenece al Bloque ${s.block}: ${blockObj.name}.`, key: `sb_${s.id}` },
-    { q: `Verdadero o Falso: "${statement}"`, options: ["Verdadero", "Falso"], answer: isTrue ? 0 : 1, info: `${s.title}. ${firstSentence}`, key: `sv_${s.id}` }
+    { type: "secret", q: `Según este dato: "${firstSentence}" ¿Cuál es el secreto correcto?`, options: optsTitle, answer: optsTitle.indexOf(s.title), info: `Secreto #${s.id}: ${s.title}`, key: `st_${s.id}` },
+    { type: "block", q: `¿A qué área astronómica corresponde: "${s.title}"?`, options: optsBlock, answer: optsBlock.indexOf(blockObj.name), info: `Bloque ${s.block}: ${blockObj.name}.`, key: `sb_${s.id}` },
+    { type: "tf", q: `Verdadero o Falso: "${statement}"`, options: ["Verdadero", "Falso"], answer: isTrue ? 0 : 1, info: `${s.title}. ${firstSentence}`, key: `sv_${s.id}` }
   ];
 });
+
 const DATA_QUIZZES = SECRETS.map(s => {
   const m = s.body.match(/\b(\d+(?:[.,]\d+)?\s*(?:kilómetros|años luz|grados|días|horas|millones|billones|%|veces))\b/i);
   if (!m) return null;
-  const realVal = m[1];
-  const num = parseFloat(realVal.replace(".", "").replace(",", "."));
+  const realVal = m[1], num = parseFloat(realVal.replace(".", "").replace(",", "."));
   if (isNaN(num) || num <= 1) return null;
   const unit = realVal.replace(/^[\d.,\s]+/, "");
-  const fakes = [Math.round(num * 2) + " " + unit, Math.max(1, Math.round(num / 2)) + " " + unit, Math.round(num * 10) + " " + unit];
-  const opts = [...new Set([realVal, ...fakes])].slice(0, 4).sort(() => Math.random() - 0.5);
+  const opts = [...new Set([realVal, Math.round(num * 2) + " " + unit, Math.max(1, Math.round(num / 2)) + " " + unit, Math.round(num * 10) + " " + unit])].slice(0, 4).sort(() => Math.random() - 0.5);
   if (opts.length < 3) return null;
-  const masked = s.body.split("\n")[0].replace(realVal, "[ ___ ]");
-  return { q: `Completa el dato científico (${s.title}): "${masked}"`, options: opts, answer: opts.indexOf(realVal), info: `El valor exacto es ${realVal}.`, key: `sd_${s.id}` };
+  return { type: "data", q: `Completa el dato (${s.title}): "${s.body.split("\n")[0].replace(realVal, "[ ___ ]")}"`, options: opts, answer: opts.indexOf(realVal), info: `Valor exacto: ${realVal}.`, key: `sd_${s.id}` };
 }).filter(Boolean);
 
 const ALL_QUIZ_POOL = [
-  ...QUIZ_QUESTIONS.map((q, i) => ({ ...q, key: `q_${i}` })),
+  ...QUIZ_QUESTIONS.map((q, i) => ({ ...q, type: "dict", key: `q_${i}` })),
   ...DICTIONARY.map((d, i) => {
     const others = DICTIONARY.filter((_, idx) => idx !== i).sort(() => Math.random() - 0.5).slice(0, 3);
     const opts = [d.term, ...others.map(o => o.term)].sort(() => Math.random() - 0.5);
-    return { q: `¿Qué concepto astronómico corresponde a: "${d.def}"?`, options: opts, answer: opts.indexOf(d.term), info: `${d.term}: ${d.def}`, key: `dq_${i}` };
+    return { type: "dict", q: `¿Qué concepto astronómico corresponde a: "${d.def}"?`, options: opts, answer: opts.indexOf(d.term), info: `${d.term}: ${d.def}`, key: `dq_${i}` };
   }),
   ...SECRET_QUIZZES,
   ...DATA_QUIZZES
@@ -447,3 +451,107 @@ saveState = function() {
   document.getElementById("xp-display").textContent = `${STATE.vuScore} PTS`;
 };
 saveState();
+
+function showBonusToast(msg) {
+  const toast = document.getElementById("bonus-toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  playTone("ok");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3800);
+}
+
+const _prevRecord = recordResult;
+recordResult = function(key, isCorrect, customPts = null) {
+  const beforeCombo = COMBO_STREAK;
+  _prevRecord(key, isCorrect);
+  if (isCorrect) {
+    if (customPts !== null) updateVuMeter(customPts - 1);
+    if (COMBO_STREAK > beforeCombo && COMBO_STREAK % 10 === 0) {
+      showBonusToast(`¡Regalo de Racha! 10 aciertos seguidos: +10 PTS de bonificación`);
+    }
+  }
+};
+
+document.getElementById("quiz-type-filter").addEventListener("change", () => { STATE.quizIndex = 0; renderQuiz(); });
+renderQuiz = function() {
+  const f = document.getElementById("quiz-mastery-filter").value;
+  const t = document.getElementById("quiz-type-filter").value;
+  const list = ALL_QUIZ_POOL.filter(item => (f === "all" || getDifficulty(item.key) === f) && (t === "all" || item.type === t));
+  const badge = document.getElementById("quiz-badge");
+  if (!list.length) { document.getElementById("quiz-question").textContent = "No hay preguntas en este filtro aún."; document.getElementById("quiz-options").innerHTML = ""; badge.textContent = "-"; return; }
+  const qObj = list[STATE.quizIndex % list.length];
+  const diff = getDifficulty(qObj.key);
+  const labels = { new: "Nueva", easy: "Fácil", hard: "Difícil", "very-hard": "Muy difícil" };
+  badge.className = `badge ${diff}`; badge.textContent = labels[diff];
+  document.getElementById("quiz-index").textContent = `${(STATE.quizIndex % list.length) + 1} / ${list.length}`;
+  document.getElementById("quiz-question").textContent = qObj.q;
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("btn-next-question").classList.add("hidden");
+  const opts = document.getElementById("quiz-options"); opts.innerHTML = "";
+  qObj.options.forEach((txt, idx) => {
+    const btn = document.createElement("button"); btn.className = "option-btn"; btn.textContent = txt;
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#quiz-options .option-btn").forEach(b => b.disabled = true);
+      const fb = document.getElementById("quiz-feedback");
+      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+1 PT). ${qObj.info}`; recordResult(qObj.key, true, 1); }
+      else { btn.classList.add("wrong"); document.querySelectorAll("#quiz-options .option-btn")[qObj.answer].classList.add("correct"); fb.textContent = `Incorrecto. ${qObj.info}`; recordResult(qObj.key, false); }
+      document.getElementById("btn-next-question").classList.remove("hidden");
+    });
+    opts.appendChild(btn);
+  });
+};
+renderQuiz();
+
+const CHALLENGE_RULES = [
+  { id: "c1", title: "Reto Relámpago (60s)", desc: "+2 PTS por acierto (+1x bono = 20 PTS si aciertas las 5).", pts: 2, filter: null },
+  { id: "c2", title: "Cazador de Mitos", desc: "+5 PTS por acierto (+1x bono = 50 PTS si aciertas las 5).", pts: 5, filter: "tf" },
+  { id: "c3", title: "Desafío Experto", desc: "+10 PTS por acierto (+1x bono = 100 PTS si aciertas las 5).", pts: 10, filter: "data" }
+];
+document.getElementById("challenges-list").innerHTML = CHALLENGE_RULES.map(c => `<div class="challenge-card"><div><h3>${c.title}</h3><p>${c.desc}</p></div><button class="btn-primary" onclick="startChallenge('${c.id}')">Iniciar (+${c.pts} PTS)</button></div>`).join("");
+
+window.startChallenge = function(id) {
+  if (STATE.challengeTimer) clearInterval(STATE.challengeTimer);
+  const arena = document.getElementById("challenge-arena"), ch = CHALLENGE_RULES.find(c => c.id === id), showErr = document.getElementById("chk-show-answer").checked;
+  arena.classList.remove("hidden");
+  let seconds = 60, score = 0, step = 0, paused = false;
+  const base = ch.filter ? ALL_QUIZ_POOL.filter(x => x.type === ch.filter) : ALL_QUIZ_POOL;
+  const pool = [...base].sort(() => Math.random() - 0.5);
+  STATE.challengeTimer = setInterval(() => { if (paused) return; seconds--; const t = document.getElementById("ch-timer"); if (t) t.textContent = `${seconds}s`; if (seconds <= 0) { clearInterval(STATE.challengeTimer); finishChallenge(); } }, 1000);
+  function renderStep() {
+    paused = false; const q = pool[step % pool.length];
+    arena.innerHTML = `<div class="card-meta"><span>${ch.title} (${step + 1}/5)</span><span id="ch-timer">${seconds}s</span></div><h3>${q.q}</h3><div class="options-grid">${q.options.map((o, i) => `<button class="option-btn" data-i="${i}">${o}</button>`).join("")}</div><p id="ch-feedback" class="feedback hidden"></p><button id="ch-next" class="btn-primary hidden">Siguiente</button>`;
+    const btns = arena.querySelectorAll(".option-btn");
+    btns.forEach(b => b.addEventListener("click", () => {
+      btns.forEach(x => x.disabled = true); const ok = Number(b.dataset.i) === q.answer;
+      recordResult(q.key, ok, ok ? ch.pts : null);
+      if (ok) { score++; b.classList.add("correct"); setTimeout(nextStep, 350); }
+      else { b.classList.add("wrong"); if (showErr) { paused = true; btns[q.answer].classList.add("correct"); const fb = document.getElementById("ch-feedback"); fb.textContent = `Correcta: ${q.options[q.answer]}. ${q.info}`; fb.classList.remove("hidden"); const nx = document.getElementById("ch-next"); nx.classList.remove("hidden"); nx.addEventListener("click", nextStep); } else setTimeout(nextStep, 350); }
+    }));
+  }
+  function nextStep() { step++; if (step >= 5) { clearInterval(STATE.challengeTimer); finishChallenge(); } else renderStep(); }
+  function finishChallenge() {
+    const baseEarned = score * ch.pts;
+    let totalEarned = baseEarned;
+    if (score === 5) {
+      updateVuMeter(baseEarned);
+      totalEarned = baseEarned * 2;
+      showBonusToast(`¡Reto Perfecto 5/5! Bono +1x de regalo: +${baseEarned} PTS extra (${totalEarned} PTS total)`);
+    }
+    saveState();
+    arena.innerHTML = `<h3>Reto finalizado</h3><p style="margin:0.5rem 0">Aciertos: ${score}/5 (+${totalEarned} PTS${score === 5 ? " con Bono +1x" : ""})</p><div class="arena-actions"><button class="btn-primary" onclick="startChallenge('${id}')">Nuevo Reto</button><button class="btn-secondary" onclick="document.getElementById('challenge-arena').classList.add('hidden')">Cerrar</button></div>`;
+  }
+  renderStep();
+};
+
+// Asegurar cambio inmediato de modalidad y repaso en el Quiz
+const quizTypeEl = document.getElementById("quiz-type-filter");
+const quizMasteryEl = document.getElementById("quiz-mastery-filter");
+const btnNextQuizEl = document.getElementById("btn-next-question");
+
+quizTypeEl.onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
+quizMasteryEl.onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
+btnNextQuizEl.onclick = () => { STATE.quizIndex++; renderQuiz(); };
+
+renderQuiz();

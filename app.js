@@ -835,3 +835,22 @@ for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
 document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
 updateMasteryCounts();
 renderQuiz();
+
+// Exigir vocabulario científico real y excluir novelas o palabras partidas con guion
+const ASTRO_SCIENCE_RX = /\b(sol|luna|tierra|mercurio|venus|marte|júpiter|saturno|urano|neptuno|plutón|estrella|estrellas|galaxia|galaxias|planeta|planetas|exoplaneta|órbita|gravedad|luz|universo|cosmos|agujero negro|supernova|nebulosa|cometa|asteroide|telescopio|átomo|energía|materia oscura|big bang|eclipse|constelación|fusión|radiación|satélite|vía láctea)\b/i;
+
+for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
+  const item = ALL_QUIZ_POOL[i];
+  const isBook = item.key.startsWith("bk_");
+  if (!isBook) continue;
+  const fromFiction = /julio verne|cuentos estrellas|tesoro cosmico/i.test(item.info);
+  const brokenHyphen = /[a-záéíóúñ]-[a-záéíóúñ]/i.test(item.q);
+  const hasScience = ASTRO_SCIENCE_RX.test(item.q);
+  if (fromFiction || brokenHyphen || !hasScience) {
+    ALL_QUIZ_POOL.splice(i, 1);
+  }
+}
+
+document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+updateMasteryCounts();
+renderQuiz();

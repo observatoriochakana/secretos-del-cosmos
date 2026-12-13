@@ -200,7 +200,7 @@ function renderCard() {
   document.getElementById("card-title").textContent = item.title;
   document.getElementById("card-body").textContent = item.body;
   document.getElementById("btn-fav").textContent = STATE.favs.includes(item.id) ? "En Favoritos" : "Favorito";
-  document.getElementById("btn-mark-learned").textContent = STATE.learned.includes(item.id) ? "Aprendido (+10 XP)" : "Marcar aprendido";
+  document.getElementById("btn-mark-learned").textContent = STATE.learned.includes(item.id) ? "Aprendido (+1 XP)" : "Marcar aprendido";
 }
 
 document.getElementById("btn-prev").addEventListener("click", () => { if (STATE.filteredSecrets.length) { STATE.currentIndex = (STATE.currentIndex - 1 + STATE.filteredSecrets.length) % STATE.filteredSecrets.length; renderCard(); } });
@@ -390,3 +390,15 @@ document.getElementById("btn-send-feedback").addEventListener("click", () => {
   window.location.href = `mailto:edicioneschalkana@gmail.com?subject=${subject}&body=${body}`;
   fbModal.classList.add("hidden");
 });
+
+const _origRenderCard = renderCard;
+renderCard = function() {
+  _origRenderCard();
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (item) {
+    document.getElementById("btn-mark-learned").textContent = STATE.learned.includes(item.id)
+      ? "Aprendido (+1 PT)"
+      : "Marcar aprendido (+1 PT)";
+  }
+};
+renderCard();

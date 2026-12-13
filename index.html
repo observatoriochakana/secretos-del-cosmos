@@ -45,6 +45,13 @@
       <div id="daily-secret-banner" class="daily-banner"></div>
       <div class="controls-row">
         <select id="block-filter"><option value="all">Todos los bloques (1 - 1000)</option></select>
+                <select id="card-level-filter">
+          <option value="all">Nivel: Todos</option>
+          <option value="easy">Nivel: Fácil</option>
+          <option value="hard">Nivel: Difícil</option>
+          <option value="very-hard">Nivel: Muy difícil</option>
+        </select>
+        
         <select id="card-mastery-filter">
           <option value="all">Repasar: Todas</option>
           <option value="fav">Favoritas (0)</option>
@@ -81,8 +88,15 @@
         <section id="tab-quiz" class="tab-panel">
       <div class="panel-header">
         <h2>Quiz Cósmico Infinito (<span id="quiz-pool-size">0</span> preguntas)</h2>
-        <div class="quiz-controls-4">
+
+                <div class="quiz-controls-5">
           <select id="quiz-block-filter"><option value="all">Bloque: Todos</option></select>
+          <select id="quiz-level-filter">
+            <option value="all">Nivel: Todos</option>
+            <option value="easy">Nivel: Fácil</option>
+            <option value="hard">Nivel: Difícil</option>
+            <option value="very-hard">Nivel: Muy difícil</option>
+          </select>
           <select id="quiz-type-filter">
             <option value="all">Modalidad: Todas</option>
             <option value="secret">Adivina el Secreto</option>
@@ -125,6 +139,16 @@
         <h2>Retos de Conocimientos</h2>
         <p>Cada acierto o error actualiza tu VU Meter y nivel de dominio.</p>
       </div>
+
+            <div class="controls-row" style="margin-bottom:0.65rem;">
+        <select id="challenge-level-filter">
+          <option value="all">Nivel de preguntas en Retos: Todos</option>
+          <option value="easy">Nivel: Fácil</option>
+          <option value="hard">Nivel: Difícil</option>
+          <option value="very-hard">Nivel: Muy difícil</option>
+        </select>
+      </div>
+
       <label class="option-toggle-box" for="chk-show-answer">
         <input type="checkbox" id="chk-show-answer" checked />
         <span>Mostrar respuesta correcta en caso de error antes de pasar al siguiente</span>

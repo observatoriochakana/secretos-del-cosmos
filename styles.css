@@ -459,3 +459,7 @@ body.night-vision {
 .quiz-controls-4 { display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; gap: 0.5rem; margin-top: 0.4rem; }
 @media (max-width: 768px) { .quiz-controls-4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .quiz-controls-4 { grid-template-columns: 1fr; } }
+
+.quiz-controls-5 { display: grid; grid-template-columns: 1fr 0.9fr 1fr 1fr auto; gap: 0.45rem; margin-top: 0.4rem; }
+@media (max-width: 860px) { .quiz-controls-5 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .quiz-controls-5 { grid-template-columns: 1fr; } }

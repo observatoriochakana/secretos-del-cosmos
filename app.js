@@ -709,3 +709,91 @@ renderQuiz = function() {
   });
 };
 renderQuiz();
+
+// Clasificar automáticamente el nivel base de las 1.000 Tarjetas según complejidad temática
+SECRETS.forEach(s => {
+  if (s.level) return;
+  const txt = (s.title + " " + s.body).toLowerCase();
+  if (/cuántic|relatividad|entropía|hawking|singularidad|espacio-tiempo|inflación|barión|boltzmann|antrópico|planck/.test(txt)) {
+    s.level = "very-hard";
+  } else if (s.block === 3 || s.block === 4 || s.block === 6 || /espectroscopia|magnetar|púlsar|cuásar|exoplaneta|radiación|gravitacional/.test(txt)) {
+    s.level = "hard";
+  } else {
+    s.level = "easy";
+  }
+});
+
+const cardLevelEl = document.getElementById("card-level-filter");
+const _origApplyCardFilters = applyCardFilters;
+applyCardFilters = function() {
+  _origApplyCardFilters();
+  const lvl = cardLevelEl.value;
+  if (lvl !== "all") {
+    STATE.filteredSecrets = STATE.filteredSecrets.filter(s => s.level === lvl);
+    STATE.currentIndex = 0;
+    renderCard();
+  }
+};
+cardLevelEl.addEventListener("change", applyCardFilters);
+
+const quizLevelEl = document.getElementById("quiz-level-filter");
+quizLevelEl.onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
+
+const _prevRenderQuizLevel = renderQuiz;
+renderQuiz = function() {
+  const f = document.getElementById("quiz-mastery-filter").value;
+  const t = document.getElementById("quiz-type-filter").value;
+  const b = document.getElementById("quiz-block-filter").value;
+  const lvl = quizLevelEl.value;
+  const list = ALL_QUIZ_POOL.filter(item => {
+    const itemLvl = item.level || (item.block ? (SECRETS.find(s => s.block === item.block)?.level || "easy") : "easy");
+    return (f === "all" || getDifficulty(item.key) === f) &&
+           (t === "all" || item.type === t) &&
+           (b === "all" || item.block === Number(b)) &&
+           (lvl === "all" || itemLvl === lvl);
+  });
+  const badge = document.getElementById("quiz-badge");
+  if (!list.length) {
+    document.getElementById("quiz-index").textContent = "0 / 0";
+    document.getElementById("quiz-question").textContent = "No hay preguntas en este nivel con los filtros actuales.";
+    document.getElementById("quiz-options").innerHTML = "";
+    badge.textContent = "-";
+    return;
+  }
+  const qObj = list[STATE.quizIndex % list.length];
+  const diff = getDifficulty(qObj.key);
+  const labels = { new: "Nueva", easy: "Fácil", hard: "Difícil", "very-hard": "Muy difícil" };
+  badge.className = `badge ${diff}`; badge.textContent = labels[diff];
+  document.getElementById("quiz-index").textContent = `${(STATE.quizIndex % list.length) + 1} / ${list.length}`;
+  document.getElementById("quiz-question").textContent = qObj.q;
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("btn-next-question").classList.add("hidden");
+  const opts = document.getElementById("quiz-options"); opts.innerHTML = "";
+  qObj.options.forEach((txt, idx) => {
+    const btn = document.createElement("button"); btn.className = "option-btn"; btn.textContent = txt;
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#quiz-options .option-btn").forEach(x => x.disabled = true);
+      const fb = document.getElementById("quiz-feedback");
+      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+1 PT). ${qObj.info}`; recordResult(qObj.key, true, 1); }
+      else { btn.classList.add("wrong"); document.querySelectorAll("#quiz-options .option-btn")[qObj.answer].classList.add("correct"); fb.textContent = `Incorrecto. ${qObj.info}`; recordResult(qObj.key, false); }
+      document.getElementById("btn-next-question").classList.remove("hidden");
+    });
+    opts.appendChild(btn);
+  });
+};
+renderQuiz();
+
+const _origStartChallenge = window.startChallenge;
+window.startChallenge = function(id) {
+  const chLvl = document.getElementById("challenge-level-filter").value;
+  if (chLvl === "all") return _origStartChallenge(id);
+  const origPool = [...ALL_QUIZ_POOL];
+  const filteredPool = ALL_QUIZ_POOL.filter(x => (x.level || "easy") === chLvl);
+  if (filteredPool.length >= 5) {
+    ALL_QUIZ_POOL.length = 0;
+    ALL_QUIZ_POOL.push(...filteredPool);
+  }
+  _origStartChallenge(id);
+  ALL_QUIZ_POOL.length = 0;
+  ALL_QUIZ_POOL.push(...origPool);
+};

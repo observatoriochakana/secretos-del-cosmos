@@ -384,6 +384,6 @@ document.getElementById("btn-close-feedback").addEventListener("click", () => fb
 document.getElementById("btn-send-feedback").addEventListener("click", () => {
   const subject = encodeURIComponent("Problema o sugestión para app 1.000 Secretos del Cosmos");
   const body = encodeURIComponent(fbText.value.trim());
-  window.location.href = `mailto:edicioneschalkana@gmail.com{subject}&body=${body}`;
+  window.location.href = `mailto:edicioneschalkana@gmail.com?subject=${subject}&body=${body}`;
   fbModal.classList.add("hidden");
 });

@@ -1396,7 +1396,7 @@ document.getElementById("dict-list").onclick = e => {
   if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
 };
 
-// Motor de voz idéntico al de Kimün App (foneticaMapudungun.js) + botón Escuchar en Diccionario
+// Motor de voz directo igual que Kimün App (con stopPropagation para evitar bloqueo táctil en móviles)
 function hablarTexto(texto) {
   if (!STATE.soundOn) return;
   if (!("speechSynthesis" in window) || !texto) return;
@@ -1427,17 +1427,13 @@ renderDictionary = function() {
   document.getElementById("dict-count").textContent = filtered.length;
   const grouped = {};
   filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
-  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" onclick="event.stopPropagation(); hablarTexto(decodeURIComponent('${encodeURIComponent(d.term + '. ' + d.def)}'))">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
 };
 
-document.getElementById("btn-speak").onclick = () => {
+document.getElementById("btn-speak").onclick = (e) => {
+  e.stopPropagation();
   const it = STATE.filteredSecrets[STATE.currentIndex];
   if (it) hablarTexto(`${it.title}. ${it.body}`);
-};
-
-document.getElementById("dict-list").onclick = e => {
-  const b = e.target.closest(".dict-speak-btn");
-  if (b) hablarTexto(decodeURIComponent(b.dataset.speak));
 };
 
 renderDictionary();

@@ -1335,33 +1335,34 @@ if ("speechSynthesis" in window) {
 
 function speakTextMobileSafe(rawText) {
   if (!("speechSynthesis" in window)) {
-    showBonusToast("Tu navegador no soporta lectura en voz alta");
+    showBonusToast("Este navegador no tiene motor de voz");
     return;
   }
   const synth = window.speechSynthesis;
-  const sentences = rawText.replace(/\n+/g, ". ").split(/(?<=[.?!])\s+/).map(s => s.trim()).filter(Boolean);
+  const cleanText = rawText
+    .replace(/[*#—–]/g, " ")
+    .replace(/°C/g, " grados Celsius")
+    .replace(/\n+/g, ". ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 
-  const speakQueue = (idx) => {
-    if (idx >= sentences.length) return;
-    const u = new SpeechSynthesisUtterance(sentences[idx]);
-    window._currentUtterance = u;
-    const voices = AVAILABLE_VOICES.length ? AVAILABLE_VOICES : synth.getVoices();
-    const esVoice = voices.find(v => /es[-_](CL|419|MX|ES|AR|US)/i.test(v.lang)) || voices.find(v => v.lang.toLowerCase().startsWith("es"));
-    if (esVoice) { u.voice = esVoice; u.lang = esVoice.lang; }
-    else { u.lang = "es-ES"; }
-    u.rate = 0.96;
-    u.volume = 1.0;
-    u.onend = () => speakQueue(idx + 1);
-    synth.resume();
-    synth.speak(u);
-  };
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(cleanText);
+  window._currentUtterance = u;
 
-  if (synth.speaking || synth.pending) {
-    synth.cancel();
-    setTimeout(() => speakQueue(0), 100);
-  } else {
-    speakQueue(0);
-  }
+  const voices = AVAILABLE_VOICES.length ? AVAILABLE_VOICES : synth.getVoices();
+  const esVoice = voices.find(v => /es[-_](CL|419|MX|ES|AR|US)/i.test(v.lang)) || voices.find(v => v.lang.toLowerCase().startsWith("es"));
+  if (esVoice) { u.voice = esVoice; u.lang = esVoice.lang; }
+  else { u.lang = "es-ES"; }
+
+  u.rate = 0.96;
+  u.pitch = 1.0;
+  u.volume = 1.0;
+  u.onstart = () => showBonusToast("Leyendo en voz alta...");
+  u.onerror = (ev) => showBonusToast("Activa 'Síntesis de voz de Google' en Ajustes del teléfono (" + (ev.error || "sin voz") + ")");
+
+  synth.speak(u);
+  if (synth.paused) synth.resume();
 }
 
 document.getElementById("btn-speak").onclick = () => {
@@ -1373,17 +1374,3 @@ document.getElementById("dict-list").onclick = e => {
   const btn = e.target.closest(".dict-speak-btn");
   if (btn) speakTextMobileSafe(decodeURIComponent(btn.dataset.speak));
 };
-
-// Restaurar el botón Escuchar dentro de cada tarjeta del Diccionario
-renderDictionary = function() {
-  const listEl = document.getElementById("dict-list");
-  if (!listEl) return;
-  const term = document.getElementById("dict-search").value.toLowerCase().trim();
-  const sel = dictCategorySelect.value;
-  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
-  document.getElementById("dict-count").textContent = filtered.length;
-  const grouped = {};
-  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
-  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
-};
-renderDictionary();

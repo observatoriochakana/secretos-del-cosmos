@@ -634,3 +634,21 @@ if (typeof BOOK_QUIZZES !== "undefined" && BOOK_QUIZZES.length > 0) {
   document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
   renderQuiz();
 }
+
+// Actualizar contadores de Fáciles / Difíciles / Muy difíciles del Quiz con las 4.462 preguntas
+const _origUpdateMasteryCounts = updateMasteryCounts;
+updateMasteryCounts = function() {
+  _origUpdateMasteryCounts();
+  const qCounts = { easy: 0, hard: 0, "very-hard": 0 };
+  ALL_QUIZ_POOL.forEach(item => {
+    const d = getDifficulty(item.key);
+    if (qCounts[d] !== undefined) qCounts[d]++;
+  });
+  const qm = document.getElementById("quiz-mastery-filter");
+  if (qm) {
+    qm.options[1].textContent = `Fáciles (${qCounts.easy})`;
+    qm.options[2].textContent = `Difíciles (${qCounts.hard})`;
+    qm.options[3].textContent = `Muy difíciles (${qCounts["very-hard"]})`;
+  }
+};
+updateMasteryCounts();

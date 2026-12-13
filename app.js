@@ -854,3 +854,100 @@ for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
 document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
 updateMasteryCounts();
 renderQuiz();
+
+// Cargar ediciones y eliminaciones guardadas desde Mi Panel Admin
+const ADMIN_EDITS = JSON.parse(localStorage.getItem("cosmos_admin_edits") || "{}");
+const ADMIN_DELETED = JSON.parse(localStorage.getItem("cosmos_admin_deleted") || "[]");
+
+function applyAdminOverrides() {
+  for (let i = ALL_QUIZ_POOL.length - 1; i >= 0; i--) {
+    const it = ALL_QUIZ_POOL[i];
+    if (ADMIN_DELETED.includes(it.key)) { ALL_QUIZ_POOL.splice(i, 1); continue; }
+    if (ADMIN_EDITS[it.key]) { it.q = ADMIN_EDITS[it.key].q; it.info = ADMIN_EDITS[it.key].info; }
+  }
+  document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+  updateMasteryCounts();
+  renderQuiz();
+}
+applyAdminOverrides();
+
+const adminModal = document.getElementById("admin-modal");
+const passInput = document.getElementById("admin-pass-input");
+const btnTogglePass = document.getElementById("btn-toggle-pass");
+
+document.getElementById("btn-open-admin").addEventListener("click", () => {
+  adminModal.classList.remove("hidden");
+  passInput.focus();
+});
+document.getElementById("btn-close-admin").addEventListener("click", () => adminModal.classList.add("hidden"));
+
+btnTogglePass.addEventListener("click", () => {
+  const isPass = passInput.type === "password";
+  passInput.type = isPass ? "text" : "password";
+  btnTogglePass.textContent = isPass ? "Ocultar" : "Mostrar";
+});
+
+document.getElementById("btn-admin-login").addEventListener("click", () => {
+  if (passInput.value === "tierra12345") {
+    document.getElementById("admin-login-box").classList.add("hidden");
+    document.getElementById("admin-panel-box").classList.remove("hidden");
+    renderAdminList();
+  } else {
+    document.getElementById("admin-login-err").textContent = "Contraseña incorrecta.";
+  }
+});
+
+function renderAdminList() {
+  const q = document.getElementById("admin-search-input").value.toLowerCase().trim();
+  const matches = q
+    ? ALL_QUIZ_POOL.filter(it => it.q.toLowerCase().includes(q) || (it.info && it.info.toLowerCase().includes(q)))
+    : ALL_QUIZ_POOL.slice(0, 20);
+
+  document.getElementById("admin-count-info").textContent = q
+    ? `Mostrando ${Math.min(matches.length, 30)} de ${matches.length} coincidencias`
+    : `Escribe una palabra arriba para buscar entre las ${ALL_QUIZ_POOL.length} frases (mostrando primeras 20):`;
+
+  const container = document.getElementById("admin-results-list");
+  container.innerHTML = matches.slice(0, 30).map(it => `
+    <div class="admin-item" data-key="${it.key}">
+      <div style="font-size:0.75rem; color:var(--accent); font-weight:700;">ID: ${it.key} | Modalidad: ${it.type}</div>
+      <textarea rows="3" class="adm-q">${it.q}</textarea>
+      <textarea rows="2" class="adm-info">${it.info || ""}</textarea>
+      <div class="admin-item-actions">
+        <button class="btn-primary adm-save" style="padding:0.4rem 0.7rem; font-size:0.82rem;">Guardar cambios</button>
+        <button class="btn-outline adm-del" style="padding:0.4rem 0.7rem; font-size:0.82rem; border-color:#ef4444; color:#f87171;">Eliminar</button>
+      </div>
+    </div>
+  `).join("");
+
+  container.querySelectorAll(".adm-save").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = btn.closest(".admin-item");
+      const key = box.dataset.key;
+      const newQ = box.querySelector(".adm-q").value.trim();
+      const newInfo = box.querySelector(".adm-info").value.trim();
+      ADMIN_EDITS[key] = { q: newQ, info: newInfo };
+      localStorage.setItem("cosmos_admin_edits", JSON.stringify(ADMIN_EDITS));
+      applyAdminOverrides();
+      btn.textContent = "Guardado";
+      setTimeout(() => btn.textContent = "Guardar cambios", 1200);
+    });
+  });
+
+  container.querySelectorAll(".adm-del").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = btn.closest(".admin-item");
+      const key = box.dataset.key;
+      if (!ADMIN_DELETED.includes(key)) ADMIN_DELETED.push(key);
+      localStorage.setItem("cosmos_admin_deleted", JSON.stringify(ADMIN_DELETED));
+      applyAdminOverrides();
+      renderAdminList();
+    });
+  });
+}
+
+document.getElementById("admin-search-input").addEventListener("input", renderAdminList);
+document.getElementById("btn-export-clean-data").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ edits: ADMIN_EDITS, deleted: ADMIN_DELETED }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cambios_admin_cosmos.json"; a.click();
+});

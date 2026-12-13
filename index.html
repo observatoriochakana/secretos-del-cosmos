@@ -177,6 +177,7 @@
     <span>Modo 100 % Offline activo</span>
     <button id="btn-open-feedback" class="btn-link">Reportar un problema o dar sugestión</button>
     <button id="btn-reset-progress" class="btn-link">Reiniciar progreso</button>
+    <button id="btn-open-admin" class="btn-link">Mi Panel</button>
   </footer>
 
   <div id="feedback-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
@@ -192,6 +193,34 @@
   </div>
 
     <div id="bonus-toast" class="bonus-toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 680px; max-height: 88vh; overflow-y: auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+        <h3>Mi Panel de Administración</h3>
+        <button id="btn-close-admin" class="btn-secondary" style="padding:0.35rem 0.65rem;">Cerrar</button>
+      </div>
+
+      <div id="admin-login-box">
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.5rem;">Ingresa la contraseña de administrador:</p>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.6rem;">
+          <input type="password" id="admin-pass-input" placeholder="Contraseña..." />
+          <button type="button" id="btn-toggle-pass" class="btn-secondary">Mostrar</button>
+          <button type="button" id="btn-admin-login" class="btn-primary">Entrar</button>
+        </div>
+        <p id="admin-login-err" style="color:#f87171; font-size:0.84rem;"></p>
+      </div>
+
+      <div id="admin-panel-box" class="hidden">
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+          <input type="search" id="admin-search-input" placeholder="Buscar frase, pregunta o secreto para editar o eliminar..." />
+          <button id="btn-export-clean-data" class="btn-secondary" style="white-space:nowrap;">Descargar cambios</button>
+        </div>
+        <p id="admin-count-info" style="font-size:0.82rem; color:var(--muted); margin-bottom:0.6rem;"></p>
+        <div id="admin-results-list" style="display:grid; gap:0.65rem;"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

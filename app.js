@@ -652,3 +652,60 @@ updateMasteryCounts = function() {
   }
 };
 updateMasteryCounts();
+
+// Conectar selector de Bloques Temáticos en el Quiz
+const quizBlockEl = document.getElementById("quiz-block-filter");
+BLOCKS.forEach(b => {
+  const opt = document.createElement("option");
+  opt.value = b.id;
+  opt.textContent = `Bloque ${b.id}: ${b.name}`;
+  quizBlockEl.appendChild(opt);
+});
+
+ALL_QUIZ_POOL.forEach(item => {
+  const m = item.key.match(/^s[tbdv]_(\d+)$/);
+  if (m) item.block = Math.floor((Number(m[1]) - 1) / 100) + 1;
+});
+
+quizBlockEl.onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
+
+renderQuiz = function() {
+  const f = document.getElementById("quiz-mastery-filter").value;
+  const t = document.getElementById("quiz-type-filter").value;
+  const b = quizBlockEl.value;
+  const list = ALL_QUIZ_POOL.filter(item =>
+    (f === "all" || getDifficulty(item.key) === f) &&
+    (t === "all" || item.type === t) &&
+    (b === "all" || item.block === Number(b))
+  );
+  const badge = document.getElementById("quiz-badge");
+  if (!list.length) {
+    document.getElementById("quiz-index").textContent = "0 / 0";
+    document.getElementById("quiz-question").textContent = "No hay preguntas en esta combinación de filtros (las preguntas de libros aplican cuando Bloque está en 'Todos').";
+    document.getElementById("quiz-options").innerHTML = "";
+    document.getElementById("quiz-feedback").textContent = "";
+    badge.textContent = "-";
+    return;
+  }
+  const qObj = list[STATE.quizIndex % list.length];
+  const diff = getDifficulty(qObj.key);
+  const labels = { new: "Nueva", easy: "Fácil", hard: "Difícil", "very-hard": "Muy difícil" };
+  badge.className = `badge ${diff}`; badge.textContent = labels[diff];
+  document.getElementById("quiz-index").textContent = `${(STATE.quizIndex % list.length) + 1} / ${list.length}`;
+  document.getElementById("quiz-question").textContent = qObj.q;
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("btn-next-question").classList.add("hidden");
+  const opts = document.getElementById("quiz-options"); opts.innerHTML = "";
+  qObj.options.forEach((txt, idx) => {
+    const btn = document.createElement("button"); btn.className = "option-btn"; btn.textContent = txt;
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#quiz-options .option-btn").forEach(x => x.disabled = true);
+      const fb = document.getElementById("quiz-feedback");
+      if (idx === qObj.answer) { btn.classList.add("correct"); fb.textContent = `Correcto (+1 PT). ${qObj.info}`; recordResult(qObj.key, true, 1); }
+      else { btn.classList.add("wrong"); document.querySelectorAll("#quiz-options .option-btn")[qObj.answer].classList.add("correct"); fb.textContent = `Incorrecto. ${qObj.info}`; recordResult(qObj.key, false); }
+      document.getElementById("btn-next-question").classList.remove("hidden");
+    });
+    opts.appendChild(btn);
+  });
+};
+renderQuiz();

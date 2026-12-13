@@ -455,3 +455,7 @@ body.night-vision {
 @media (max-width: 680px) { .quiz-controls-3 { grid-template-columns: 1fr; } }
 .bonus-toast { position: fixed; top: 5.5rem; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #ffffff; padding: 0.85rem 1.35rem; border-radius: 12px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); border: 1px solid #bae6fd; z-index: 99; text-align: center; animation: popIn 0.25s ease; }
 @keyframes popIn { from { opacity: 0; transform: translate(-50%, -12px) scale(0.95); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+
+.quiz-controls-4 { display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; gap: 0.5rem; margin-top: 0.4rem; }
+@media (max-width: 768px) { .quiz-controls-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .quiz-controls-4 { grid-template-columns: 1fr; } }

@@ -35,12 +35,15 @@
         <select id="block-filter" aria-label="Filtrar por bloque temático">
           <option value="all">Todos los bloques (1 - 1000)</option>
         </select>
-        <button id="btn-random-card" class="btn-secondary">Aleatorio</button>
+        <div class="mode-buttons">
+          <button id="btn-order-card" class="btn-secondary active-mode">En orden</button>
+          <button id="btn-random-card" class="btn-secondary">Aleatorio</button>
+        </div>
       </div>
 
       <article class="flashcard" id="flashcard">
         <div class="card-meta">
-          <span id="card-number">#1</span>
+          <span id="card-number">Secreto #1</span>
           <span id="card-category">Sistema Solar</span>
         </div>
         <h2 id="card-title">Cargando secreto...</h2>
@@ -60,7 +63,7 @@
         <p>Pon a prueba lo que has aprendido en las tarjetas.</p>
       </div>
       <div id="quiz-box" class="card-box">
-        <div class="quiz-progress">Pregunta <span id="quiz-index">1</span> de 10</div>
+        <div class="quiz-progress">Pregunta <span id="quiz-index">1</span> de <span id="quiz-total">5</span></div>
         <h3 id="quiz-question">Pregunta</h3>
         <div id="quiz-options" class="options-grid"></div>
         <p id="quiz-feedback" class="feedback"></p>
@@ -71,19 +74,30 @@
     <!-- SECCIÓN 3: DICCIONARIO -->
     <section id="tab-diccionario" class="tab-panel">
       <div class="panel-header">
-        <h2>Diccionario Astronómico</h2>
-        <input type="search" id="dict-search" placeholder="Buscar concepto (ej. Agujero negro, Año luz...)" />
+        <h2>Diccionario Astronómico (<span id="dict-count">0</span> conceptos)</h2>
+        <div class="dict-controls">
+          <select id="dict-category-filter" aria-label="Filtrar diccionario por temática">
+            <option value="all">Todas las temáticas</option>
+          </select>
+          <input type="search" id="dict-search" placeholder="Buscar concepto o definición..." />
+        </div>
       </div>
-      <div id="dict-list" class="dict-grid"></div>
+      <div id="dict-list" class="dict-container"></div>
     </section>
 
     <!-- SECCIÓN 4: RETOS DE CONOCIMIENTOS -->
     <section id="tab-retos" class="tab-panel">
       <div class="panel-header">
         <h2>Retos de Conocimientos</h2>
-        <p>Supera misiones diarias y contrarreloj para subir de rango astronómico.</p>
+        <p>Supera misiones rápidas para sumar experiencia astronómica.</p>
       </div>
-      <div class="challenges-grid" id="challenges-list"></div>
+
+      <label class="option-toggle-box" for="chk-show-answer">
+        <input type="checkbox" id="chk-show-answer" checked />
+        <span>Mostrar respuesta correcta en caso de error antes de pasar al siguiente</span>
+      </label>
+
+      <div class="challenges-row" id="challenges-list"></div>
       <div id="challenge-arena" class="card-box hidden"></div>
     </section>
   </main>

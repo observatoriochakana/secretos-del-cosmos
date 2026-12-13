@@ -1117,3 +1117,32 @@ recordResult = function(key, isCorrect, customPts = null) {
 document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
 updateMasteryCounts();
 renderQuiz();
+
+// Reflejar puntajes y aciertos de Quiz y Retos en las barras de Dominio y Medallas de Logros
+renderMedals = function() {
+  const totalQuizRight = Object.keys(STATE.mastery).filter(k => !k.startsWith("s_") && STATE.mastery[k].right > 0).length;
+
+  const medals = [
+    { title: "Primer Paso Cósmico", desc: "Aprende tu primer secreto o acierta tu primera pregunta.", ok: (STATE.learned.length + totalQuizRight) >= 1 },
+    { title: "Aprendiz del Quiz", desc: "Acierta 10 preguntas diferentes en Quiz o Retos.", ok: totalQuizRight >= 10 },
+    { title: "Cerebro Astronómico", desc: "Acierta 50 preguntas diferentes en Quiz o Retos.", ok: totalQuizRight >= 50 },
+    { title: "Explorador de 100 Secretos", desc: "Domina 100 tarjetas del universo.", ok: STATE.learned.length >= 100 },
+    { title: "Coleccionista Estelar", desc: "Guarda al menos 10 tarjetas en Favoritos.", ok: STATE.favs.length >= 10 },
+    { title: "Rango Astrofísico", desc: "Alcanza 650 puntos en el VU Meter.", ok: STATE.vuScore >= 650 },
+    { title: "Conquistador del Cosmos", desc: "Completa los 1.000 secretos del libro.", ok: STATE.learned.length >= 1000 },
+    { title: "Maestro del Cosmos", desc: "Llena al máximo (1000 PTS) el VU Meter.", ok: STATE.vuScore >= 1000 }
+  ];
+  document.getElementById("medals-grid").innerHTML = medals.map(m => `<div class="medal-card ${m.ok ? "unlocked" : ""}"><h4>${m.title} ${m.ok ? "(Desbloqueada)" : ""}</h4><p>${m.desc}</p></div>`).join("");
+
+  const domainEl = document.getElementById("domain-bars");
+  if (!domainEl) return;
+  domainEl.innerHTML = `<h3 style="font-size:0.95rem; color:var(--accent); margin-bottom:0.5rem;">Dominio por Bloque Temático (Tarjetas + Quiz/Retos)</h3>` +
+    BLOCKS.map(b => {
+      const cardsDone = STATE.learned.filter(id => Math.floor((id - 1) / 100) + 1 === b.id).length;
+      const quizDone = ALL_QUIZ_POOL.filter(q => q.block === b.id && STATE.mastery[q.key]?.right > 0).length;
+      const totalDone = cardsDone + quizDone;
+      const pct = Math.min(100, Math.round((totalDone / 100) * 100));
+      return `<div class="domain-row"><div style="display:flex; justify-content:space-between;"><span>Bloque ${b.id}: ${b.name}</span><span>${totalDone} pts (${cardsDone} tarj. + ${quizDone} quiz)</span></div><div class="domain-bar-bg"><div class="domain-bar-fill" style="width:${pct}%"></div></div></div>`;
+    }).join("");
+};
+renderMedals();

@@ -1396,46 +1396,48 @@ document.getElementById("dict-list").onclick = e => {
   if (b) speakTextMobileSafe(decodeURIComponent(b.dataset.speak));
 };
 
-// Seleccionar automáticamente una voz realmente instalada en el teléfono (Android / iOS / PC)
-function speakTextClean(rawText) {
-  if (!("speechSynthesis" in window)) {
-    showBonusToast("Tu navegador no tiene motor de voz");
-    return;
-  }
-  const synth = window.speechSynthesis;
-  const cleanText = rawText.replace(/[*#—–]/g, " ").replace(/°C/g, " grados Celsius").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim();
+// Motor de voz idéntico al de Kimün App (foneticaMapudungun.js) + botón Escuchar en Diccionario
+function hablarTexto(texto) {
+  if (!STATE.soundOn) return;
+  if (!("speechSynthesis" in window) || !texto) return;
 
-  const voices = synth.getVoices();
-  const chosenVoice =
-    voices.find(v => v.lang.toLowerCase().startsWith("es") && v.localService) ||
-    voices.find(v => v.lang.toLowerCase().startsWith("es")) ||
-    voices.find(v => v.default) ||
-    voices[0];
+  const limpio = texto.replace(/[*#—–]/g, " ").replace(/°C/g, " grados Celsius").replace(/\n+/g, ". ").replace(/\s{2,}/g, " ").trim();
+  window.speechSynthesis.cancel();
 
-  const u = new SpeechSynthesisUtterance(cleanText);
-  window._currentUtterance = u;
-  if (chosenVoice) {
-    u.voice = chosenVoice;
-    u.lang = chosenVoice.lang;
-  } else {
-    u.lang = "es-ES";
-  }
-  u.rate = 0.96;
-  u.volume = 1.0;
+  const voces = window.speechSynthesis.getVoices();
+  const vozEspanol =
+    voces.find((v) => v.lang === "es-CL") ||
+    voces.find((v) => v.lang.startsWith("es"));
 
-  u.onstart = () => showBonusToast(`Leyendo (${chosenVoice ? chosenVoice.lang : "sistema"})...`);
-  u.onerror = (e) => showBonusToast(`Error voz móvil: ${e.error} (Revisa Ajustes > Texto a voz)`);
+  const utterance = new SpeechSynthesisUtterance(limpio);
+  if (vozEspanol) utterance.voice = vozEspanol;
+  utterance.lang = "es-CL";
+  utterance.rate = 0.92;
+  utterance.pitch = 1.0;
 
-  if (synth.speaking) synth.cancel();
-  synth.speak(u);
+  window.speechSynthesis.speak(utterance);
 }
+
+renderDictionary = function() {
+  const listEl = document.getElementById("dict-list");
+  if (!listEl) return;
+  const term = document.getElementById("dict-search").value.toLowerCase().trim();
+  const sel = dictCategorySelect.value;
+  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+  document.getElementById("dict-count").textContent = filtered.length;
+  const grouped = {};
+  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" data-speak="${encodeURIComponent(d.term + '. ' + d.def)}">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+};
 
 document.getElementById("btn-speak").onclick = () => {
   const it = STATE.filteredSecrets[STATE.currentIndex];
-  if (it) speakTextClean(`${it.title}. ${it.body}`);
+  if (it) hablarTexto(`${it.title}. ${it.body}`);
 };
 
 document.getElementById("dict-list").onclick = e => {
   const b = e.target.closest(".dict-speak-btn");
-  if (b) speakTextClean(decodeURIComponent(b.dataset.speak));
+  if (b) hablarTexto(decodeURIComponent(b.dataset.speak));
 };
+
+renderDictionary();

@@ -558,3 +558,44 @@ input:focus, select:focus {
   background: linear-gradient(90deg, #22c55e 0%, #eab308 55%, #f97316 80%, #38bdf8 100%);
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
 }
+
+/* === BORDES SUPERIORES ILUMINADOS POR GRUPO DE BOTONES Y NIVELES === */
+/* Grupo 1: Barra de Pestañas (Nivel Navegación — Cian Estelar) */
+.tab-bar .tab-btn {
+  border-top: 3px solid #38bdf8;
+}
+.tab-bar .tab-btn:hover {
+  box-shadow: 0 -2px 12px rgba(56, 189, 248, 0.35);
+}
+
+/* Grupo 2: Herramientas Superiores (Nivel Utilidades — Índigo) */
+.header-tools .tool-btn {
+  border-top: 3px solid #818cf8;
+}
+.header-tools .tool-btn:hover {
+  box-shadow: 0 -2px 12px rgba(129, 140, 248, 0.35);
+}
+
+/* Grupo 3: Acciones de Tarjeta (Nivel Interacción — Ámbar Solar) */
+.card-actions-5 button, .card-actions button {
+  border-top: 3px solid #f59e0b;
+}
+.card-actions-5 button:hover {
+  box-shadow: 0 -2px 12px rgba(245, 158, 11, 0.35);
+}
+
+/* Grupo 4: Opciones de Respuesta en Quiz y Retos (Nivel Desafío — Esmeralda) */
+.options-grid .option-btn {
+  border-top: 3px solid #10b981;
+}
+.options-grid .option-btn:hover:not(:disabled) {
+  box-shadow: 0 -2px 12px rgba(16, 185, 129, 0.35);
+}
+
+/* Grupo 5: Modos de Lectura y Respaldos (Nivel Configuración — Rosa Cósmico) */
+.mode-buttons button, .backup-row button, .backup-row label.btn-outline, .arena-actions button {
+  border-top: 3px solid #ec4899;
+}
+.mode-buttons button:hover, .backup-row button:hover, .backup-row label.btn-outline:hover {
+  box-shadow: 0 -2px 12px rgba(236, 72, 153, 0.35);
+}

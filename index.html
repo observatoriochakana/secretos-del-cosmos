@@ -108,27 +108,13 @@
       </div>
     </section>
 
-    <section id="tab-diccionario" class="tab-panel">
+     <section id="tab-diccionario" class="tab-panel">
       <div class="panel-header">
         <h2>Diccionario Astronómico (<span id="dict-count">0</span> conceptos)</h2>
-        <div class="quiz-controls-3">
-          <select id="quiz-type-filter">
-            <option value="all">Modalidad: Todas</option>
-            <option value="secret">Adivina el Secreto</option>
-            <option value="block">Bloque Temático</option>
-            <option value="tf">Verdadero o Falso</option>
-            <option value="data">Datos y Cifras</option>
-            <option value="dict">Diccionario</option>
-          </select>
-          <select id="quiz-mastery-filter">
-            <option value="all">Repasar: Todas</option>
-            <option value="easy">Fáciles (0)</option>
-            <option value="hard">Difíciles (0)</option>
-            <option value="very-hard">Muy difíciles (0)</option>
-          </select>
-          <div class="quiz-progress" style="align-self:center;">Pregunta <span id="quiz-index">1</span></div>
+        <div class="dict-controls">
+          <select id="dict-category-filter"><option value="all">Todas las temáticas</option></select>
+          <input type="search" id="dict-search" placeholder="Buscar concepto o definición..." />
         </div>
-
       </div>
       <div id="dict-list" class="dict-container"></div>
     </section>

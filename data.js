@@ -6015,129 +6015,1231 @@ const SECRETS = [
 ];
 
 const DICTIONARY = [
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Afelio", def: "Punto de la órbita de un planeta, asteroide o cometa en el que se encuentra más alejado del Sol." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Asteroide", def: "Cuerpo rocoso o metálico más pequeño que un planeta que orbita alrededor del Sol, principalmente entre Marte y Júpiter." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Cinturón de Kuiper", def: "Región en forma de disco más allá de la órbita de Neptuno poblada por miles de cuerpos helados y planetas enanos como Plutón." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Cometa", def: "Cuerpo celeste compuesto de hielo, polvo y rocas que desarrolla una atmósfera difusa y una cola al acercarse al Sol." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Eclíptica", def: "Plano imaginario que contiene la órbita de la Tierra alrededor del Sol y por donde aparentan desplazarse el Sol y los planetas." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Equinoccio", def: "Momento del año en que el Sol se sitúa exactamente sobre el ecuador terrestre y el día y la noche duran lo mismo." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Excentricidad orbital", def: "Medida que indica cuánto se desvía una órbita de un círculo perfecto; una excentricidad de 0 corresponde a un círculo exacto." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Heliosfera", def: "Burbuja magnética gigantesca creada por el viento solar que envuelve y protege a todo el Sistema Solar." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Leyes de Kepler", def: "Tres leyes físicas que describen el movimiento de los planetas en órbitas elípticas alrededor del Sol." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Meteorito", def: "Fragmento de roca o metal procedente del espacio que sobrevive al paso por la atmósfera y alcanza la superficie terrestre." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Meteoro", def: "Destello luminoso producido cuando un meteoroide entra a gran velocidad en la atmósfera y se vaporiza por fricción." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Nube de Oort", def: "Enorme esfera teórica de billones de cometas helados situada en los límites exteriores de la influencia gravitacional del Sol." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Órbita geoestacionaria", def: "Órbita circular a 35.786 km sobre el ecuador donde un satélite tarda 24 horas en girar, pareciendo fijo sobre el suelo." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Perihelio", def: "Punto de la órbita de un cuerpo celeste en el que alcanza su máxima cercanía al Sol." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Planeta enano", def: "Cuerpo celeste que orbita el Sol y tiene forma esférica por su propia gravedad, pero no ha limpiado su vecindario orbital." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Precesión", def: "Bamboleo lento y cónico del eje de rotación de la Tierra que tarda unos 25.770 años en completar un ciclo." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Solsticio", def: "Momento del año en que el Sol alcanza su mayor declinación norte o sur, marcando el día más largo o la noche más larga." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Unidad Astronómica (UA)", def: "Distancia promedio entre la Tierra y el Sol, equivalente a unos 149,6 millones de kilómetros." },
-  { theme: "Sistema Solar y Dinámica Orbital", term: "Viento solar", def: "Flujo continuo de partículas cargadas expulsadas desde la atmósfera superior del Sol a cientos de kilómetros por segundo." },
-  { theme: "Estrellas y Evolución Estelar", term: "Brillo aparente", def: "Medida de qué tan brillante se ve un astro desde la Tierra, dependiendo de su luminosidad real y su distancia." },
-  { theme: "Estrellas y Evolución Estelar", term: "Cefeida", def: "Estrella variable pulsante cuyo período de brillo permite calcular distancias exactas a otras galaxias." },
-  { theme: "Estrellas y Evolución Estelar", term: "Diagrama Hertzsprung-Russell", def: "Gráfico fundamental de la astrofísica que clasifica las estrellas según su luminosidad y temperatura." },
-  { theme: "Estrellas y Evolución Estelar", term: "Enana blanca", def: "Núcleo denso, caliente y del tamaño de la Tierra que queda tras la muerte de una estrella como nuestro Sol." },
-  { theme: "Estrellas y Evolución Estelar", term: "Enana marrón", def: "Objeto subestelar demasiado masivo para ser planeta pero sin masa suficiente para sostener fusión nuclear estable." },
-  { theme: "Estrellas y Evolución Estelar", term: "Enana roja", def: "Tipo de estrella más común y longeva del universo, pequeña y fría, capaz de brillar durante billones de años." },
-  { theme: "Estrellas y Evolución Estelar", term: "Estrella binaria", def: "Sistema formado por dos estrellas ligadas gravitacionalmente que orbitan alrededor de un centro común." },
-  { theme: "Estrellas y Evolución Estelar", term: "Estrella de neutrones", def: "Remanente ultradenso del núcleo de una estrella masiva tras explotar como supernova." },
-  { theme: "Estrellas y Evolución Estelar", term: "Fusión nuclear", def: "Reacción en el interior de las estrellas donde núcleos ligeros como el hidrógeno se unen liberando energía." },
-  { theme: "Estrellas y Evolución Estelar", term: "Gigante roja", def: "Fase tardía de una estrella cuando agota el hidrógeno de su núcleo y expande enormemente sus capas exteriores." },
-  { theme: "Estrellas y Evolución Estelar", term: "Límite de Chandrasekhar", def: "Masa máxima que soporta una enana blanca (1,44 masas solares) antes de colapsar o estallar." },
-  { theme: "Estrellas y Evolución Estelar", term: "Magnetar", def: "Estrella de neutrones joven dotada de un campo magnético billones de veces más potente que el terrestre." },
-  { theme: "Estrellas y Evolución Estelar", term: "Nebulosa planetaria", def: "Envoltura brillante de gas ionizado expulsada por una estrella similar al Sol en su etapa final." },
-  { theme: "Estrellas y Evolución Estelar", term: "Nucleosíntesis estelar", def: "Proceso mediante el cual las estrellas fabrican elementos químicos nuevos a partir de hidrógeno y helio." },
-  { theme: "Estrellas y Evolución Estelar", term: "Protoestrella", def: "Nube de gas y polvo en contracción gravitacional antes de encender la fusión nuclear estable." },
-  { theme: "Estrellas y Evolución Estelar", term: "Púlsar", def: "Estrella de neutrones que gira rápido y emite haces de radiación desde sus polos magnéticos como un faro." },
-  { theme: "Estrellas y Evolución Estelar", term: "Secuencia principal", def: "Etapa más larga y estable de la vida de una estrella, en la que fusiona hidrógeno en helio." },
-  { theme: "Estrellas y Evolución Estelar", term: "Supernova", def: "Explosión estelar cataclísmica que libera en días tanta energía como el Sol en toda su existencia." },
-
-  { theme: "Agujeros Negros y Relatividad", term: "Agujero negro", def: "Región del espacio-tiempo con gravedad tan intensa que nada, ni siquiera la luz, puede escapar." },
-  { theme: "Agujeros Negros y Relatividad", term: "Agujero negro supermasivo", def: "Agujero negro con millones o miles de millones de masas solares situado en el centro de casi toda galaxia." },
-  { theme: "Agujeros Negros y Relatividad", term: "Chorro relativista", def: "Haz estrecho de plasma expulsado a velocidades cercanas a la luz desde los polos de un agujero negro activo." },
-  { theme: "Agujeros Negros y Relatividad", term: "Dilatación del tiempo", def: "Efecto relativista por el cual el tiempo avanza más lento cerca de una gran masa o a alta velocidad." },
-  { theme: "Agujeros Negros y Relatividad", term: "Disco de acreción", def: "Estructura giratoria de gas y polvo supercaliente que cae en espiral hacia un agujero negro." },
-  { theme: "Agujeros Negros y Relatividad", term: "Espacio-tiempo", def: "Tejido de cuatro dimensiones (tres espaciales y una temporal) que se curva ante la masa y la energía." },
-  { theme: "Agujeros Negros y Relatividad", term: "Espaguetificación", def: "Estiramiento vertical y compresión horizontal extremos que sufre un cuerpo al acercarse a un agujero negro." },
-  { theme: "Agujeros Negros y Relatividad", term: "Horizonte de sucesos", def: "Frontera invisible alrededor de un agujero negro desde donde la velocidad de escape supera la de la luz." },
-  { theme: "Agujeros Negros y Relatividad", term: "Lente gravitacional", def: "Desviación de la luz de objetos lejanos provocada por la gravedad de una galaxia o cúmulo masivo." },
-  { theme: "Agujeros Negros y Relatividad", term: "Ondas gravitacionales", def: "Ondulaciones en el tejido del espacio-tiempo generadas por choques de agujeros negros o estrellas de neutrones." },
-  { theme: "Agujeros Negros y Relatividad", term: "Radiación de Hawking", def: "Emisión térmica cuántica cerca del horizonte de sucesos que hace evaporarse lentamente a los agujeros negros." },
-  { theme: "Agujeros Negros y Relatividad", term: "Relatividad General", def: "Teoría de Einstein (1915) que explica la gravedad como la curvatura del espacio-tiempo." },
-  { theme: "Agujeros Negros y Relatividad", term: "Singularidad", def: "Punto teórico en el centro de un agujero negro donde la densidad y curvatura tienden al infinito." },
-
-  { theme: "Galaxias y Cosmología", term: "Año luz", def: "Unidad de longitud equivalente a la distancia que recorre la luz en un año: 9,46 billones de kilómetros." },
-  { theme: "Galaxias y Cosmología", term: "Big Bang", def: "Modelo cosmológico que describe la expansión del universo desde un estado ultradenso hace 13.800 millones de años." },
-  { theme: "Galaxias y Cosmología", term: "Corrimiento al rojo", def: "Alargamiento de la luz hacia el rojo cuando una galaxia se aleja debido a la expansión del espacio." },
-  { theme: "Galaxias y Cosmología", term: "Cuásar", def: "Núcleo galáctico ultraluminoso alimentado por un agujero negro supermasivo devorando gas." },
-  { theme: "Galaxias y Cosmología", term: "Cúmulo globular", def: "Agrupación esférica muy densa de cientos de miles de estrellas antiguas orbitando una galaxia." },
-  { theme: "Galaxias y Cosmología", term: "Energía oscura", def: "Componente misterioso (68 % del cosmos) que acelera la expansión del universo." },
-  { theme: "Galaxias y Cosmología", term: "Fondo Cósmico de Microondas", def: "Radiación fósil del Big Bang emitida unos 380.000 años después del origen del universo." },
-  { theme: "Galaxias y Cosmología", term: "Galaxia", def: "Sistema masivo de cientos de miles de millones de estrellas, gas, polvo y materia oscura unidos por gravedad." },
-  { theme: "Galaxias y Cosmología", term: "Grupo Local", def: "Cúmulo de más de 50 galaxias al que pertenecen la Vía Láctea y Andrómeda." },
-  { theme: "Galaxias y Cosmología", term: "Inflación cósmica", def: "Expansión exponencial ultrarrápida ocurrida en la primera fracción de segundo tras el Big Bang." },
-  { theme: "Galaxias y Cosmología", term: "Materia oscura", def: "Materia invisible que no emite ni refleja luz pero representa el 85 % de toda la masa del universo." },
-  { theme: "Galaxias y Cosmología", term: "Pársec", def: "Unidad de distancia astronómica equivalente a 3,26 años luz." },
-  { theme: "Galaxias y Cosmología", term: "Telaraña cósmica", def: "Red a gran escala de filamentos de galaxias y materia oscura separados por grandes vacíos." },
-  { theme: "Galaxias y Cosmología", term: "Vía Láctea", def: "Nuestra galaxia espiral barrada, hogar de entre 100.000 y 400.000 millones de estrellas." },
-
-  { theme: "Exoplanetas y Astrobiología", term: "Acoplamiento de marea", def: "Sincronización por la cual un planeta o luna muestra siempre la misma cara al astro que orbita." },
-  { theme: "Exoplanetas y Astrobiología", term: "Astrobiología", def: "Ciencia que estudia el origen, evolución, distribución y futuro de la vida en el universo." },
-  { theme: "Exoplanetas y Astrobiología", term: "Biofirma", def: "Molécula o señal atmosférica cuya presencia sugiere actividad biológica presente o pasada." },
-  { theme: "Exoplanetas y Astrobiología", term: "Ecuación de Drake", def: "Fórmula probabilística para estimar civilizaciones tecnológicas comunicativas en la galaxia." },
-  { theme: "Exoplanetas y Astrobiología", term: "Exoplaneta", def: "Planeta situado fuera del Sistema Solar que orbita una estrella distinta al Sol." },
-  { theme: "Exoplanetas y Astrobiología", term: "Extremófilo", def: "Organismo capaz de prosperar en condiciones extremas de temperatura, radiación, acidez o vacío." },
-  { theme: "Exoplanetas y Astrobiología", term: "Júpiter caliente", def: "Gigante gaseoso similar a Júpiter que orbita muy cerca de su estrella a altísimas temperaturas." },
-  { theme: "Exoplanetas y Astrobiología", term: "Método de tránsito", def: "Detección de exoplanetas midiendo la leve caída de brillo de una estrella cuando un planeta pasa delante." },
-  { theme: "Exoplanetas y Astrobiología", term: "Planeta errante", def: "Planeta que vaga libremente por el espacio interestelar sin orbitar ninguna estrella." },
-  { theme: "Exoplanetas y Astrobiología", term: "Supertierra", def: "Exoplaneta rocoso u oceánico con masa mayor que la Tierra pero menor que Neptuno." },
-  { theme: "Exoplanetas y Astrobiología", term: "Zona de habitabilidad", def: "Franja alrededor de una estrella donde un planeta puede mantener agua líquida en superficie." },
-
-  { theme: "Observación e Instrumentos", term: "Asterismo", def: "Figura reconocible de estrellas en el cielo que no es una constelación oficial, como el Cinturón de Orión." },
-  { theme: "Observación e Instrumentos", term: "Cenit", def: "Punto más alto del cielo situado exactamente en la vertical sobre la cabeza del observador." },
-  { theme: "Observación e Instrumentos", term: "Conjunción", def: "Acercamiento aparente en el cielo entre dos o más astros vistos desde la Tierra." },
-  { theme: "Observación e Instrumentos", term: "Constelación", def: "Cada una de las 88 regiones oficiales en que se divide la esfera celeste." },
-  { theme: "Observación e Instrumentos", term: "Contaminación lumínica", def: "Exceso de luz artificial nocturna que ilumina la atmósfera e impide ver las estrellas débiles." },
-  { theme: "Observación e Instrumentos", term: "Espectroscopia", def: "Análisis de la luz descompuesta en colores para conocer composición química y velocidad de un astro." },
-  { theme: "Observación e Instrumentos", term: "Luz infrarroja", def: "Radiación invisible de onda larga clave para atravesar polvo cósmico y observar galaxias lejanas." },
-  { theme: "Observación e Instrumentos", term: "Óptica adaptativa", def: "Espejos deformables que corrigen en tiempo real la turbulencia atmosférica en grandes telescopios." },
-  { theme: "Observación e Instrumentos", term: "Paralaje estelar", def: "Desplazamiento aparente de una estrella cercana visto desde dos puntos opuestos de la órbita terrestre." },
-  { theme: "Observación e Instrumentos", term: "Radioastronomía", def: "Estudio del universo captando ondas de radio emitidas por astros mediante radiotelescopios." },
-  { theme: "Observación e Instrumentos", term: "Telescopio reflector", def: "Telescopio que usa espejos curvos para recoger y enfocar la luz." },
-  { theme: "Observación e Instrumentos", term: "Telescopio refractor", def: "Telescopio que utiliza lentes de vidrio para concentrar la luz y formar imagen." },
-
-  { theme: "Historia de la Astronomía", term: "Almagesto", def: "Tratado astronómico del siglo II escrito por Claudio Ptolomeo que describió el modelo geocéntrico durante más de mil años." },
-  { theme: "Historia de la Astronomía", term: "Arqueoastronomía", def: "Disciplina que estudia cómo las civilizaciones antiguas observaban, interpretaban y alineaban sus monumentos con los astros." },
-  { theme: "Historia de la Astronomía", term: "Astrolabio", def: "Instrumento astronómico antiguo usado para determinar la altura de las estrellas y calcular la hora y latitud." },
-  { theme: "Historia de la Astronomía", term: "Esfera armilar", def: "Modelo antiguo de la esfera celeste construido con anillos metálicos que representan los círculos principales del cielo." },
-  { theme: "Historia de la Astronomía", term: "Geocentrismo", def: "Antigua teoría que situaba a la Tierra inmóvil en el centro del universo con todos los astros girando a su alrededor." },
-  { theme: "Historia de la Astronomía", term: "Heliocentrismo", def: "Modelo astronómico propuesto por Aristarco y desarrollado por Copérnico que sitúa al Sol en el centro del Sistema Solar." },
-  { theme: "Historia de la Astronomía", term: "Lunas galileanas", def: "Las cuatro lunas mayores de Júpiter (Ío, Europa, Ganímedes y Calisto) descubiertas por Galileo Galilei en 1610." },
-  { theme: "Historia de la Astronomía", term: "Mecanismo de Anticitera", def: "Calculadora mecánica de engranajes de la antigua Grecia capaz de predecir posiciones astronómicas y eclipses." },
-  { theme: "Historia de la Astronomía", term: "Revolución copernicana", def: "Cambio científico del siglo XVI que desplazó a la Tierra del centro del cosmos e impulsó la astronomía moderna." },
-  { theme: "Historia de la Astronomía", term: "Sextante", def: "Instrumento óptico de precisión usado en navegación para medir el ángulo entre un astro y el horizonte." },
-  { theme: "Física y Luz", term: "Cero absoluto", def: "Temperatura mínima teórica posible (-273,15 °C o 0 Kelvin) donde cesa el movimiento térmico de los átomos." },
-  { theme: "Física y Luz", term: "Efecto Doppler", def: "Cambio aparente en la frecuencia de una onda de luz o sonido cuando la fuente se acerca o se aleja del observador." },
-  { theme: "Física y Luz", term: "Espectro electromagnético", def: "Conjunto completo de todas las radiaciones, desde ondas de radio hasta rayos gamma, incluida la luz visible." },
-  { theme: "Física y Luz", term: "Fotón", def: "Partícula elemental portadora de la luz y de toda forma de radiación electromagnética, sin masa en reposo." },
-  { theme: "Física y Luz", term: "Gravedad", def: "Fuerza fundamental de atracción entre masas y curvatura del espacio-tiempo que gobierna el movimiento del cosmos." },
-  { theme: "Física y Luz", term: "Neutrino", def: "Partícula subatómica casi sin masa y sin carga eléctrica producida en reacciones nucleares del Sol y supernovas." },
-  { theme: "Física y Luz", term: "Plasma", def: "Cuarto estado de la materia, un gas ionizado de electrones y núcleos libres que compone el 99 % de la materia visible." },
-  { theme: "Física y Luz", term: "Rayos cósmicos", def: "Partículas subatómicas de altísima energía que viajan por el espacio casi a la velocidad de la luz." },
-  { theme: "Física y Luz", term: "Rayos gamma", def: "Radiación electromagnética más energética del universo, producida en explosiones estelares y agujeros negros." },
-  { theme: "Física y Luz", term: "Velocidad de la luz", def: "Límite máximo de velocidad en el universo: 299.792 kilómetros por segundo en el vacío." },
-
-  { theme: "Astronáutica y Misiones", term: "Acoplamiento orbital", def: "Maniobra de precisión mediante la cual dos naves espaciales se unen en el espacio formando una sola estructura." },
-  { theme: "Astronáutica y Misiones", term: "Asistencia gravitatoria", def: "Técnica que usa la gravedad y movimiento de un planeta para acelerar o desviar una sonda espacial sin gastar combustible." },
-  { theme: "Astronáutica y Misiones", term: "Basura espacial", def: "Restos artificiales en órbita terrestre como satélites inactivos, etapas de cohetes y fragmentos de colisiones." },
-  { theme: "Astronáutica y Misiones", term: "Estación Espacial Internacional", def: "Laboratorio orbital tripulado permanentemente a unos 400 km de altura construido por cooperación internacional." },
-  { theme: "Astronáutica y Misiones", term: "Órbita baja terrestre (LEO)", def: "Región espacial situada entre 160 y 2.000 km de altitud donde operan la mayoría de satélites y estaciones espaciales." },
-  { theme: "Astronáutica y Misiones", term: "Punto de Lagrange", def: "Cada una de las cinco posiciones de equilibrio gravitacional entre dos cuerpos masivos donde un satélite permanece estable." },
-  { theme: "Astronáutica y Misiones", term: "Rover planetario", def: "Vehículo robótico diseñado para desplazarse y analizar la superficie de otro cuerpo celeste como Marte o la Luna." },
-  { theme: "Astronáutica y Misiones", term: "Sonda espacial", def: "Nave no tripulada equipada con instrumentos científicos enviada a explorar planetas, cometas o el espacio interestelar." },
-  { theme: "Astronáutica y Misiones", term: "Telescopio espacial", def: "Observatorio situado fuera de la atmósfera terrestre para captar luz sin distorsión ni bloqueo atmosférico." },
-  { theme: "Astronáutica y Misiones", term: "Velocidad de escape", def: "Velocidad mínima necesaria para vencer la atracción gravitatoria de un planeta sin propulsión adicional (11,2 km/s en la Tierra)." }
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Afelio",
+    "def": "Punto de la órbita de un planeta, asteroide o cometa en el que se encuentra más alejado del Sol."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Asteroide",
+    "def": "Cuerpo rocoso o metálico más pequeño que un planeta que orbita alrededor del Sol, principalmente entre Marte y Júpiter."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cinturón de Kuiper",
+    "def": "Región en forma de disco más allá de la órbita de Neptuno poblada por miles de cuerpos helados y planetas enanos como Plutón."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cometa",
+    "def": "Cuerpo celeste compuesto de hielo, polvo y rocas que desarrolla una atmósfera difusa y una cola al acercarse al Sol."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Eclíptica",
+    "def": "Plano imaginario que contiene la órbita de la Tierra alrededor del Sol y por donde aparentan desplazarse el Sol y los planetas."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Equinoccio",
+    "def": "Momento del año en que el Sol se sitúa exactamente sobre el ecuador terrestre y el día y la noche duran lo mismo."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Excentricidad orbital",
+    "def": "Medida que indica cuánto se desvía una órbita de un círculo perfecto; una excentricidad de 0 corresponde a un círculo exacto."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Heliosfera",
+    "def": "Burbuja magnética gigantesca creada por el viento solar que envuelve y protege a todo el Sistema Solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Leyes de Kepler",
+    "def": "Tres leyes físicas que describen el movimiento de los planetas en órbitas elípticas alrededor del Sol."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Meteorito",
+    "def": "Fragmento de roca o metal procedente del espacio que sobrevive al paso por la atmósfera y alcanza la superficie terrestre."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Meteoro",
+    "def": "Destello luminoso producido cuando un meteoroide entra a gran velocidad en la atmósfera y se vaporiza por fricción."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Nube de Oort",
+    "def": "Enorme esfera teórica de billones de cometas helados situada en los límites exteriores de la influencia gravitacional del Sol."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Órbita geoestacionaria",
+    "def": "Órbita circular a 35.786 km sobre el ecuador donde un satélite tarda 24 horas en girar, pareciendo fijo sobre el suelo."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Perihelio",
+    "def": "Punto de la órbita de un cuerpo celeste en el que alcanza su máxima cercanía al Sol."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Planeta enano",
+    "def": "Cuerpo celeste que orbita el Sol y tiene forma esférica por su propia gravedad, pero no ha limpiado su vecindario orbital."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Precesión",
+    "def": "Bamboleo lento y cónico del eje de rotación de la Tierra que tarda unos 25.770 años en completar un ciclo."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Solsticio",
+    "def": "Momento del año en que el Sol alcanza su mayor declinación norte o sur, marcando el día más largo o la noche más larga."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Unidad Astronómica (UA)",
+    "def": "Distancia promedio entre la Tierra y el Sol, equivalente a unos 149,6 millones de kilómetros."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Viento solar",
+    "def": "Flujo continuo de partículas cargadas expulsadas desde la atmósfera superior del Sol a cientos de kilómetros por segundo."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Brillo aparente",
+    "def": "Medida de qué tan brillante se ve un astro desde la Tierra, dependiendo de su luminosidad real y su distancia."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Cefeida",
+    "def": "Estrella variable pulsante cuyo período de brillo permite calcular distancias exactas a otras galaxias."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Diagrama Hertzsprung-Russell",
+    "def": "Gráfico fundamental de la astrofísica que clasifica las estrellas según su luminosidad y temperatura."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Enana blanca",
+    "def": "Núcleo denso, caliente y del tamaño de la Tierra que queda tras la muerte de una estrella como nuestro Sol."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Enana marrón",
+    "def": "Objeto subestelar demasiado masivo para ser planeta pero sin masa suficiente para sostener fusión nuclear estable."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Enana roja",
+    "def": "Tipo de estrella más común y longeva del universo, pequeña y fría, capaz de brillar durante billones de años."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Estrella binaria",
+    "def": "Sistema formado por dos estrellas ligadas gravitacionalmente que orbitan alrededor de un centro común."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Estrella de neutrones",
+    "def": "Remanente ultradenso del núcleo de una estrella masiva tras explotar como supernova."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Fusión nuclear",
+    "def": "Reacción en el interior de las estrellas donde núcleos ligeros como el hidrógeno se unen liberando energía."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Gigante roja",
+    "def": "Fase tardía de una estrella cuando agota el hidrógeno de su núcleo y expande enormemente sus capas exteriores."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Límite de Chandrasekhar",
+    "def": "Masa máxima que soporta una enana blanca (1,44 masas solares) antes de colapsar o estallar."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Magnetar",
+    "def": "Estrella de neutrones joven dotada de un campo magnético billones de veces más potente que el terrestre."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Nebulosa planetaria",
+    "def": "Envoltura brillante de gas ionizado expulsada por una estrella similar al Sol en su etapa final."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Nucleosíntesis estelar",
+    "def": "Proceso mediante el cual las estrellas fabrican elementos químicos nuevos a partir de hidrógeno y helio."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Protoestrella",
+    "def": "Nube de gas y polvo en contracción gravitacional antes de encender la fusión nuclear estable."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Púlsar",
+    "def": "Estrella de neutrones que gira rápido y emite haces de radiación desde sus polos magnéticos como un faro."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Secuencia principal",
+    "def": "Etapa más larga y estable de la vida de una estrella, en la que fusiona hidrógeno en helio."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Supernova",
+    "def": "Explosión estelar cataclísmica que libera en días tanta energía como el Sol en toda su existencia."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Agujero negro",
+    "def": "Región del espacio-tiempo con gravedad tan intensa que nada, ni siquiera la luz, puede escapar."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Agujero negro supermasivo",
+    "def": "Agujero negro con millones o miles de millones de masas solares situado en el centro de casi toda galaxia."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Chorro relativista",
+    "def": "Haz estrecho de plasma expulsado a velocidades cercanas a la luz desde los polos de un agujero negro activo."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Dilatación del tiempo",
+    "def": "Efecto relativista por el cual el tiempo avanza más lento cerca de una gran masa o a alta velocidad."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Disco de acreción",
+    "def": "Estructura giratoria de gas y polvo supercaliente que cae en espiral hacia un agujero negro."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Espacio-tiempo",
+    "def": "Tejido de cuatro dimensiones (tres espaciales y una temporal) que se curva ante la masa y la energía."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Espaguetificación",
+    "def": "Estiramiento vertical y compresión horizontal extremos que sufre un cuerpo al acercarse a un agujero negro."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Horizonte de sucesos",
+    "def": "Frontera invisible alrededor de un agujero negro desde donde la velocidad de escape supera la de la luz."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Lente gravitacional",
+    "def": "Desviación de la luz de objetos lejanos provocada por la gravedad de una galaxia o cúmulo masivo."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Ondas gravitacionales",
+    "def": "Ondulaciones en el tejido del espacio-tiempo generadas por choques de agujeros negros o estrellas de neutrones."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Radiación de Hawking",
+    "def": "Emisión térmica cuántica cerca del horizonte de sucesos que hace evaporarse lentamente a los agujeros negros."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Relatividad General",
+    "def": "Teoría de Einstein (1915) que explica la gravedad como la curvatura del espacio-tiempo."
+  },
+  {
+    "theme": "Agujeros Negros y Relatividad",
+    "term": "Singularidad",
+    "def": "Punto teórico en el centro de un agujero negro donde la densidad y curvatura tienden al infinito."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Año luz",
+    "def": "Unidad de longitud equivalente a la distancia que recorre la luz en un año: 9,46 billones de kilómetros."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Big Bang",
+    "def": "Modelo cosmológico que describe la expansión del universo desde un estado ultradenso hace 13.800 millones de años."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Corrimiento al rojo",
+    "def": "Alargamiento de la luz hacia el rojo cuando una galaxia se aleja debido a la expansión del espacio."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Cuásar",
+    "def": "Núcleo galáctico ultraluminoso alimentado por un agujero negro supermasivo devorando gas."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Cúmulo globular",
+    "def": "Agrupación esférica muy densa de cientos de miles de estrellas antiguas orbitando una galaxia."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Energía oscura",
+    "def": "Componente misterioso (68 % del cosmos) que acelera la expansión del universo."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Fondo Cósmico de Microondas",
+    "def": "Radiación fósil del Big Bang emitida unos 380.000 años después del origen del universo."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Galaxia",
+    "def": "Sistema masivo de cientos de miles de millones de estrellas, gas, polvo y materia oscura unidos por gravedad."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Grupo Local",
+    "def": "Cúmulo de más de 50 galaxias al que pertenecen la Vía Láctea y Andrómeda."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Inflación cósmica",
+    "def": "Expansión exponencial ultrarrápida ocurrida en la primera fracción de segundo tras el Big Bang."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Materia oscura",
+    "def": "Materia invisible que no emite ni refleja luz pero representa el 85 % de toda la masa del universo."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Pársec",
+    "def": "Unidad de distancia astronómica equivalente a 3,26 años luz."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Telaraña cósmica",
+    "def": "Red a gran escala de filamentos de galaxias y materia oscura separados por grandes vacíos."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Vía Láctea",
+    "def": "Nuestra galaxia espiral barrada, hogar de entre 100.000 y 400.000 millones de estrellas."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Acoplamiento de marea",
+    "def": "Sincronización por la cual un planeta o luna muestra siempre la misma cara al astro que orbita."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Astrobiología",
+    "def": "Ciencia que estudia el origen, evolución, distribución y futuro de la vida en el universo."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Biofirma",
+    "def": "Molécula o señal atmosférica cuya presencia sugiere actividad biológica presente o pasada."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Ecuación de Drake",
+    "def": "Fórmula probabilística para estimar civilizaciones tecnológicas comunicativas en la galaxia."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Exoplaneta",
+    "def": "Planeta situado fuera del Sistema Solar que orbita una estrella distinta al Sol."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Extremófilo",
+    "def": "Organismo capaz de prosperar en condiciones extremas de temperatura, radiación, acidez o vacío."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Júpiter caliente",
+    "def": "Gigante gaseoso similar a Júpiter que orbita muy cerca de su estrella a altísimas temperaturas."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Método de tránsito",
+    "def": "Detección de exoplanetas midiendo la leve caída de brillo de una estrella cuando un planeta pasa delante."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Planeta errante",
+    "def": "Planeta que vaga libremente por el espacio interestelar sin orbitar ninguna estrella."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Supertierra",
+    "def": "Exoplaneta rocoso u oceánico con masa mayor que la Tierra pero menor que Neptuno."
+  },
+  {
+    "theme": "Exoplanetas y Astrobiología",
+    "term": "Zona de habitabilidad",
+    "def": "Franja alrededor de una estrella donde un planeta puede mantener agua líquida en superficie."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Asterismo",
+    "def": "Figura reconocible de estrellas en el cielo que no es una constelación oficial, como el Cinturón de Orión."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Cenit",
+    "def": "Punto más alto del cielo situado exactamente en la vertical sobre la cabeza del observador."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Conjunción",
+    "def": "Acercamiento aparente en el cielo entre dos o más astros vistos desde la Tierra."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Constelación",
+    "def": "Cada una de las 88 regiones oficiales en que se divide la esfera celeste."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Contaminación lumínica",
+    "def": "Exceso de luz artificial nocturna que ilumina la atmósfera e impide ver las estrellas débiles."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Espectroscopia",
+    "def": "Análisis de la luz descompuesta en colores para conocer composición química y velocidad de un astro."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Luz infrarroja",
+    "def": "Radiación invisible de onda larga clave para atravesar polvo cósmico y observar galaxias lejanas."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Óptica adaptativa",
+    "def": "Espejos deformables que corrigen en tiempo real la turbulencia atmosférica en grandes telescopios."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Paralaje estelar",
+    "def": "Desplazamiento aparente de una estrella cercana visto desde dos puntos opuestos de la órbita terrestre."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Radioastronomía",
+    "def": "Estudio del universo captando ondas de radio emitidas por astros mediante radiotelescopios."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Telescopio reflector",
+    "def": "Telescopio que usa espejos curvos para recoger y enfocar la luz."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Telescopio refractor",
+    "def": "Telescopio que utiliza lentes de vidrio para concentrar la luz y formar imagen."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Almagesto",
+    "def": "Tratado astronómico del siglo II escrito por Claudio Ptolomeo que describió el modelo geocéntrico durante más de mil años."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Arqueoastronomía",
+    "def": "Disciplina que estudia cómo las civilizaciones antiguas observaban, interpretaban y alineaban sus monumentos con los astros."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Astrolabio",
+    "def": "Instrumento astronómico antiguo usado para determinar la altura de las estrellas y calcular la hora y latitud."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Esfera armilar",
+    "def": "Modelo antiguo de la esfera celeste construido con anillos metálicos que representan los círculos principales del cielo."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Geocentrismo",
+    "def": "Antigua teoría que situaba a la Tierra inmóvil en el centro del universo con todos los astros girando a su alrededor."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Heliocentrismo",
+    "def": "Modelo astronómico propuesto por Aristarco y desarrollado por Copérnico que sitúa al Sol en el centro del Sistema Solar."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Lunas galileanas",
+    "def": "Las cuatro lunas mayores de Júpiter (Ío, Europa, Ganímedes y Calisto) descubiertas por Galileo Galilei en 1610."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Mecanismo de Anticitera",
+    "def": "Calculadora mecánica de engranajes de la antigua Grecia capaz de predecir posiciones astronómicas y eclipses."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Revolución copernicana",
+    "def": "Cambio científico del siglo XVI que desplazó a la Tierra del centro del cosmos e impulsó la astronomía moderna."
+  },
+  {
+    "theme": "Historia de la Astronomía",
+    "term": "Sextante",
+    "def": "Instrumento óptico de precisión usado en navegación para medir el ángulo entre un astro y el horizonte."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Cero absoluto",
+    "def": "Temperatura mínima teórica posible (-273,15 °C o 0 Kelvin) donde cesa el movimiento térmico de los átomos."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Efecto Doppler",
+    "def": "Cambio aparente en la frecuencia de una onda de luz o sonido cuando la fuente se acerca o se aleja del observador."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Espectro electromagnético",
+    "def": "Conjunto completo de todas las radiaciones, desde ondas de radio hasta rayos gamma, incluida la luz visible."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Fotón",
+    "def": "Partícula elemental portadora de la luz y de toda forma de radiación electromagnética, sin masa en reposo."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Gravedad",
+    "def": "Fuerza fundamental de atracción entre masas y curvatura del espacio-tiempo que gobierna el movimiento del cosmos."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Neutrino",
+    "def": "Partícula subatómica casi sin masa y sin carga eléctrica producida en reacciones nucleares del Sol y supernovas."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Plasma",
+    "def": "Cuarto estado de la materia, un gas ionizado de electrones y núcleos libres que compone el 99 % de la materia visible."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Rayos cósmicos",
+    "def": "Partículas subatómicas de altísima energía que viajan por el espacio casi a la velocidad de la luz."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Rayos gamma",
+    "def": "Radiación electromagnética más energética del universo, producida en explosiones estelares y agujeros negros."
+  },
+  {
+    "theme": "Física y Luz",
+    "term": "Velocidad de la luz",
+    "def": "Límite máximo de velocidad en el universo: 299.792 kilómetros por segundo en el vacío."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Acoplamiento orbital",
+    "def": "Maniobra de precisión mediante la cual dos naves espaciales se unen en el espacio formando una sola estructura."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Asistencia gravitatoria",
+    "def": "Técnica que usa la gravedad y movimiento de un planeta para acelerar o desviar una sonda espacial sin gastar combustible."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Basura espacial",
+    "def": "Restos artificiales en órbita terrestre como satélites inactivos, etapas de cohetes y fragmentos de colisiones."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Estación Espacial Internacional",
+    "def": "Laboratorio orbital tripulado permanentemente a unos 400 km de altura construido por cooperación internacional."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Órbita baja terrestre (LEO)",
+    "def": "Región espacial situada entre 160 y 2.000 km de altitud donde operan la mayoría de satélites y estaciones espaciales."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Punto de Lagrange",
+    "def": "Cada una de las cinco posiciones de equilibrio gravitacional entre dos cuerpos masivos donde un satélite permanece estable."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Rover planetario",
+    "def": "Vehículo robótico diseñado para desplazarse y analizar la superficie de otro cuerpo celeste como Marte o la Luna."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Sonda espacial",
+    "def": "Nave no tripulada equipada con instrumentos científicos enviada a explorar planetas, cometas o el espacio interestelar."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Telescopio espacial",
+    "def": "Observatorio situado fuera de la atmósfera terrestre para captar luz sin distorsión ni bloqueo atmosférico."
+  },
+  {
+    "theme": "Astronáutica y Misiones",
+    "term": "Velocidad de escape",
+    "def": "Velocidad mínima necesaria para vencer la atracción gravitatoria de un planeta sin propulsión adicional (11,2 km/s en la Tierra)."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Grupo de galaxias",
+    "def": "Concentración de varias decenas de ga- laxias, con masas totales que alcanzan el billón de veces la de nuestro Sol."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Santiago",
+    "def": "Denominación que se le da a la banda celeste cuya luminosidad destaca en la oscuridad de la noche los meses de verano."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Universo",
+    "def": "Palabra deri- vada del latín que a su vez pro- viene de unus (uno, en el sentido de único) y versus (desarrollado, puesto junto, girado o converti- do)."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Nuestra galaxia",
+    "def": "Gran galaxia espiral, simi- lar a la de Andrómeda (figura 1a)."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Solar",
+    "def": "Resultado de la acción del efecto de la gravitación en una nube gaseosa llamada nebulosa solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Mercurio",
+    "def": "Planeta más cercano al Sol y el pla­ neta más pequeño del Sistema Solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Tierra",
+    "def": "Tercer planeta más distante del Sol en el Sistema Solar, y es el quinto en dimensiones."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Marte",
+    "def": "Cuarto planeta en distancia al Sol en el Sistema Solar y el segundo en dimensiones después de Mercurio (que es el más pequeño)."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Júpiter",
+    "def": "Quinto planeta en distancia al Sol y el más grande de todos los planetas de nuestro Siste­ ma Solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Saturno",
+    "def": "Sexto planeta más distante del Sol en el Sistema Solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Titán",
+    "def": "Mayor de ellos, más grande que Mercurio y Plutón y el único satélite del Siste­ ma Solar con una atmósfera densa."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Urano",
+    "def": "Primer planeta descubierto por medio del telescopio."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Neptuno",
+    "def": "Octavo y el planeta más alejado del Sol en el Sistema Solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Tiempo",
+    "def": "Diferencia entre el «Tiempo Solar Real» y el «Tiempo Medio»."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Otro muy interesante",
+    "def": "Sistema binario, llamado PSR 1913+16, en la constelación de Águila."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Otro diseño",
+    "def": "Tipo Cassegrain, en el que el secundario envía la luz hacia un orificio central del espejo primario."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Particularmente interesante",
+    "def": "Estudio de sistemas de galaxias de baja masa que no pueden ser identificados a partir de la emisión en rayos X típicas de los grandes cúmulos."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Proyecto",
+    "def": "Estudio observacional y teórico de brotes masivos de formación estelar, o starbursts, y su impacto en las galaxias que los albergan."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Canarias",
+    "def": "Entidad promotora del Gran Telescopio CANARIAS (GTC), el IAC, a través de su Gabinete de Dirección, y GRANTECAN S."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cuanto mayor",
+    "def": "Órbita elíptica, más lento es el tiempo que tarda en completar una órbita."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "También",
+    "def": "Responsable de la existencia de estrellas de neutrones y enanas blancas."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Todo cuanto experimentamos",
+    "def": "Movimiento relativo entre usted y el andén, o el de la Tierra que gira en relación a las estrellas."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Minkowski",
+    "def": "Fundamento esencial para incorporar la gravedad en la relatividad especial."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Newton",
+    "def": "Gravedad de marea la causa del corte."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Sirio",
+    "def": "Estrella más brillante en nuestro cielo."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Semejante desplazamiento",
+    "def": "Señal inequívoca de que la estrella tiene un compañero."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Otro ejemplo",
+    "def": "Descubrimiento de Roger Penrose que cambió nuestra comprensión de lo que hay dentro de un agujero negro."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Wheeler",
+    "def": "Raíz cuadrada del área de Planck-Wheeler (que intervenía en la fórmula de la entropía de un agujero negro, capítulo 12, p."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Láctea",
+    "def": "Entre un sinnúmero, quizás cien mil millones, de galaxias."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cassini",
+    "def": "Presencia de actividad en el diminuto satélite de Saturno Encelado (diámetro ~500 km)."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Mientras que",
+    "def": "Elemento abundante en asteroides y cometas no diferenciados."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Kepler",
+    "def": "Misión de la NASA que consiste en un telescopio espacial de 95 cm que fue lanzado el 6 de marzo de 2009 (Basri et al."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Hubble",
+    "def": "Estimación del orden de la edad del Universo1."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Tierra no",
+    "def": "Único globo que circula, sino que h a j otros cuerpos, semejantes á ella, que también se mueven en torno del Sol."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Astronómicamente considerada",
+    "def": "Nebulosa de inconcebible magnitud de forma lenticu- lar, aislada en lo infinito."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Carta náutica",
+    "def": "Recurso para resolver tareas prácticas de navegación."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Perigeo",
+    "def": "Punto en el cual un objeto celeste que gira alrededor de la Tierra se encuentra a su mínima distancia de nuestro planeta."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Pulkovo",
+    "def": "Observatorio astronómico de antigua tradición, próximo a la antigua ciudad de Leningrado."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Saros",
+    "def": "Período caldeo de 223 lunas, lo que equivale a 6."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Hidalgo",
+    "def": "Nombre de un asteroide descubierto por el astrónomo alemán Walter Baade (1893 - 1960), el 31 de octubre de 1920."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Azimut náutico",
+    "def": "Arco de horizonte, como n-e-b, comprendido entre el vertical norte y el vertical del astro."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Crepúsculo náutico vespertino",
+    "def": "Intervalo de tiempo durante el cual la altura negativa del Sol varia de 6º a 12º y el matutino cuando lo hace de 12º a 6º."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Nuestra nave",
+    "def": "Planeta Tierra, viajando a una velocidad de 108,000 kilómetros (67,000 millas) por hora."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Algol",
+    "def": "Prototipo de las estrellas variables eclipsantes."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Cada cuadradito",
+    "def": "Galaxia que contiene miles de millones de estrellas."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Cosmos",
+    "def": "Palabra griega que significa el orden del universo."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Venus",
+    "def": "Planeta rocoso, metálico, pobre en hidrógeno."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Tierra nuestra",
+    "def": "Planeta conducido alrededor de] Sol y alumbrado por él como los demás, no podrá evitar que le asalte alguna vez la fantasía."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Imagine que usted",
+    "def": "Visitante de otro planeta muy extraño y que se acerca a la Tierra sin ideas preconcebidas."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Próxima",
+    "def": "Estrella conocida más próxima al Sol: de ahí su nombre."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Daedalus",
+    "def": "Diseño reciente de la Sociedad Interplanetaria Británica."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Hasta ahora",
+    "def": "Invención totalmente humana, que evolucionó por selección natural en la corteza cerebral por una sola razón: porque funciona."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Andrómeda",
+    "def": "Vecina de la Vía Láctea y se encuentra a una distancia de 2 000 000 años luz."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Universo inflacionario",
+    "def": "Consecuencia natural de la teoría de la Gran Unificación combinada con la cosmología relativista."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Universo visible",
+    "def": "Esfera centrada en nosotros y con un radio de 15 000 000 000 de años luz."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Beda defiende que",
+    "def": "Esfera estática con cinco zonas, de las cuales solamente las dos tem- pladas eran habitables, aunque sólo en la del he- misferio norte había vida."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Arturo que",
+    "def": "Cuarta estrella en brillo vista desde la Tierra."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Casiopea",
+    "def": "Constelación visible en nuestro cielo durante todas las noches del año."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Orión",
+    "def": "Constelación típica de las noches del verano austral."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Orión también",
+    "def": "Constelación y se halla, sobre la esfera celeste, en el lado opuesto a Escorpio."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cada rectangulo",
+    "def": "Sección que atraviesa el centro del Sol."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Plutón",
+    "def": "Planeta más pequerio de todos: su didmetro es 2/3 el de nuestra Luna."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Halley",
+    "def": "Cometa de periodo corto, con una 6rbita que se extiende desde Neptuno hasta el Sol."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Mayor",
+    "def": "ConstelaciOn, pero la Gran Cacerola es un asterismo dentro de la constelación Osa Mayor."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Tierra parece que",
+    "def": "Sol el que se mueve con respecto a las estrellas."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Cazador",
+    "def": "Patr6n de estrellas que se parece a un cazador."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Note que",
+    "def": "Poco más plana o aplastada de lo que seria una galaxia EO (compare con la imagen 11)."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Otra característica",
+    "def": "Finitud del universo, que está limitado por las estrellas fijas y en él no existe el vacío."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Fotósfera",
+    "def": "“superficie” visible del Sol y es la primera capa de la atmósfera solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cromósfera",
+    "def": "Segunda capa más exterior de la atmósfera solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Corona",
+    "def": "Capa más exterior de la atmósfera sola."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Cualquier lugar",
+    "def": "Observatorio cuando se está armado de unos binoculares."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Perseus",
+    "def": "Bella constelación que a simple vista aparece como una curva de estrellas entre a."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Aries",
+    "def": "Antigua constelación creada por las tribus nómadas de Mesopotamia, que consideraban al carnero como uno de sus más preciados animales domésticos."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Minor",
+    "def": "Más simple: apenas una línea que une las únicas dos estrellas brillantes."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Microscopium",
+    "def": "Pequeña constelación diseñada por el astrónomo Nicolás Louis de Lacaille hacia 1 750."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Draco",
+    "def": "Constelación tan larga que nunca se oculta completamente: parece atenta y vigilante en cualquier época del año."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Regulus",
+    "def": "Más tenue de las estrellas denominadas de primera magnitud y está justo en la eclíptica, en conjunción con el Sol el 20 de agosto."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Libra",
+    "def": "Única constelación zodiacal que no tiene origen en la civilización caldeo-babilonia."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Eridanus",
+    "def": "Segunda constelación más larga del cielo."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Hevelius afirmó que",
+    "def": "De las constelaciones más difíciles de encontar y que se requerían \"ojos de lince\" para detectar la mayoría de sus insignificantes estrellas."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Crítica",
+    "def": "Sello editorial de Editorial Planeta, S."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Dicho efecto",
+    "def": "De las claves de la teoría en el artículo de Einstein de 1905, que se ha venido a conocer como relatividad especial."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Norte",
+    "def": "Polo Boreal, Ártico o Norte, que coincide con la estrella Polar; el otro se llama Polo Austral, Antártico o Sur."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Solamente",
+    "def": "Estrella Polar la que aparentemente no gira, pero en realidad si efectúa un giro completo, tan pequeño que a ojo desnudo nos parece que está quieta."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Dicha nube",
+    "def": "Coma o cabellera del cometa cuyo diámetro puede alcanzar los 100."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Carro",
+    "def": "Asterismo y no una constelación debido a que constituye sólo una parte de la constelación de la Osa Mayor."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Taurus",
+    "def": "Constelación típicamente invernal, además de zodiacal."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Otro factor importante",
+    "def": "Poder de resolución del instrumento, a mayor diámetro del objetivo mayor separación de dos puntos próximos."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Barlow",
+    "def": "Lente negativa que alarga el plano de la imagen en un telescopio."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Arcturus",
+    "def": "Estrellas más brillante de la constelación de Boyero, y continuando esta línea otros 30º tropezamos con Spica, perteneciente a la constelación de Virgo."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Handbook",
+    "def": "Catálogo publicado en cinco volúmenes: - Volumen 1: Estrellas dobles."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Ensenada",
+    "def": "D´ıa del solsticio de verano que es cuando el Sol est´a m´as al Norte, lo cual ocurre entre el 21 y el 23 de Junio."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Fobos",
+    "def": "Sat´elite de Marte que gira alrededor de ´el en ´orbita circular de 14460 km de radio."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cómo crees que",
+    "def": "Movimiento del Sol en un día?, explica."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Primera",
+    "def": "Problema real para cualquier universo con un principio."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Polaris",
+    "def": "Estrella de la constelaci´on de la Osa Menor y esto es conveniente tenerlo en cuenta para el siguiente an´alisis."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Mizar",
+    "def": "Estrella m´ultiple y est´a en el asterismo el Carro o el Cuchar´on, en lo que ser´ıa la curva del mango."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Arturo",
+    "def": "Tercera estrella m´as brillante despu´es de Sirio y Canopus."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Centauri",
+    "def": "Estrella m´as cercana al Sol, est´a a aproximadamente 6 a˜nos luz de distancia."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Alpheratz que",
+    "def": "Estrella que comparten Andr´omeda y Pegaso (Figura 3."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Pegaso",
+    "def": "Supergigante roja, cuyo radio es de aproximadamente 150 veces el radio solar."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Nuestro sistema solar",
+    "def": "Isla diminuta en un océano de vacío."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Otra resolución posible",
+    "def": "De abandonar la suposición de que el universo es infinito en extensión."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Orion no",
+    "def": "Estrella, sino una nebulosa: una inmensa nube de gas tachonada de jóvenes y brillantes estrellas."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Llena",
+    "def": "Fase del día y la luna llena puede ser visible durante toda la noche."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Alkor",
+    "def": "Segunda estrella a la izquierda en el brazo."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Cáncer",
+    "def": "Constelación que pasa bastante desaper- cibida, en la cual hay dos bonitos cúmulos estelar es abiertos."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Gemelos",
+    "def": "Cúmulo estelar abierto M 35, que aparece en los prismáticos como unos puntos nebulosos pequeños."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Betelgeuse no",
+    "def": "Adecuada como estr ella guía, dado que pertenece a la constelación de invierno de Orión, que en estas fechas se encuentra por debajo del horizonte."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Einstein",
+    "def": "Teoría del cosmos, una teoría de las estrellas y las galaxias que se mantienen unidas en el tejido continuo del espacio y el tiempo."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Cuanto más pesado",
+    "def": "Planeta o estrella y más pequeño es su radio, mayor es la velocidad de escape necesaria para escapar de su atracción gravitatoria."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Mucho más complicada",
+    "def": "Línea de universo de «Jane», la mujer que es su propia madre y su propio padre y su hijo y su hija (figura 11."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Sabemos que",
+    "def": "Planeta desierto y desolado sin trazas de agua superficial."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Omega",
+    "def": "Densidad del universo dividida por la densidad crítica."
+  },
+  {
+    "theme": "Sistema Solar y Dinámica Orbital",
+    "term": "Schwarzschild",
+    "def": "Solución exacta más sencilla y elegante de las ecuaciones de Einstein."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Misner",
+    "def": "Espacio idealizado en el que nuestra habitación, por ejemplo, se convierte en el universo entero."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Cuanto más masivo",
+    "def": "Agujero negro, más grande es su horizonte de sucesos."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Sloan",
+    "def": "Mapa a gran escala de la estructura del universo varios cientos de veces más grande que el de los esfuerzos anteriores."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Digital",
+    "def": "Telescopio de 2,5 metros, en el sur de Nuevo México, con una de las cámaras más avanzadas que ha habido jamás."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Aunque",
+    "def": "Periodo de tiempo largo en términos humanos, es sólo el 0,05% de la edad de la galaxia»."
+  },
+  {
+    "theme": "Galaxias y Cosmología",
+    "term": "Cuanto más baja",
+    "def": "Constante de Hubble, más viejo es el universo."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Láser",
+    "def": "Serie de tres satélites espaciales que utilizan rayos láser para medir las ondas de gravedad."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Ofiuco",
+    "def": "Decimotercer signo del Zodíaco, aunque la tradición lo ha des­ cartado como tal constelación zodiacal en beneficio de su veci­ no Escorpio."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Ciclos del tiempo",
+    "def": "Reciente publicación que corona cinco años de esfuerzo intelectual por abordar grandes preguntas del conocimiento."
+  },
+  {
+    "theme": "Estrellas y Evolución Estelar",
+    "term": "Mucho más impresionante",
+    "def": "Extraordinaria precisión de la teoría de Einstein en su modelización del comportamiento de los sistemas de púlsares binarios, [2."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Planck",
+    "def": "Magnitud que surge sólo con la mecánica cuántica."
+  },
+  {
+    "theme": "Observación e Instrumentos",
+    "term": "Campo",
+    "def": "Nombre que los físicos dan a cualquier magnitud que impregna el espacio."
+  }
 ];
 
 const QUIZ_QUESTIONS = [

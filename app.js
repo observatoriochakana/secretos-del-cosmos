@@ -1562,3 +1562,33 @@ EXTRA_DICT_CONCEPTS.forEach(item => {
   }
 });
 renderDictionary();
+
+// Diccionario con definiciones contraídas en "Todas las temáticas" y desplegables al hacer clic
+renderDictionary = function() {
+  const listEl = document.getElementById("dict-list");
+  if (!listEl) return;
+  const term = document.getElementById("dict-search").value.toLowerCase().trim();
+  const sel = dictCategorySelect.value;
+  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+  document.getElementById("dict-count").textContent = filtered.length;
+  const collapseByDefault = (sel === "all" && !term);
+  const grouped = {};
+  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  listEl.innerHTML = Object.keys(grouped).map(theme => `
+    <div class="dict-theme-group">
+      <h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3>
+      <div class="dict-grid">
+        ${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `
+          <div class="dict-item ${collapseByDefault ? "collapsed" : ""}" onclick="this.classList.toggle('collapsed'); this.querySelector('.dict-toggle-icon').textContent = this.classList.contains('collapsed') ? '+' : '−';">
+            <div class="dict-item-head">
+              <h4>${d.term}</h4>
+              <span class="dict-toggle-icon">${collapseByDefault ? "+" : "−"}</span>
+            </div>
+            <p>${d.def}</p>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+};
+renderDictionary();

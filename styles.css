@@ -711,3 +711,9 @@ input:focus, select:focus {
   #tab-lab .dict-grid { grid-template-columns: minmax(0, 1fr); }
   .planet-pills { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Diccionario modo acordeón compacto cuando se ven Todas las temáticas */
+.dict-item { cursor: pointer; }
+.dict-item.collapsed p { display: none; }
+.dict-item-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.dict-toggle-icon { color: var(--accent); font-weight: 800; font-size: 1.1rem; }

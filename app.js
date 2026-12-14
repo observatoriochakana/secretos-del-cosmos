@@ -1592,3 +1592,46 @@ renderDictionary = function() {
   `).join("");
 };
 renderDictionary();
+
+// Escala Comparativa del Universo ampliada a 25 objetos con datos científicos detallados
+(function upgradeUniverseScale() {
+  const slider = document.getElementById("universe-scale-slider");
+  if (!slider) return;
+  const fullScales = [
+    ["Longitud de Planck (1,6 × 10⁻³⁵ m)", "La escala mínima teórica del espacio-tiempo donde las leyes conocidas de la física cuántica y la gravedad se funden."],
+    ["Protón (0,84 femtómetros)", "Partícula subatómica con carga positiva en el núcleo de los átomos; es 100.000 veces más pequeña que el átomo completo."],
+    ["Átomo de Hidrógeno (0,1 nanómetros)", "El elemento más abundante del cosmos (75 % de la materia normal): un protón y un electrón separados por vacío cuántico."],
+    ["Molécula de Agua Cósmica (0,275 nm)", "Presente en nubes interestelares, cometas y lunas heladas; ingrediente esencial para la química de la vida."],
+    ["Grano de Polvo Interestelar (0,1 micras)", "Partículas microscópicas de silicatos y carbono que bloquean la luz visible y forman los discos donde nacen los planetas."],
+    ["Meteoroide / Estrella Fugaz (1 milímetro)", "Fragmento cometario del tamaño de un grano de arena que al entrar a 50 km/s incandesce nuestra atmósfera."],
+    ["Asteroide Bennu (490 metros)", "Roca espacial primitiva rica en carbono cuya muestra fue traída a la Tierra por la sonda OSIRIS-REx."],
+    ["Cometa 67P/Churyumov-Gerasimenko (4,1 km)", "Núcleo de hielo y polvo visitado por la misión Rosetta; su tamaño equivale al de una montaña terrestre."],
+    ["Fobos, luna de Marte (22,2 km)", "Satélite irregular tan cercano a Marte que orbita tres veces al día y se acerca lentamente hasta fragmentarse en el futuro."],
+    ["Estrella de Neutrones / Púlsar (20 km)", "Remanente ultradenso de una supernova: concentra más masa que el Sol en el diámetro de una ciudad pequeña."],
+    ["Ceres, planeta enano (940 km)", "El objeto más grande del cinturón principal de asteroides entre Marte y Júpiter; contiene casi un tercio de su masa total."],
+    ["La Luna (3.474 km)", "Nuestro satélite natural, ubicado a 384.400 km (1,28 segundos luz de distancia de la Tierra)."],
+    ["Planeta Marte (6.779 km)", "El planeta rojo, con la mitad del diámetro terrestre y el Monte Olimpo, el volcán más alto del Sistema Solar (21,9 km)."],
+    ["Planeta Tierra (12.742 km)", "Nuestro hogar rocoso con océanos líquidos, tectónica de placas y un campo magnético que nos protege del viento solar."],
+    ["Planeta Neptuno (49.244 km)", "El gigante helado más lejano del Sol, azotado por los vientos supersónicos más veloces del Sistema Solar (2.100 km/h)."],
+    ["Planeta Júpiter (139.820 km)", "El rey de los planetas: tiene 11 veces el diámetro de la Tierra y cabrían más de 1.300 Tierras en su interior."],
+    ["El Sol (1,39 millones de km)", "Estrella enana amarilla que concentra el 99,86 % de toda la masa del Sistema Solar; la luz tarda 8 min 20 s en llegar a la Tierra."],
+    ["Sirio A (2,4 millones de km)", "La estrella más brillante del cielo nocturno terrestre, casi el doble de grande y 25 veces más luminosa que nuestro Sol."],
+    ["Supergigante Azul Rigel (110 millones km)", "Estrella de Orión 120.000 veces más brillante que el Sol; su diámetro casi alcanza la órbita de Mercurio."],
+    ["Hipergigante Betelgeuse (1.200 millones km)", "Si estuviera en el centro del Sistema Solar, engulliría las órbitas de Mercurio, Venus, la Tierra, Marte y gran parte de Júpiter."],
+    ["Nebulosa del Cangrejo (11 años luz)", "Remanente en expansión de una supernova observada en el año 1054; cruzarla a la velocidad de la luz tomaría 11 años."],
+    ["Cúmulo Globular Omega Centauri (150 años luz)", "Esfera gravitacional que agrupa cerca de 10 millones de estrellas antiguas orbitando nuestra galaxia."],
+    ["Galaxia Vía Láctea (100.000 años luz)", "Nuestra galaxia espiral barrada con entre 200.000 y 400.000 millones de estrellas y un agujero negro supermasivo central."],
+    ["Supercúmulo de Laniakea (520 millones años luz)", "Inmensa cuenca gravitacional que alberga alrededor de 100.000 galaxias, incluida la Vía Láctea y Andrómeda."],
+    ["Universo Observable (93.000 millones años luz)", "La esfera máxima desde la cual la luz ha tenido tiempo de llegar hasta nuestros telescopios desde el Big Bang hace 13.800 millones de años."]
+  ];
+
+  slider.max = fullScales.length - 1;
+  const renderNewScale = () => {
+    const idx = Number(slider.value);
+    const s = fullScales[idx];
+    document.getElementById("scale-name").textContent = `${idx + 1}/${fullScales.length} · ${s[0]}`;
+    document.getElementById("scale-desc").textContent = s[1];
+  };
+  slider.oninput = renderNewScale;
+  renderNewScale();
+})();

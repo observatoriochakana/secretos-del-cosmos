@@ -958,15 +958,6 @@ document.documentElement.style.fontSize = FONT_SCALE + "%";
 document.getElementById("btn-font-inc").onclick = () => { FONT_SCALE = Math.min(125, FONT_SCALE + 5); document.documentElement.style.fontSize = FONT_SCALE + "%"; localStorage.setItem("cosmos_font_scale", FONT_SCALE); };
 document.getElementById("btn-font-dec").onclick = () => { FONT_SCALE = Math.max(85, FONT_SCALE - 5); document.documentElement.style.fontSize = FONT_SCALE + "%"; localStorage.setItem("cosmos_font_scale", FONT_SCALE); };
 
-document.getElementById("btn-speak").onclick = () => {
-  const item = STATE.filteredSecrets[STATE.currentIndex];
-  if (!item || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(`${item.title}. ${item.body}`);
-  u.lang = "es-ES"; u.rate = 0.98;
-  window.speechSynthesis.speak(u);
-};
-
 const CARD_NOTES = JSON.parse(localStorage.getItem("cosmos_notes") || "{}");
 const noteInput = document.getElementById("card-note-input");
 noteInput.addEventListener("input", () => {
@@ -1358,13 +1349,6 @@ renderDictionary = function() {
   listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><div class="dict-item-head"><h4>${d.term}</h4><button type="button" class="dict-speak-btn" onclick="event.stopPropagation(); hablarTexto(decodeURIComponent('${encodeURIComponent(d.term + '. ' + d.def)}'))">Escuchar</button></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
 };
 
-document.getElementById("dict-list").onclick = null;
-document.getElementById("btn-speak").onclick = (e) => {
-  e.stopPropagation();
-  const it = STATE.filteredSecrets[STATE.currentIndex];
-  if (it) hablarTexto(`${it.title}. ${it.body}`);
-};
-
 renderDictionary();
 
 // 1. Quitar botón Escuchar del Diccionario y cancelar cualquier voz
@@ -1422,4 +1406,66 @@ playTone = function(type) {
   try { performance.getEntriesByType("resource").forEach(r => { bytes += (r.decodedBodySize || r.transferSize || 0); }); } catch (e) {}
   const mb = bytes > 100000 ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : "3,4";
   btnInst.textContent = `Instalar (${mb} MB)`;
+})();
+
+// Asegurar inicialización completa de Cosmos Lab (colorido), Logros, Sonidos Espaciales e Instalar (MB)
+(function refreshLabAndLogros() {
+  // 1. Fase Lunar visual
+  const synodic = 29.53058867;
+  const age = (((Date.now() - new Date("2000-01-06T18:14:00Z").getTime()) / 86400000) % synodic + synodic) % synodic;
+  const illum = Math.round((1 - Math.cos((2 * Math.PI * age) / synodic)) * 50);
+  const phases = ["Luna Nueva", "Luna Creciente", "Cuarto Creciente", "Gibosa Creciente", "Luna Llena", "Gibosa Menguante", "Cuarto Menguante", "Luna Menguante"];
+  const phaseName = phases[Math.floor((age / synodic) * 8) % 8];
+  const mTitle = document.getElementById("moon-phase-title");
+  if (mTitle) {
+    mTitle.innerHTML = `<div style="display:flex;align-items:center;gap:0.75rem;"><div class="moon-visual" style="opacity:${Math.max(0.25, illum / 100)}"></div><div><div style="color:#7dd3fc;">${phaseName}</div><div style="font-size:0.85rem;color:#cbd5e1;">${illum}% iluminada · Edad: ${age.toFixed(1)} días</div></div></div>`;
+    document.getElementById("moon-phase-info").textContent = illum < 25 ? "Cielo oscuro ideal para observar nebulosas, cúmulos y la Vía Láctea." : "Excelente noche para observar cráteres lunares y planetas brillantes.";
+  }
+
+  // 2. Calculadora Cósmica con tarjetas de colores por mundo
+  function updateCalcVibrant() {
+    const w = Number(document.getElementById("calc-weight")?.value) || 70;
+    const a = Number(document.getElementById("calc-age")?.value) || 30;
+    const res = document.getElementById("calc-results");
+    if (!res) return;
+    res.innerHTML = `<div class="planet-pills">
+      <div class="planet-pill" style="border-left:3px solid #94a3b8;"><strong>Luna:</strong> ${(w * 0.166).toFixed(1)} kg</div>
+      <div class="planet-pill" style="border-left:3px solid #ef4444;"><strong>Marte:</strong> ${(w * 0.38).toFixed(1)} kg · ${(a / 1.88).toFixed(1)} años</div>
+      <div class="planet-pill" style="border-left:3px solid #f59e0b;"><strong>Júpiter:</strong> ${(w * 2.53).toFixed(1)} kg · ${(a / 11.86).toFixed(1)} años</div>
+      <div class="planet-pill" style="border-left:3px solid #38bdf8;"><strong>Estrella Neutrones:</strong> ${(w * 140000000000).toExponential(1)} kg</div>
+    </div>`;
+  }
+  document.getElementById("calc-weight")?.addEventListener("input", updateCalcVibrant);
+  document.getElementById("calc-age")?.addEventListener("input", updateCalcVibrant);
+  updateCalcVibrant();
+
+  // 3. Escala del Universo
+  const scales = [
+    ["Átomo de Hidrógeno (0,1 nm)", "La unidad básica de la materia estelar: un protón y un electrón separados por vacío cuántico."],
+    ["Grano de polvo cósmico (0,1 mm)", "El tamaño real de las partículas que producen las estrellas fugaces al entrar en nuestra atmósfera."],
+    ["Asteroide Bennu (490 m)", "Roca espacial primitiva visitada por sondas para estudiar los ingredientes originales del Sistema Solar."],
+    ["Planeta Tierra (12.742 km)", "Nuestro hogar rocoso con océanos líquidos y campo magnético protector."],
+    ["Planeta Júpiter (139.820 km)", "El gigante gaseoso donde cabrían más de 1.300 Tierras en su interior."],
+    ["El Sol (1,39 millones km)", "Estrella enana amarilla que concentra el 99,86 % de toda la masa del Sistema Solar."],
+    ["Supergigante Betelgeuse (1.200 millones km)", "Si estuviera en el lugar del Sol, engulliría las órbitas de Mercurio, Venus, la Tierra y Marte."],
+    ["Agujero Negro Sagitario A* (24 millones km)", "El gigante de 4 millones de masas solares que habita en el centro de nuestra Vía Láctea."],
+    ["Galaxia Vía Láctea (100.000 años luz)", "Nuestra isla cósmica con más de 200.000 millones de estrellas."],
+    ["Universo Observable (93.000 millones años luz)", "La frontera máxima desde la cual la luz ha podido llegar hasta nuestros telescopios desde el Big Bang."]
+  ];
+  const slider = document.getElementById("universe-scale-slider");
+  if (slider) {
+    const upScale = () => { const s = scales[Number(slider.value)]; document.getElementById("scale-name").textContent = s[0]; document.getElementById("scale-desc").textContent = s[1]; };
+    slider.addEventListener("input", upScale);
+    upScale();
+  }
+
+  // 4. Mostrar peso en MB en botón Instalar y actualizar Logros
+  const btnInst = document.getElementById("btn-install-pwa");
+  if (btnInst) {
+    let bytes = 0;
+    try { performance.getEntriesByType("resource").forEach(r => { bytes += (r.decodedBodySize || r.transferSize || 0); }); } catch (e) {}
+    const mb = bytes > 100000 ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : "3,4";
+    btnInst.textContent = `Instalar (${mb} MB)`;
+  }
+  if (typeof renderMedals === "function") renderMedals();
 })();

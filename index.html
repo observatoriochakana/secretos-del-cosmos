@@ -85,9 +85,10 @@
         <h2 id="card-title">Cargando secreto...</h2>
         <p id="card-body" class="card-body"></p>
 
-        <div class="card-actions-4">
+        <div class="card-actions-5">
           <button id="btn-prev" class="btn-outline">Anterior</button>
           <button id="btn-fav" class="btn-outline">Favorito</button>
+          <button id="btn-mark-learned" class="btn-primary">Aprendido (+1 PT)</button>
           <button id="btn-share" class="btn-outline">Copiar</button>
           <button id="btn-next" class="btn-outline">Siguiente</button>
         </div>
@@ -153,19 +154,20 @@
         <p>Cada acierto o error actualiza tu VU Meter y nivel de dominio.</p>
       </div>
 
-            <div class="controls-row" style="margin-bottom:0.65rem;">
+      <div class="retos-top-row">
         <select id="challenge-level-filter">
-          <option value="all">Nivel de preguntas en Retos: Todos</option>
+          <option value="all">Nivel: Todos</option>
           <option value="easy">Nivel: Fácil</option>
           <option value="hard">Nivel: Difícil</option>
           <option value="very-hard">Nivel: Muy difícil</option>
         </select>
+        
+        <label class="option-toggle-box compact-toggle" for="chk-show-answer">
+          <input type="checkbox" id="chk-show-answer" checked />
+          <span>Mostrar respuesta correcta en caso de error</span>
+        </label>
       </div>
 
-      <label class="option-toggle-box" for="chk-show-answer">
-        <input type="checkbox" id="chk-show-answer" checked />
-        <span>Mostrar respuesta correcta en caso de error antes de pasar al siguiente</span>
-      </label>
             <div id="shields-bar" class="daily-banner" style="padding:0.45rem 0.75rem;">
         <span id="shields-display">Escudos de Nave: 3 / 3</span>
         <button id="btn-recharge-shields" class="btn-secondary" style="padding:0.25rem 0.6rem; font-size:0.8rem;">Recargar repasando</button>

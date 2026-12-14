@@ -622,3 +622,77 @@ input:focus, select:focus {
 .card-actions-4 button:hover {
   box-shadow: 0 -2px 12px rgba(245, 158, 11, 0.35);
 }
+
+/* Fila compacta en Retos + Estilo vibrante en Cosmos Lab */
+.retos-top-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.6rem; margin-bottom: 0.65rem; align-items: stretch; }
+.compact-toggle { margin-bottom: 0; padding: 0.45rem 0.75rem; font-size: 0.84rem; }
+@media (max-width: 720px) { .retos-top-row { grid-template-columns: 1fr; } }
+
+#tab-lab .card-box:nth-child(1) { border-top: 3px solid #38bdf8; background: linear-gradient(145deg, rgba(14, 165, 233, 0.14), rgba(17, 25, 45, 0.82)); }
+#tab-lab .card-box:nth-child(2) { border-top: 3px solid #f59e0b; background: linear-gradient(145deg, rgba(245, 158, 11, 0.14), rgba(17, 25, 45, 0.82)); }
+#tab-lab > .card-box { border-top: 3px solid #a855f7; background: linear-gradient(145deg, rgba(168, 85, 247, 0.14), rgba(17, 25, 45, 0.82)); }
+.planet-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; margin-top: 0.35rem; }
+.planet-pill { background: rgba(10, 15, 28, 0.75); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 0.4rem 0.6rem; font-size: 0.8rem; }
+.moon-visual { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f8fafc, #94a3b8); box-shadow: 0 0 18px rgba(56, 189, 248, 0.45); flex-shrink: 0; }
+#universe-scale-slider { accent-color: #a855f7; height: 8px; cursor: pointer; }
+
+/* === PAQUETE DE COLOR VIBRANTE: QUIZ, DICCIONARIO, COSMOS LAB Y LOGROS === */
+/* 1. Quiz: 4 filtros diferenciados por color */
+#quiz-block-filter { border-top: 3px solid #38bdf8; background: linear-gradient(180deg, rgba(56,189,248,0.16), rgba(12,18,34,0.9)); }
+#quiz-level-filter { border-top: 3px solid #22c55e; background: linear-gradient(180deg, rgba(34,197,94,0.16), rgba(12,18,34,0.9)); }
+#quiz-type-filter  { border-top: 3px solid #f59e0b; background: linear-gradient(180deg, rgba(245,158,11,0.16), rgba(12,18,34,0.9)); }
+#quiz-mastery-filter { border-top: 3px solid #ec4899; background: linear-gradient(180deg, rgba(236,72,153,0.16), rgba(12,18,34,0.9)); }
+
+/* 2. Diccionario: tarjetas de conceptos con color y brillo */
+.dict-item {
+  background: linear-gradient(145deg, rgba(24, 38, 72, 0.85), rgba(14, 21, 42, 0.92));
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-top: 3px solid #38bdf8;
+}
+.dict-item:nth-child(even) {
+  background: linear-gradient(145deg, rgba(35, 28, 68, 0.85), rgba(16, 19, 40, 0.92));
+  border-color: rgba(168, 85, 247, 0.3);
+  border-top-color: #a855f7;
+}
+.dict-item h4 { color: #7dd3fc; font-size: 1.03rem; }
+.dict-item:nth-child(even) h4 { color: #d8b4fe; }
+.dict-item p { color: #e2e8f0; }
+
+/* 3. Cosmos Lab: tarjetas coloridas y cuadrícula de planetas */
+#tab-lab .dict-grid > .card-box:nth-child(1) {
+  background: linear-gradient(145deg, rgba(14, 116, 144, 0.38), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-top: 4px solid #38bdf8;
+}
+#tab-lab .dict-grid > .card-box:nth-child(2) {
+  background: linear-gradient(145deg, rgba(146, 64, 14, 0.38), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-top: 4px solid #f59e0b;
+}
+#tab-lab > .card-box {
+  background: linear-gradient(145deg, rgba(88, 28, 135, 0.38), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  border-top: 4px solid #c084fc;
+}
+.planet-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; margin-top: 0.45rem; }
+.planet-pill { background: rgba(10, 15, 30, 0.82); border-radius: 8px; padding: 0.45rem 0.65rem; font-size: 0.82rem; border: 1px solid rgba(255,255,255,0.12); }
+
+/* 4. Logros: Bloques 1 al 10 con tarjetas coloridas */
+.domain-row {
+  background: rgba(17, 25, 48, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.domain-row:nth-of-type(1) { border-left: 4px solid #38bdf8; background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(2) { border-left: 4px solid #f59e0b; background: linear-gradient(90deg, rgba(245,158,11,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(3) { border-left: 4px solid #a855f7; background: linear-gradient(90deg, rgba(168,85,247,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(4) { border-left: 4px solid #ec4899; background: linear-gradient(90deg, rgba(236,72,153,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(5) { border-left: 4px solid #10b981; background: linear-gradient(90deg, rgba(16,185,129,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(6) { border-left: 4px solid #22c55e; background: linear-gradient(90deg, rgba(34,197,94,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(7) { border-left: 4px solid #6366f1; background: linear-gradient(90deg, rgba(99,102,241,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(8) { border-left: 4px solid #06b6d4; background: linear-gradient(90deg, rgba(6,182,212,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(9) { border-left: 4px solid #eab308; background: linear-gradient(90deg, rgba(234,179,8,0.14), rgba(17,25,48,0.88)); }
+.domain-row:nth-of-type(10) { border-left: 4px solid #f43f5e; background: linear-gradient(90deg, rgba(244,63,94,0.14), rgba(17,25,48,0.88)); }
+.domain-bar-bg { background: #070b14; height: 10px; border-radius: 6px; margin-top: 5px; }

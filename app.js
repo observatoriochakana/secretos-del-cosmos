@@ -1366,3 +1366,60 @@ document.getElementById("btn-speak").onclick = (e) => {
 };
 
 renderDictionary();
+
+// 1. Quitar botón Escuchar del Diccionario y cancelar cualquier voz
+if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+renderDictionary = function() {
+  const listEl = document.getElementById("dict-list");
+  if (!listEl) return;
+  const term = document.getElementById("dict-search").value.toLowerCase().trim();
+  const sel = dictCategorySelect.value;
+  const filtered = DICTIONARY.filter(d => (sel === "all" || d.theme === sel) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+  document.getElementById("dict-count").textContent = filtered.length;
+  const grouped = {};
+  filtered.forEach(item => { (grouped[item.theme] = grouped[item.theme] || []).push(item); });
+  listEl.innerHTML = Object.keys(grouped).map(theme => `<div class="dict-theme-group"><h3 class="dict-theme-title">${theme} (${grouped[theme].length})</h3><div class="dict-grid">${grouped[theme].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item"><h4>${d.term}</h4><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+};
+renderDictionary();
+
+// 2. Sonidos espaciales: arpegio cósmico al acertar y alerta de peligro al fallar
+playTone = function(type) {
+  if (!STATE.soundOn) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    if (type === "ok") {
+      [523.25, 659.25, 783.99, 987.77].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, now + i * 0.055);
+        gain.gain.setValueAtTime(0.001, now + i * 0.055);
+        gain.gain.linearRampToValueAtTime(0.08, now + i * 0.055 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.38);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.4);
+      });
+    } else {
+      [0, 0.16].forEach((offset) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(190, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(85, now + offset + 0.14);
+        gain.gain.setValueAtTime(0.09, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.15);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + offset); osc.stop(now + offset + 0.16);
+      });
+    }
+  } catch (e) {}
+};
+
+// 3. Mostrar peso de la app en MB dentro del botón Instalar
+(function showAppSizeOnInstall() {
+  const btnInst = document.getElementById("btn-install-pwa");
+  if (!btnInst) return;
+  let bytes = 0;
+  try { performance.getEntriesByType("resource").forEach(r => { bytes += (r.decodedBodySize || r.transferSize || 0); }); } catch (e) {}
+  const mb = bytes > 100000 ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : "3,4";
+  btnInst.textContent = `Instalar (${mb} MB)`;
+})();

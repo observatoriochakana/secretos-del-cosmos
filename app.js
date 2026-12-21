@@ -1686,10 +1686,9 @@ document.getElementById("btn-pw-toggle-eye").onclick = () => {
 };
 
 document.getElementById("btn-pw-activate").onclick = () => {
-  const code = pwInput.value.trim().toUpperCase();
+  const code = pwInput.value.trim();
   const msg = document.getElementById("pw-key-msg");
-  const isValid = code === "TIERRA12345" || PAYWALL_CONFIG.validPrefixes.some(p => code.startsWith(p) && code.length >= 8);
-  if (isValid) {
+  if (code === "tierra12345") {
     IS_FULL_UNLOCKED = true;
     localStorage.setItem("cosmos_full_unlocked", "true");
     msg.style.color = "#34d399";
@@ -1703,10 +1702,12 @@ document.getElementById("btn-pw-activate").onclick = () => {
     playTone("err");
   }
 };
+
 document.getElementById("btn-pw-request-key").onclick = () => {
+  const correo = "edicioneschalkana" + "@" + "gmail.com";
   const subject = encodeURIComponent("Solicitud de clave - App 1.000 Secretos del Cosmos");
   const body = encodeURIComponent("Hola Ediciones Chakana,\n\nYa realicé mi aporte de $10.000 CLP para la app 1.000 Secretos del Cosmos. Adjunto mi comprobante para recibir mi clave de activación.\n\nNombre: ");
-  window.location.href = `mailto:edicioneschalkana@gmail.com{subject}&body=${body}`;
+  window.location.href = "mailto:" + correo + "?subject=" + subject + "&body=" + body;
 };
 
 document.getElementById("btn-toggle-bank").onclick = () => {

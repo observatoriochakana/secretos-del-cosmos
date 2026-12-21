@@ -1706,7 +1706,7 @@ document.getElementById("btn-pw-activate").onclick = () => {
 document.getElementById("btn-pw-request-key").onclick = () => {
   const subject = encodeURIComponent("Solicitud de clave - App 1.000 Secretos del Cosmos");
   const body = encodeURIComponent("Hola Ediciones Chakana,\n\nYa realicé mi aporte de $10.000 CLP para la app 1.000 Secretos del Cosmos. Adjunto mi comprobante para recibir mi clave de activación.\n\nNombre: ");
-  window.location.href = `mailto:edicioneschalkana@https://gmail.com{subject}&body=${body}`;
+  window.location.href = `mailto:edicioneschalkana@gmail.com{subject}&body=${body}`;
 };
 
 document.getElementById("btn-toggle-bank").onclick = () => {

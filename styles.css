@@ -741,3 +741,8 @@ input:focus, select:focus {
 @keyframes panelFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 .flashcard, .option-btn, .tab-btn, .dict-item { will-change: transform, opacity; }
 .option-btn:active, .btn-primary:active, .btn-outline:active { transform: scale(0.98); }
+
+/* Botones de ícono cuadrado estilo Kimün App (Sonido y Actualizar) */
+.icon-only-btn { min-width: 36px !important; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.icon-update-btn { background: rgba(14, 165, 233, 0.22); border-color: #38bdf8; color: #7dd3fc; }
+.icon-update-btn:hover { background: #0284c7; color: #ffffff; }

@@ -18,12 +18,9 @@
 <body>
 
     <div class="header-top">
-      <div style="display:flex; align-items:flex-start; gap:0.55rem;">
-        <button id="btn-force-update" class="tool-btn" style="min-width:auto; padding:0.3rem 0.55rem; font-size:0.74rem;" title="Buscar última versión">Actualizar</button>
-        <div>
-          <h1>1.000 Secretos del Cosmos</h1>
-          <p class="subtitle">Ciencia extraordinaria contada en simple</p>
-        </div>
+      <div>
+        <h1>1.000 Secretos del Cosmos</h1>
+        <p class="subtitle">Ciencia extraordinaria contada en simple</p>
       </div>
 
       <div class="header-tools">
@@ -32,10 +29,15 @@
         <button id="btn-unlock-status" class="tool-btn unlock-pill" title="Estado de Acceso">Liberar Acceso</button>
         <button id="btn-install-pwa" class="tool-btn hidden" title="Instalar App">Instalar</button>
         <button id="btn-night-vision" class="tool-btn" title="Visión Nocturna">Luz Roja: OFF</button>
-        <button id="btn-sound-toggle" class="tool-btn" title="Sonido">Sonido: ON</button>
+        <button id="btn-sound-toggle" class="tool-btn icon-only-btn" title="Alternar Sonido"></button>
+        <button id="btn-force-update" class="tool-btn icon-only-btn icon-update-btn" title="Actualizar última versión">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
         <div class="stats-pill">
           <span id="streak-display">1d</span> | <span id="xp-display">0 PTS</span> | <span id="learned-display">0/1000</span>
         </div>
+      </div>
+
       </div>
     </div>
     <div class="vu-panel" aria-label="Medidor de nivel de conocimiento">

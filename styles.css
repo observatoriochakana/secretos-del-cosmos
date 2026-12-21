@@ -746,3 +746,13 @@ input:focus, select:focus {
 .icon-only-btn { min-width: 36px !important; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .icon-update-btn { background: rgba(14, 165, 233, 0.22); border-color: #38bdf8; color: #7dd3fc; }
 .icon-update-btn:hover { background: #0284c7; color: #ffffff; }
+
+/* Botón Donaciones (Corazón) + Botón Manual estilo Kimün App */
+.btn-heart-donate { background: rgba(236, 72, 153, 0.16); border-color: rgba(244, 114, 182, 0.5); color: #f472b6; }
+.btn-heart-donate:hover { background: #db2777; color: #ffffff; box-shadow: 0 0 14px rgba(236, 72, 153, 0.45); }
+.btn-manual-pill { background: rgba(30, 58, 138, 0.45); border-color: rgba(96, 165, 250, 0.45); color: #93c5fd; min-width: auto !important; padding: 0.42rem 0.7rem; }
+.btn-manual-pill:hover { background: #1d4ed8; color: #ffffff; }
+.manual-grid { display: grid; gap: 0.65rem; }
+.manual-item { background: rgba(17, 25, 45, 0.85); border: 1px solid rgba(56, 189, 248, 0.22); border-left: 3px solid #38bdf8; border-radius: 10px; padding: 0.7rem 0.85rem; }
+.manual-item h4 { color: #7dd3fc; font-size: 0.92rem; margin-bottom: 0.25rem; }
+.manual-item p { font-size: 0.84rem; color: #cbd5e1; line-height: 1.45; }

@@ -24,6 +24,13 @@
       </div>
 
       <div class="header-tools">
+        <button id="btn-donate" class="tool-btn icon-only-btn btn-heart-donate" title="Apoyar este proyecto con una donación">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+        <button id="btn-open-manual" class="tool-btn btn-manual-pill" title="Manual de Usuario">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Manual
+        </button>
+
         <button id="btn-font-dec" class="tool-btn" style="min-width:auto;" title="Reducir letra">A-</button>
         <button id="btn-font-inc" class="tool-btn" style="min-width:auto;" title="Aumentar letra">A+</button>
         <button id="btn-unlock-status" class="tool-btn unlock-pill" title="Estado de Acceso">Liberar Acceso</button>
@@ -340,6 +347,64 @@
             <button type="button" id="btn-pw-export" class="btn-secondary" style="font-size:0.8rem;">Exportar avance</button>
             <button type="button" id="btn-pw-import" class="btn-secondary" style="font-size:0.8rem;">Importar avance</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div id="manual-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 620px; max-height: 86vh; overflow-y: auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h3 style="color:#7dd3fc;">Manual de Usuario — 1.000 Secretos del Cosmos</h3>
+        <button id="btn-close-manual" class="btn-secondary" style="padding:0.35rem 0.65rem;">✕</button>
+      </div>
+      <div class="manual-grid">
+        <div class="manual-item">
+          <h4>1. Tarjetas y Repetición Espaciada</h4>
+          <p>Explora los 1.000 secretos por nivel o bloque. Usa <strong>Aprendido (+1 PT)</strong> para sumar puntos al VU Meter y activar el repaso inteligente (<strong>Repaso Hoy</strong>). En celular puedes deslizar a la derecha para marcar aprendido o a la izquierda para avanzar.</p>
+        </div>
+        <div class="manual-item">
+          <h4>2. Quiz Infinito y Niveles</h4>
+          <p>Practica con miles de preguntas clasificadas en <strong>Fácil</strong>, <strong>Difícil</strong> y <strong>Muy difícil</strong>. Cada acierto suma +1 PT (y +10 PTS extra cada 10 aciertos seguidos). Si fallas, pierdes 1 PT y la pregunta pasa a tu cola de repaso.</p>
+        </div>
+        <div class="manual-item">
+          <h4>3. Diccionario Astronómico (500 conceptos)</h4>
+          <p>100 % gratuito y disponible sin internet. Haz clic sobre cualquier término para desplegar su definición científica o filtra por temática.</p>
+        </div>
+        <div class="manual-item">
+          <h4>4. Retos y Escudos de Nave</h4>
+          <p>Completa rondas contrarreloj de 5 preguntas para ganar <strong>+2, +5 o +10 PTS</strong> por acierto (y el doble si aciertas las 5). Tienes <strong>3 Escudos de Nave</strong>; si los pierdes, recárgalos acertando preguntas en el Quiz.</p>
+        </div>
+        <div class="manual-item">
+          <h4>5. Cosmos Lab y Luz Roja Nocturna</h4>
+          <p>Calcula la fase lunar actual, tu peso/edad en otros mundos y recorre 25 escalas del universo. Activa <strong>Luz Roja: ON</strong> para observar el cielo nocturno sin encandilar tu vista.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="donate-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card paywall-card" style="max-width: 440px;">
+      <div class="paywall-head">
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <div class="pw-icon-box" style="border-color:#ec4899; background:rgba(236,72,153,0.16); color:#f472b6;">♥</div>
+          <div>
+            <h3 style="margin:0; color:#f9a8d4;">Apoya la Divulgación Científica</h3>
+            <p style="font-size:0.8rem; color:var(--muted); margin:0;">Ediciones Chakana · Valle de Elqui</p>
+          </div>
+        </div>
+        <button id="btn-close-donate" class="btn-secondary" style="padding:0.3rem 0.6rem;">✕</button>
+      </div>
+      <div class="pw-section">
+        <p style="font-size:0.84rem; color:#e2e8f0; line-height:1.45; margin-bottom:0.75rem;">
+          Tu aporte voluntario nos permite seguir creando aplicaciones educativas gratuitas, libros de astronomía y herramientas de aprendizaje offline para estudiantes y observadores del cielo.
+        </p>
+        <a href="https://mpago.la" target="_blank" rel="noopener" class="pw-btn-chile" style="background:linear-gradient(135deg,#ec4899,#8b5cf6); margin-bottom:0.5rem;">
+          ♥ Realizar Donación (Mercado Pago) ↗
+        </a>
+        <button type="button" id="btn-donate-bank-toggle" class="pw-bank-toggle">🏛 Ver datos de Transferencia Bancaria</button>
+        <div id="donate-bank-box" class="pw-bank-box hidden">
+          <p style="font-size:0.8rem; line-height:1.45;">Banco: BancoEstado<br>Tipo: CuentaRUT / Vista<br>Nombre: Ediciones Chakana<br>Correo: edicioneschalkana@gmail.com</p>
         </div>
       </div>
     </div>

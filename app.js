@@ -1792,3 +1792,10 @@ playTone = function(type) {
   renderIcon();
   btn.addEventListener("click", () => setTimeout(renderIcon, 0));
 })();
+
+// Conectar botones de Manual de Usuario y Donaciones
+document.getElementById("btn-open-manual")?.addEventListener("click", () => document.getElementById("manual-modal").classList.remove("hidden"));
+document.getElementById("btn-close-manual")?.addEventListener("click", () => document.getElementById("manual-modal").classList.add("hidden"));
+document.getElementById("btn-donate")?.addEventListener("click", () => document.getElementById("donate-modal").classList.remove("hidden"));
+document.getElementById("btn-close-donate")?.addEventListener("click", () => document.getElementById("donate-modal").classList.add("hidden"));
+document.getElementById("btn-donate-bank-toggle")?.addEventListener("click", () => document.getElementById("donate-bank-box").classList.toggle("hidden"));

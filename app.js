@@ -1755,3 +1755,25 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 });
 
 updateUnlockUI();
+
+// === RENDIMIENTO DIFERIDO (LAZY LOAD) + VIBRACIÓN HÁPTICA MÓVIL ===
+window.addEventListener("DOMContentLoaded", () => {
+  if (typeof BOOK_QUIZZES !== "undefined" && BOOK_QUIZZES.length > 0 && !ALL_QUIZ_POOL.some(x => x.key.startsWith("bk_"))) {
+    const cleanBase = ALL_QUIZ_POOL.filter(x => x.type !== "tf" && x.type !== "data");
+    ALL_QUIZ_POOL.length = 0;
+    ALL_QUIZ_POOL.push(...cleanBase, ...BOOK_QUIZZES);
+    if (typeof applyAdminOverrides === "function") applyAdminOverrides();
+    document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
+    updateMasteryCounts();
+    renderQuiz();
+  }
+});
+
+// Vibración háptica sutil en celulares al acertar o fallar
+const _playToneWithVibe = playTone;
+playTone = function(type) {
+  _playToneWithVibe(type);
+  if ("vibrate" in navigator) {
+    navigator.vibrate(type === "ok" ? 25 : [45, 40, 45]);
+  }
+};

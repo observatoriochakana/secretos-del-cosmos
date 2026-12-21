@@ -1,5 +1,5 @@
 const CACHE_NAME = "cosmos-1000-v9";
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./fondo-cosmos.png", "./manifest.json"];
+const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./fondo-cosmos.webp", "./manifest.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
@@ -20,3 +20,5 @@ self.addEventListener("fetch", e => {
     }).catch(() => caches.match(e.request))
   );
 });
+
+./quizzes-libros.js

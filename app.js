@@ -1799,3 +1799,14 @@ document.getElementById("btn-close-manual")?.addEventListener("click", () => doc
 document.getElementById("btn-donate")?.addEventListener("click", () => document.getElementById("donate-modal").classList.remove("hidden"));
 document.getElementById("btn-close-donate")?.addEventListener("click", () => document.getElementById("donate-modal").classList.add("hidden"));
 document.getElementById("btn-donate-bank-toggle")?.addEventListener("click", () => document.getElementById("donate-bank-box").classList.toggle("hidden"));
+
+// Conservar el ícono SVG de Instalar y mostrar los MB al pasar el cursor (title)
+(function restoreInstallIcon() {
+  const btnInst = document.getElementById("btn-install-pwa");
+  if (!btnInst) return;
+  let bytes = 0;
+  try { performance.getEntriesByType("resource").forEach(r => { bytes += (r.decodedBodySize || r.transferSize || 0); }); } catch (e) {}
+  const mb = bytes > 100000 ? (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") : "1,4";
+  btnInst.title = `Instalar App (${mb} MB)`;
+  btnInst.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+})();

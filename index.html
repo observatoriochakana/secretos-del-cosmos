@@ -22,6 +22,7 @@
       <div class="header-tools">
         <button id="btn-font-dec" class="tool-btn" style="min-width:auto;" title="Reducir letra">A-</button>
         <button id="btn-font-inc" class="tool-btn" style="min-width:auto;" title="Aumentar letra">A+</button>
+        <button id="btn-unlock-status" class="tool-btn unlock-pill" title="Estado de Acceso">Liberar Acceso</button>
         <button id="btn-install-pwa" class="tool-btn hidden" title="Instalar App">Instalar</button>
         <button id="btn-night-vision" class="tool-btn" title="Visión Nocturna">Luz Roja: OFF</button>
         <button id="btn-sound-toggle" class="tool-btn" title="Sonido">Sonido: ON</button>
@@ -267,6 +268,70 @@
         </div>
         <p id="admin-count-info" style="font-size:0.82rem; color:var(--muted); margin-bottom:0.6rem;"></p>
         <div id="admin-results-list" style="display:grid; gap:0.65rem;"></div>
+      </div>
+    </div>
+  </div>
+
+    <div id="paywall-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card paywall-card">
+      <div class="paywall-head">
+        <div style="display:flex; align-items:center; gap:0.65rem;">
+          <div id="pw-lock-icon" class="pw-icon-box">🔒</div>
+          <div>
+            <h3 id="pw-main-title" style="margin:0; color:#f1f5f9;">Liberar Acceso Completo</h3>
+            <p id="pw-main-sub" style="font-size:0.8rem; color:var(--muted); margin:0;">Desbloquea los 1.000 secretos y todas las herramientas</p>
+          </div>
+        </div>
+        <button id="btn-close-paywall" class="btn-secondary" style="padding:0.3rem 0.6rem;">✕</button>
+      </div>
+
+      <div class="pw-section">
+        <div class="pw-step-title">🔑 1. INGRESAR CLAVE DE ACCESO</div>
+        <div style="display:flex; gap:0.45rem; margin-bottom:0.55rem;">
+          <div style="position:relative; flex:1; display:flex;">
+            <input type="password" id="pw-key-input" placeholder="Escribe tu clave aquí..." style="padding-right:2.2rem;" />
+            <button type="button" id="btn-pw-toggle-eye" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--muted); padding:0.2rem;">👁</button>
+          </div>
+          <button type="button" id="btn-pw-activate" class="btn-emerald">Liberar</button>
+        </div>
+        <p id="pw-key-msg" style="font-size:0.8rem; margin-bottom:0.45rem;"></p>
+        <button type="button" id="btn-pw-request-key" class="pw-request-btn">✉ ¿Ya realizaste tu aporte? Solicitar clave aquí</button>
+      </div>
+
+      <div class="pw-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <span class="pw-step-title" style="color:#fb923c; margin:0;">🧡 2. LIBERAR ACCESO COMPLETO</span>
+          <span class="pw-price-badge">$10.000 CLP</span>
+        </div>
+        <div class="pw-highlight-box">
+          <strong>Pago único de por vida (sin mensualidades).</strong> Tu clave sirve para <strong>todos tus dispositivos personales</strong> (teléfono, tablet y PC).
+        </div>
+        <p style="font-size:0.78rem; color:#cbd5e1; margin:0.55rem 0;">
+          <strong>No necesitas cuenta en Mercado Pago.</strong> Paga como invitado con CuentaRUT, Débito, Crédito o desde la app de tu banco:
+        </p>
+        <div class="pw-pay-grid">
+          <a id="link-mp-chile" href="#" target="_blank" rel="noopener" class="pw-btn-chile">💳 Chile (Webpay / Banco) ↗</a>
+          <a id="link-mp-intl" href="#" target="_blank" rel="noopener" class="pw-btn-intl">🌐 Extranjero (Tarjeta) ↗</a>
+        </div>
+        <button type="button" id="btn-toggle-bank" class="pw-bank-toggle">🏛 Ver datos para Transferencia Bancaria (App Banco)</button>
+        <div id="pw-bank-details" class="pw-bank-box hidden">
+          <p id="pw-bank-text" style="font-size:0.8rem; line-height:1.45; white-space:pre-line;"></p>
+          <button type="button" id="btn-copy-bank" class="btn-secondary" style="width:100%; margin-top:0.45rem; font-size:0.8rem;">Copiar datos bancarios</button>
+        </div>
+      </div>
+
+      <div class="pw-section" style="margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" id="btn-toggle-sync-acc">
+          <span class="pw-step-title" style="color:#38bdf8; margin:0;">☁ 3. SINCRONIZAR AVANCE (TELÉFONO - PC)</span>
+          <span style="font-size:0.78rem; color:var(--accent);">ABRIR ▾</span>
+        </div>
+        <div id="pw-sync-body" class="hidden" style="margin-top:0.55rem;">
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:0.45rem;">Guarda o restaura tus puntos, medallas y secretos aprendidos entre dispositivos:</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.45rem;">
+            <button type="button" id="btn-pw-export" class="btn-secondary" style="font-size:0.8rem;">Exportar avance</button>
+            <button type="button" id="btn-pw-import" class="btn-secondary" style="font-size:0.8rem;">Importar avance</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

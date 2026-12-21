@@ -1635,3 +1635,122 @@ renderDictionary();
   slider.oninput = renderNewScale;
   renderNewScale();
 })();
+
+// === SISTEMA DE PAGO Y ACCESO COMPLETO (ESTILO KIMÜN APP) ===
+const PAYWALL_CONFIG = {
+  mpLink: "https://mpago.la/2KZsfpn",
+  bankInfo: "Banco: BancoEstado\nTipo de cuenta: CuentaRUT / Vista\nNombre: Ediciones Chakana\nCorreo comprobante: edicioneschalkana@gmail.com\nMonto: $10.000 CLP (Pago único)",
+  validPrefixes: ["COSMOS-", "CHAKANA-", "ASTRO2026", "VIP-COSMOS"],
+  freeSecretsLimit: 50,
+  freeQuizLimit: 15
+};
+
+let IS_FULL_UNLOCKED = localStorage.getItem("cosmos_full_unlocked") === "true";
+
+function updateUnlockUI() {
+  const btn = document.getElementById("btn-unlock-status");
+  const title = document.getElementById("pw-main-title");
+  const sub = document.getElementById("pw-main-sub");
+  const icon = document.getElementById("pw-lock-icon");
+  if (!btn) return;
+  if (IS_FULL_UNLOCKED) {
+    btn.textContent = "Acceso Completo";
+    btn.classList.add("unlocked");
+    if (title) title.textContent = "Acceso Completo Activo";
+    if (sub) sub.textContent = "Todas las herramientas y los 1.000 secretos están liberados";
+    if (icon) icon.textContent = "🔓";
+  } else {
+    btn.textContent = "Liberar Acceso";
+    btn.classList.remove("unlocked");
+  }
+}
+
+function openPaywallModal(customSubtitle) {
+  const modal = document.getElementById("paywall-modal");
+  if (!modal) return;
+  if (customSubtitle && !IS_FULL_UNLOCKED) {
+    document.getElementById("pw-main-sub").textContent = customSubtitle;
+  }
+  document.getElementById("link-mp-chile").href = PAYWALL_CONFIG.mpLink;
+  document.getElementById("link-mp-intl").href = PAYWALL_CONFIG.mpLink;
+  document.getElementById("pw-bank-text").textContent = PAYWALL_CONFIG.bankInfo;
+  modal.classList.remove("hidden");
+}
+
+document.getElementById("btn-unlock-status").onclick = () => openPaywallModal();
+document.getElementById("btn-close-paywall").onclick = () => document.getElementById("paywall-modal").classList.add("hidden");
+
+const pwInput = document.getElementById("pw-key-input");
+document.getElementById("btn-pw-toggle-eye").onclick = () => {
+  pwInput.type = pwInput.type === "password" ? "text" : "password";
+};
+
+document.getElementById("btn-pw-activate").onclick = () => {
+  const code = pwInput.value.trim().toUpperCase();
+  const msg = document.getElementById("pw-key-msg");
+  const isValid = code === "TIERRA12345" || PAYWALL_CONFIG.validPrefixes.some(p => code.startsWith(p) && code.length >= 8);
+  if (isValid) {
+    IS_FULL_UNLOCKED = true;
+    localStorage.setItem("cosmos_full_unlocked", "true");
+    msg.style.color = "#34d399";
+    msg.textContent = "¡Clave aceptada! Acceso completo desbloqueado de por vida.";
+    updateUnlockUI();
+    playTone("ok");
+    setTimeout(() => document.getElementById("paywall-modal").classList.add("hidden"), 1100);
+  } else {
+    msg.style.color = "#f87171";
+    msg.textContent = "Clave no válida. Verifica tu código o solicítalo tras tu aporte.";
+    playTone("err");
+  }
+};
+document.getElementById("btn-pw-request-key").onclick = () => {
+  const subject = encodeURIComponent("Solicitud de clave - App 1.000 Secretos del Cosmos");
+  const body = encodeURIComponent("Hola Ediciones Chakana,\n\nYa realicé mi aporte de $10.000 CLP para la app 1.000 Secretos del Cosmos. Adjunto mi comprobante para recibir mi clave de activación.\n\nNombre: ");
+  window.location.href = `mailto:edicioneschalkana@https://gmail.com{subject}&body=${body}`;
+};
+
+document.getElementById("btn-toggle-bank").onclick = () => {
+  document.getElementById("pw-bank-details").classList.toggle("hidden");
+};
+document.getElementById("btn-copy-bank").onclick = () => {
+  navigator.clipboard.writeText(PAYWALL_CONFIG.bankInfo).catch(() => {});
+  document.getElementById("btn-copy-bank").textContent = "¡Datos copiados!";
+  setTimeout(() => document.getElementById("btn-copy-bank").textContent = "Copiar datos bancarios", 1500);
+};
+
+document.getElementById("btn-toggle-sync-acc").onclick = () => document.getElementById("pw-sync-body").classList.toggle("hidden");
+document.getElementById("btn-pw-export").onclick = () => document.getElementById("btn-export-data").click();
+document.getElementById("btn-pw-import").onclick = () => document.getElementById("input-import-data").click();
+
+// Aplicar límites gratuitos (50 primeros secretos, 15 primeras preguntas Quiz, Diccionario 100 % libre)
+const _renderCardPaywall = renderCard;
+renderCard = function() {
+  _renderCardPaywall();
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (!IS_FULL_UNLOCKED && item && item.id > PAYWALL_CONFIG.freeSecretsLimit) {
+    STATE.currentIndex = 0;
+    _renderCardPaywall();
+    openPaywallModal("Has llegado al límite gratuito (50 primeros secretos). Libera los 1.000 secretos aquí:");
+  }
+};
+
+const _renderQuizPaywall = renderQuiz;
+renderQuiz = function() {
+  if (!IS_FULL_UNLOCKED && STATE.quizIndex >= PAYWALL_CONFIG.freeQuizLimit) {
+    STATE.quizIndex = 0;
+    openPaywallModal("Has completado las 15 preguntas gratuitas del Quiz. Libera las 3.000+ preguntas aquí:");
+  }
+  _renderQuizPaywall();
+};
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    if (!IS_FULL_UNLOCKED && (tab === "retos" || tab === "lab")) {
+      document.querySelector('.tab-btn[data-tab="diccionario"]').click();
+      openPaywallModal("Retos y Cosmos Lab son herramientas completas. El Diccionario completo y los primeros 50 secretos son gratis:");
+    }
+  });
+});
+
+updateUnlockUI();

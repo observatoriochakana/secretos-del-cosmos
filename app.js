@@ -1654,13 +1654,13 @@ function updateUnlockUI() {
   const icon = document.getElementById("pw-lock-icon");
   if (!btn) return;
   if (IS_FULL_UNLOCKED) {
-    btn.textContent = "Acceso Completo";
+    btn.textContent = "🔓 Liberada";
     btn.classList.add("unlocked");
-    if (title) title.textContent = "Acceso Completo Activo";
+    if (title) title.textContent = "App Liberada";
     if (sub) sub.textContent = "Todas las herramientas y los 1.000 secretos están liberados";
     if (icon) icon.textContent = "🔓";
   } else {
-    btn.textContent = "Liberar Acceso";
+    btn.textContent = "🔒 Liberar Acceso";
     btn.classList.remove("unlocked");
   }
 }

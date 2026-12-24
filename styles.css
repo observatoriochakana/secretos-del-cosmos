@@ -776,3 +776,18 @@ input:focus, select:focus {
 .search-clear-wrap input { padding-right: 2.1rem; width: 100%; }
 .btn-clear-x { position: absolute; right: 8px; background: none; border: none; color: var(--muted); font-size: 0.9rem; padding: 0.2rem 0.4rem; }
 .btn-clear-x:hover { color: #ffffff; }
+
+/* Desplegables oscuros legibles en Windows/Chrome/Edge + botón Aprendido en Diccionario */
+select { color-scheme: dark; background-color: #0f172a !important; color: #f1f5f9 !important; }
+select option { background-color: #0f172a; color: #f1f5f9; }
+.dict-learn-btn {
+  margin-top: 0.55rem;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #34d399;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.dict-learn-btn.learned { background: #10b981; color: #04130d; border-color: #10b981; }

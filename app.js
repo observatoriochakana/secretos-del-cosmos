@@ -1865,3 +1865,50 @@ updateVuMeter(0);
   renderPills();
   renderDictionaryWithPills();
 })();
+
+// Limpiar términos sucios del Diccionario y agregar botón "Marcar como Aprendido (+1 PT)"
+STATE.dictLearned = JSON.parse(localStorage.getItem("cosmos_dict_learned") || "[]");
+
+for (let i = DICTIONARY.length - 1; i >= 0; i--) {
+  const d = DICTIONARY[i];
+  const badTerm = /\s+(que|es|son|se|del|al|por|para|con|en)$/i.test(d.term) || /afhelio/i.test(d.term);
+  const badText = /[´¨]|figura\s*\d/i.test(d.term + " " + d.def);
+  if (badTerm || badText) DICTIONARY.splice(i, 1);
+}
+
+window.toggleDictLearned = function(ev, term) {
+  ev.stopPropagation();
+  const idx = STATE.dictLearned.indexOf(term);
+  if (idx === -1) {
+    STATE.dictLearned.push(term);
+    updateVuMeter(1);
+    playTone("ok");
+  } else {
+    STATE.dictLearned.splice(idx, 1);
+    updateVuMeter(-1);
+  }
+  localStorage.setItem("cosmos_dict_learned", JSON.stringify(STATE.dictLearned));
+  if (typeof renderDictionaryWithPills === "function") renderDictionaryWithPills();
+};
+
+if (typeof renderDictionaryWithPills === "function") {
+  const _baseDictRender = renderDictionaryWithPills;
+  window.renderDictionaryWithPills = function() {
+    const listEl = document.getElementById("dict-list");
+    const searchVal = document.getElementById("dict-search").value.toLowerCase().trim();
+    const activeBtn = document.querySelector("#dict-theme-pills .theme-pill.active");
+    const activeTheme = activeBtn ? activeBtn.dataset.theme : "all";
+    const filtered = DICTIONARY.filter(d => (activeTheme === "all" || d.theme === activeTheme) && (d.term.toLowerCase().includes(searchVal) || d.def.toLowerCase().includes(searchVal)));
+    document.getElementById("dict-count").textContent = filtered.length;
+    const collapse = (activeTheme === "all" && !searchVal);
+    const grouped = {};
+    filtered.forEach(it => { (grouped[it.theme] = grouped[it.theme] || []).push(it); });
+    listEl.innerHTML = Object.keys(grouped).map(th => `<div class="dict-theme-group"><h3 class="dict-theme-title">${th} (${grouped[th].length})</h3><div class="dict-grid">${grouped[th].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => {
+      const isOk = STATE.dictLearned.includes(d.term);
+      const safeTerm = d.term.replace(/'/g, "\\'");
+      return `<div class="dict-item ${collapse ? "collapsed" : ""}" onclick="this.classList.toggle('collapsed'); this.querySelector('.dict-toggle-icon').textContent = this.classList.contains('collapsed') ? '+' : '−';"><div class="dict-item-head"><h4>${d.term}</h4><span class="dict-toggle-icon">${collapse ? "+" : "−"}</span></div><p>${d.def}</p><button type="button" class="dict-learn-btn ${isOk ? "learned" : ""}" onclick="toggleDictLearned(event, '${safeTerm}')">${isOk ? "✓ Aprendido" : "Marcar como Aprendido (+1 PT)"}</button></div>`;
+    }).join("")}</div></div>`).join("");
+  };
+  document.getElementById("dict-search").oninput = renderDictionaryWithPills;
+  renderDictionaryWithPills();
+}

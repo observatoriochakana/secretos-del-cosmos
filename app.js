@@ -237,20 +237,21 @@ function hydrateQuizPool() {
   const base = QUIZ_QUESTIONS.filter(x => x.type !== "tf" && x.type !== "data");
   const books = typeof BOOK_QUIZZES !== "undefined" ? BOOK_QUIZZES : [];
   ALL_QUIZ_POOL.length = 0;
-  [...base, ...books].forEach((it, idx) => {
-    if (adminDel.includes(it.key)) return;
-    if (/[´¨]|créditos:|fotografiada|fotografía|ilustración|cortesía de|imagen de|foto de/i.test(it.q + (it.info || ""))) return;
-    if (!item.key) item.key = `q_auto_${idx}`;
+  [...base, ...books].forEach((rawIt, idx) => {
+    const key = rawIt.key || `q_auto_${idx}`;
+    if (adminDel.includes(key)) return;
+    if (/[´¨]|créditos:|fotografiada|fotografía|ilustración|cortesía de|imagen de|foto de/i.test((rawIt.q || "") + (rawIt.info || ""))) return;
+    const item = adminEdits[key] ? { ...rawIt, ...adminEdits[key], key } : { ...rawIt, key };
     const m = item.key.match(/^s[tbdv]_(\d+)$/);
-
     if (m) item.block = Math.floor((Number(m[1]) - 1) / 100) + 1;
     if (!item.block) {
-      const f = BLOCK_RX.find(b => b.rx.test(item.q + " " + (item.info || "")));
+      const f = BLOCK_RX.find(b => b.rx.test((item.q || "") + " " + (item.info || "")));
       item.block = f ? f.id : (idx % 10) + 1;
     }
     if (!item.level) item.level = "easy";
     ALL_QUIZ_POOL.push(item);
   });
+
   document.getElementById("quiz-pool-size").textContent = ALL_QUIZ_POOL.length;
   updateMasteryCounts(); renderQuiz(); renderMedals();
 }

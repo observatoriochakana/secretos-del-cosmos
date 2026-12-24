@@ -266,9 +266,11 @@
           <div class="card-meta"><span>Simulador de Órbitas en Vivo</span><span id="orbit-days-label" class="badge hard">Día 0</span></div>
           <canvas id="orbits-canvas" width="280" height="280" style="max-width:100%; border-radius:12px; border:1px solid rgba(245,158,11,0.35); background:#040812; margin:0.3rem auto; display:block;"></canvas>
           <div style="display:flex; gap:0.4rem; justify-content:center; margin-top:0.35rem;">
-            <button type="button" id="btn-orbit-toggle" class="btn-secondary" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Pausar / Seguir</button>
+            <button type="button" id="btn-orbit-toggle" class="btn-secondary" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Iniciar</button>
             <button type="button" id="btn-orbit-speed" class="btn-secondary" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Velocidad: 1x</button>
+            <button type="button" id="btn-orbit-now" class="btn-primary" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Ahora</button>
           </div>
+
         </div>
       </div>
 
@@ -276,14 +278,17 @@
         <div class="card-box" style="border-top:4px solid #fb923c; background:linear-gradient(145deg, rgba(251,146,60,0.16), rgba(15,23,42,0.92)); text-align:center;">
           <div class="card-meta"><span>Lunas Galileanas de Júpiter</span><span id="jupiter-time-lbl" class="badge easy">Ahora</span></div>
           <canvas id="jupiter-moons-canvas" width="280" height="150" style="max-width:100%; border-radius:10px; border:1px solid rgba(251,146,60,0.35); background:#040812; margin:0.3rem auto; display:block;"></canvas>
-          <input type="range" id="jupiter-hour-offset" min="-48" max="48" value="0" style="width:100%; accent-color:#fb923c; margin-top:0.3rem;" />
-          <p style="font-size:0.76rem; color:var(--muted);">Desliza ±48 hrs para ver tránsitos de Ío, Europa, Ganímedes y Calisto</p>
+          <input type="range" id="jupiter-hour-offset" class="bicolor-slider" min="-48" max="48" value="0" />
+          <div class="slider-center-marks"><span style="color:#c084fc;">◀ -48h</span><span style="color:#fbbf24;font-weight:700;">▲ Ahora</span><span style="color:#34d399;">+48h ▶</span></div>
+          <p style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">Desliza ±48 hrs para ver tránsitos de Ío, Europa, Ganímedes y Calisto</p>
         </div>
         <div class="card-box" style="border-top:4px solid #eab308; background:linear-gradient(145deg, rgba(234,179,8,0.16), rgba(15,23,42,0.92)); text-align:center;">
           <div class="card-meta"><span>Lunas Principales de Saturno</span><span id="saturn-time-lbl" class="badge hard">Ahora</span></div>
           <canvas id="saturn-moons-canvas" width="280" height="150" style="max-width:100%; border-radius:10px; border:1px solid rgba(234,179,8,0.35); background:#040812; margin:0.3rem auto; display:block;"></canvas>
-          <input type="range" id="saturn-hour-offset" min="-72" max="72" value="0" style="width:100%; accent-color:#eab308; margin-top:0.3rem;" />
-          <p style="font-size:0.76rem; color:var(--muted);">Desliza ±72 hrs para ubicar Titán, Rea, Tetis, Dione y Encélado</p>
+          <input type="range" id="saturn-hour-offset" class="bicolor-slider" min="-72" max="72" value="0" />
+          <div class="slider-center-marks"><span style="color:#c084fc;">◀ -72h</span><span style="color:#fbbf24;font-weight:700;">▲ Ahora</span><span style="color:#34d399;">+72h ▶</span></div>
+          <p style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">Desliza ±72 hrs para ubicar Titán, Rea, Tetis, Dione y Encélado</p>
+
         </div>
       </div>
 
@@ -691,6 +696,13 @@
 
       const btnSpeed = document.getElementById("btn-orbit-speed");
       btnSpeed.onclick = () => {
+              document.getElementById("btn-orbit-now").onclick = () => {
+        days = Date.now() / 86400000 + 2440587.5 - 2451545.0;
+        running = false;
+        btnToggle.textContent = "Iniciar";
+        document.getElementById("orbit-days-label").textContent = "Posición Actual";
+      };
+
         if (Math.abs(days - hoyJD) > 1 && !running) {
           days = hoyJD;
           btnSpeed.textContent = "Velocidad: 1x";

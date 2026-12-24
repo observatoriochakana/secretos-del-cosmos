@@ -1,4 +1,4 @@
-const CACHE_NAME = "cosmos-1000-v22";
+const CACHE_NAME = "cosmos-1000-v23";
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./quizzes-libros.js", "./fondo-cosmos.webp", "./icon-cosmos.webp", "./manifest.json"];
 
 self.addEventListener("install", e => {

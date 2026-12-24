@@ -766,3 +766,13 @@ input:focus, select:focus {
 .sub-goal-num { color: #fbbf24; font-variant-numeric: tabular-nums; }
 .sub-goal-bg { width: 100%; height: 6px; background: #070b14; border-radius: 4px; overflow: hidden; margin-top: 4px; border: 1px solid rgba(255,255,255,0.06); }
 .sub-goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #fbbf24); transition: width 0.3s ease; }
+
+/* Píldoras horizontales de temáticas del Diccionario + botón limpiar (estilo Kimün App) */
+.theme-pills-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
+.theme-pill { background: rgba(17, 25, 45, 0.85); border: 1px solid rgba(56, 189, 248, 0.25); color: #cbd5e1; padding: 0.42rem 0.8rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; transition: all 0.2s ease; }
+.theme-pill:hover { border-color: #38bdf8; color: #ffffff; }
+.theme-pill.active { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; border-color: transparent; box-shadow: 0 3px 12px rgba(16, 185, 129, 0.38); }
+.search-clear-wrap { position: relative; display: flex; align-items: center; min-width: 260px; }
+.search-clear-wrap input { padding-right: 2.1rem; width: 100%; }
+.btn-clear-x { position: absolute; right: 8px; background: none; border: none; color: var(--muted); font-size: 0.9rem; padding: 0.2rem 0.4rem; }
+.btn-clear-x:hover { color: #ffffff; }

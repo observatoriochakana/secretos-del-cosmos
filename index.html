@@ -162,10 +162,13 @@
     <section id="tab-diccionario" class="tab-panel">
       <div class="panel-header">
         <h2>Diccionario Astronómico (<span id="dict-count">0</span> conceptos)</h2>
-        <div class="dict-controls">
-          <select id="dict-category-filter"><option value="all">Todas las temáticas</option></select>
+        <div class="search-clear-wrap">
           <input type="search" id="dict-search" placeholder="Buscar concepto o definición..." />
+          <button type="button" id="btn-clear-dict" class="btn-clear-x" title="Limpiar búsqueda">✕</button>
         </div>
+      </div>
+      <div id="dict-theme-pills" class="theme-pills-row"></div>
+
       </div>
       <div id="dict-list" class="dict-container"></div>
     </section>

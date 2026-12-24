@@ -1825,3 +1825,43 @@ updateVuMeter = function(delta = 0) {
   if (fill) fill.style.width = `${(mod / 50) * 100}%`;
 };
 updateVuMeter(0);
+
+// Píldoras de temáticas en Diccionario + botón limpiar búsqueda (estilo Kimün App)
+(function initDictPills() {
+  const pillsRow = document.getElementById("dict-theme-pills");
+  if (!pillsRow) return;
+  let activeTheme = "all";
+  const themes = ["all", ...new Set(DICTIONARY.map(d => d.theme))];
+
+  function renderPills() {
+    pillsRow.innerHTML = themes.map(t => `<button type="button" class="theme-pill ${activeTheme === t ? "active" : ""}" data-theme="${t}">${t === "all" ? "Todas" : t}</button>`).join("");
+    pillsRow.querySelectorAll(".theme-pill").forEach(btn => {
+      btn.onclick = () => {
+        activeTheme = btn.dataset.theme;
+        if (typeof dictCategorySelect !== "undefined" && dictCategorySelect) dictCategorySelect.value = activeTheme;
+        renderPills();
+        renderDictionaryWithPills();
+      };
+    });
+  }
+
+  window.renderDictionaryWithPills = function() {
+    const listEl = document.getElementById("dict-list");
+    const term = document.getElementById("dict-search").value.toLowerCase().trim();
+    const filtered = DICTIONARY.filter(d => (activeTheme === "all" || d.theme === activeTheme) && (d.term.toLowerCase().includes(term) || d.def.toLowerCase().includes(term)));
+    document.getElementById("dict-count").textContent = filtered.length;
+    const collapse = (activeTheme === "all" && !term);
+    const grouped = {};
+    filtered.forEach(it => { (grouped[it.theme] = grouped[it.theme] || []).push(it); });
+    listEl.innerHTML = Object.keys(grouped).map(th => `<div class="dict-theme-group"><h3 class="dict-theme-title">${th} (${grouped[th].length})</h3><div class="dict-grid">${grouped[th].sort((a,b) => a.term.localeCompare(b.term, "es")).map(d => `<div class="dict-item ${collapse ? "collapsed" : ""}" onclick="this.classList.toggle('collapsed'); this.querySelector('.dict-toggle-icon').textContent = this.classList.contains('collapsed') ? '+' : '−';"><div class="dict-item-head"><h4>${d.term}</h4><span class="dict-toggle-icon">${collapse ? "+" : "−"}</span></div><p>${d.def}</p></div>`).join("")}</div></div>`).join("");
+  };
+
+  document.getElementById("dict-search").oninput = renderDictionaryWithPills;
+  document.getElementById("btn-clear-dict").onclick = () => {
+    document.getElementById("dict-search").value = "";
+    renderDictionaryWithPills();
+  };
+
+  renderPills();
+  renderDictionaryWithPills();
+})();

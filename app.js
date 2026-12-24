@@ -404,7 +404,7 @@ function renderMedals() {
 
 /* === 6. COSMOS LAB, PÍLDORAS DE NIVEL, PAYWALL Y ARRANQUE === */
 function openPaywallModal(sub) {
-  const mpUrl = "https://mpago.la" + "2KZsfpn";
+  const mpUrl = "https://mpago.la" + "2iVUkB9";
   if (sub && !STATE.unlocked) document.getElementById("pw-main-sub").textContent = sub;
   document.getElementById("link-mp-chile").href = mpUrl;
   document.getElementById("link-mp-intl").href = mpUrl;
@@ -413,7 +413,7 @@ function openPaywallModal(sub) {
 }
 
 const donateLink = document.querySelector("#donate-modal a");
-if (donateLink) donateLink.href = "https://mpago.la" + "2KZsfpn";
+if (donateLink) donateLink.href = "https://link.mercadopago.cl/edicioneschakana2026";
 
 function updateUnlockUI() {
   const b = document.getElementById("btn-unlock-status");

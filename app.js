@@ -1912,3 +1912,30 @@ if (typeof renderDictionaryWithPills === "function") {
   document.getElementById("dict-search").oninput = renderDictionaryWithPills;
   renderDictionaryWithPills();
 }
+
+// Píldoras táctiles de Nivel sincronizadas en Quiz (estilo Kimün App)
+(function initQuizLevelPills() {
+  const sel = document.getElementById("quiz-level-filter");
+  if (!sel) return;
+  const bar = document.createElement("div");
+  bar.className = "level-pills-bar";
+  const levels = [
+    { val: "all", label: "Todos los niveles" },
+    { val: "easy", label: "Nivel: Fácil" },
+    { val: "hard", label: "Nivel: Difícil" },
+    { val: "very-hard", label: "Nivel: Muy difícil" }
+  ];
+  bar.innerHTML = levels.map(l => `<button type="button" class="lvl-pill ${sel.value === l.val ? "active" : ""}" data-lvl="${l.val}">${l.label}</button>`).join("");
+  sel.parentElement.parentElement.insertBefore(bar, sel.parentElement);
+  sel.style.display = "none";
+
+  bar.querySelectorAll(".lvl-pill").forEach(btn => {
+    btn.onclick = () => {
+      sel.value = btn.dataset.lvl;
+      bar.querySelectorAll(".lvl-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      STATE.quizIndex = 0;
+      renderQuiz();
+    };
+  });
+})();

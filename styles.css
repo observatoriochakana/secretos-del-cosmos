@@ -793,3 +793,11 @@ select option { background-color: #0f172a; color: #f1f5f9; }
 .dict-learn-btn.learned { background: #10b981; color: #04130d; border-color: #10b981; }
 
 .dict-item.collapsed .dict-learn-btn { display: none; }
+
+/* Píldoras táctiles de Nivel (estilo Kimün App) */
+.level-pills-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+.lvl-pill { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.25); color: #cbd5e1; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; transition: all 0.2s ease; }
+.lvl-pill[data-lvl="all"].active { background: #38bdf8; color: #06121e; border-color: #38bdf8; }
+.lvl-pill[data-lvl="easy"].active { background: #22c55e; color: #04160a; border-color: #22c55e; }
+.lvl-pill[data-lvl="hard"].active { background: #f59e0b; color: #1c1002; border-color: #f59e0b; }
+.lvl-pill[data-lvl="very-hard"].active { background: #ec4899; color: #ffffff; border-color: #ec4899; }

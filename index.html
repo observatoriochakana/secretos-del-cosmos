@@ -255,6 +255,23 @@
         </div>
       </div>
 
+            <div class="dict-grid" style="margin-bottom:0.8rem;">
+        <div class="card-box" style="border-top:4px solid #38bdf8; background:linear-gradient(145deg, rgba(14,165,233,0.16), rgba(15,23,42,0.92)); text-align:center;">
+          <div class="card-meta"><span>Planisferio · Cielo Sur (-30°)</span><span id="planisphere-time" class="badge easy">Ahora</span></div>
+          <canvas id="planisphere-canvas" width="280" height="280" style="max-width:100%; border-radius:50%; border:2px solid rgba(56,189,248,0.45); background:#040812; margin:0.3rem auto; display:block;"></canvas>
+          <input type="range" id="planisphere-hour" min="0" max="23" value="22" style="width:100%; accent-color:#38bdf8; margin-top:0.35rem;" />
+          <p style="font-size:0.78rem; color:var(--muted);">Desliza para girar la bóveda celeste hora a hora</p>
+        </div>
+        <div class="card-box" style="border-top:4px solid #f59e0b; background:linear-gradient(145deg, rgba(245,158,11,0.16), rgba(15,23,42,0.92)); text-align:center;">
+          <div class="card-meta"><span>Simulador de Órbitas en Vivo</span><span id="orbit-days-label" class="badge hard">Día 0</span></div>
+          <canvas id="orbits-canvas" width="280" height="280" style="max-width:100%; border-radius:12px; border:1px solid rgba(245,158,11,0.35); background:#040812; margin:0.3rem auto; display:block;"></canvas>
+          <div style="display:flex; gap:0.4rem; justify-content:center; margin-top:0.35rem;">
+            <button type="button" id="btn-orbit-toggle" class="btn-secondary" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Pausar / Seguir</button>
+            <button type="button" id="btn-orbit-speed" class="btn-secondary" style="padding:0.3rem 0.7rem; font-size:0.78rem;">Velocidad: 1x</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card-box">
         <div class="card-meta"><span>Escala Comparativa del Universo</span><span id="scale-name" style="color:var(--accent);">Tierra</span></div>
         <input type="range" id="universe-scale-slider" min="0" max="24" value="8" style="width:100%; margin:0.5rem 0;" />
@@ -557,6 +574,113 @@
     })();
 
   </script>
+
+      (function iniciarPlanisferioSur() {
+      const cvs = document.getElementById("planisphere-canvas");
+      const slider = document.getElementById("planisphere-hour");
+      if (!cvs || !slider) return;
+      const ctx = cvs.getContext("2d");
+      slider.value = new Date().getHours();
+
+      const astrosSur = [
+        { name: "Polo Sur Celeste", r: 0, ang: 0, size: 2, color: "#64748b" },
+        { name: "Cruz del Sur", r: 38, ang: 185, size: 3.5, color: "#38bdf8" },
+        { name: "Alfa Centauri", r: 44, ang: 218, size: 3.8, color: "#fde047" },
+        { name: "Nubes Magallanes", r: 28, ang: 45, size: 4.2, color: "#c084fc" },
+        { name: "Canopus", r: 52, ang: 96, size: 3.6, color: "#ffffff" },
+        { name: "Sirio", r: 88, ang: 101, size: 4.0, color: "#7dd3fc" },
+        { name: "Orión (Rigel/Betelgeuse)", r: 104, ang: 83, size: 3.4, color: "#fb923c" },
+        { name: "Escorpio (Antares)", r: 78, ang: 248, size: 3.6, color: "#f87171" },
+        { name: "Pléyades", r: 118, ang: 56, size: 3.0, color: "#93c5fd" }
+      ];
+
+      function dibujarCielo() {
+        const hr = Number(slider.value);
+        document.getElementById("planisphere-time").textContent = `${String(hr).padStart(2, "0")}:00 hrs`;
+        const cx = 140, cy = 140;
+        ctx.clearRect(0, 0, 280, 280);
+
+        // Círculos de altitud y puntos cardinales
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        [45, 90, 132].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke(); });
+
+        ctx.fillStyle = "#38bdf8"; ctx.font = "bold 11px system-ui";
+        ctx.fillText("S", cx - 4, 14); ctx.fillText("N", cx - 4, 274);
+        ctx.fillText("E", 8, cy + 4); ctx.fillText("O", 264, cy + 4);
+
+        // Rotación sideral según hora y mes actual
+        const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+        const rotRad = ((hr * 15 + dayOfYear * 0.985) * Math.PI) / 180;
+
+        astrosSur.forEach(a => {
+          const theta = (a.ang * Math.PI) / 180 + rotRad;
+          const x = cx + a.r * Math.cos(theta);
+          const y = cy + a.r * Math.sin(theta);
+          ctx.fillStyle = a.color;
+          ctx.beginPath(); ctx.arc(x, y, a.size, 0, Math.PI * 2); ctx.fill();
+          ctx.font = "10px system-ui";
+          ctx.fillText(a.name, x + 6, y + 3);
+        });
+      }
+      slider.oninput = dibujarCielo;
+      dibujarCielo();
+    })();
+
+        (function iniciarSimuladorOrbitas() {
+      const cvs = document.getElementById("orbits-canvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      let days = 0, running = true, speed = 1;
+
+      const planets = [
+        { name: "Mercurio", r: 24, period: 88, size: 2.5, color: "#94a3b8" },
+        { name: "Venus", r: 38, period: 225, size: 3.5, color: "#fde047" },
+        { name: "Tierra", r: 54, period: 365.25, size: 3.8, color: "#38bdf8" },
+        { name: "Marte", r: 72, period: 687, size: 3.0, color: "#ef4444" },
+        { name: "Júpiter", r: 98, period: 4333, size: 6.0, color: "#fb923c" },
+        { name: "Saturno", r: 124, period: 10759, size: 5.0, color: "#eab308", ring: true }
+      ];
+
+      document.getElementById("btn-orbit-toggle").onclick = () => { running = !running; };
+      document.getElementById("btn-orbit-speed").onclick = e => {
+        speed = speed === 1 ? 5 : speed === 5 ? 20 : 1;
+        e.target.textContent = `Velocidad: ${speed}x`;
+      };
+
+      function loop() {
+        if (running) {
+          days += 0.4 * speed;
+          const lbl = document.getElementById("orbit-days-label");
+          if (lbl) lbl.textContent = `Día ${Math.floor(days)}`;
+        }
+        const cx = 140, cy = 140;
+        ctx.clearRect(0, 0, 280, 280);
+
+        // Sol central
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+
+        planets.forEach(p => {
+          ctx.strokeStyle = "rgba(255,255,255,0.1)";
+          ctx.beginPath(); ctx.arc(cx, cy, p.r, 0, Math.PI * 2); ctx.stroke();
+
+          const ang = (days / p.period) * Math.PI * 2;
+          const x = cx + p.r * Math.cos(ang);
+          const y = cy + p.r * Math.sin(ang);
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+          if (p.ring) {
+            ctx.strokeStyle = "#fde047";
+            ctx.beginPath(); ctx.ellipse(x, y, 9, 3, 0.4, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "9px system-ui";
+          ctx.fillText(p.name, x + 6, y + 3);
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
 
 </body>
 </html>

@@ -613,3 +613,97 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 if (typeof renderDictionary === "function") renderDictionary();
 if (typeof hydrateQuizPool === "function") hydrateQuizPool();
+
+// === CALENDARIO MENSUAL, GUÍA DE OBSERVACIÓN SUR, POSTAL VISUAL Y ATENUADOR ===
+(function initAdvancedCosmosFeatures() {
+  // 1. Calendario Celeste automático según el mes actual
+  const monthlyEvents = [
+    ["Enero · Cuadrántidas y Perihelio", "Lluvia de meteoros Cuadrántidas (3-4 ene). La Tierra alcanza su punto más cercano al Sol y Orión brilla en lo alto del cielo nocturno."],
+    ["Febrero · Cúmulos del Sur", "Temporada ideal en el Hemisferio Sur para observar Sirio, Canopus, la Nebulosa de Orión y la Gran Nube de Magallanes."],
+    ["Marzo · Equinoccio de Otoño", "Equinoccio alrededor del 20 de marzo: el día y la noche duran exactamente 12 horas en todo el planeta."],
+    ["Abril · Líridas y Cruz del Sur", "Lluvia de meteoros Líridas (22 abr). La Cruz del Sur y el Saco de Carbón alcanzan su mejor altura nocturna."],
+    ["Mayo · Eta Acuáridas", "Lluvia de meteoros Eta Acuáridas (5-6 may), originada por los restos del cometa Halley, muy favorable desde el Hemisferio Sur."],
+    ["Junio · Solsticio y Centro Galáctico", "Solsticio de invierno austral (21 jun): la noche más larga del año y el núcleo brillante de la Vía Láctea pasa por el cenit."],
+    ["Julio · Delta Acuáridas", "Lluvia de meteoros Delta Acuáridas del Sur (finales de julio) junto a los cúmulos globulares Omega Centauri y 47 Tucanae."],
+    ["Agosto · Perseidas", "Famosa lluvia de meteoros Perseidas (12-13 ago) y excelente visibilidad de Saturno y sus anillos."],
+    ["Septiembre · Equinoccio de Primavera", "Equinoccio (22-23 sep) y máxima visibilidad de la Galaxia de Andrómeda y el cúmulo de las Pléyades hacia la medianoche."],
+    ["Octubre · Oriónidas", "Lluvia de meteoros Oriónidas (21-22 oct), también procedente del cometa Halley, con meteoros rápidos y brillantes."],
+    ["Noviembre · Leónidas", "Lluvia de meteoros Leónidas (17-18 nov) y regreso de las constelaciones estivales del Hemisferio Sur."],
+    ["Diciembre · Gemínidas y Solsticio", "Lluvia de meteoros Gemínidas (13-14 dic, hasta 120 meteoros/hora) y Solsticio de verano austral el 21 de diciembre."]
+  ];
+  const mIdx = new Date().getMonth();
+  const calTitle = document.getElementById("cal-event-title");
+  if (calTitle) {
+    calTitle.textContent = monthlyEvents[mIdx][0];
+    document.getElementById("cal-event-desc").textContent = monthlyEvents[mIdx][1];
+  }
+
+  // 2. Guía interactiva de observación del Hemisferio Sur
+  const guides = [
+    "Busca las cuatro estrellas brillantes en forma de rombo sobre la Vía Láctea austral. Prolongando su eje mayor 4,5 veces hacia abajo encontrarás el Polo Sur Celeste; a su izquierda brillan Alfa y Beta Centauri.",
+    "En noches sin Luna, mira hacia Escorpio y Sagitario para ver el bulbo central de la Vía Láctea. Hacia el sur verás dos manchas nubosas separadas: son las Nubes de Magallanes, galaxias satélite a 160.000 años luz.",
+    "Apunta tus binoculares 10x50 hacia el Joyero (NGC 4755) junto a la Cruz del Sur, la Nebulosa de Carina o las cuatro lunas galileanas de Júpiter alineadas como pequeños puntos luminosos."
+  ];
+  const gSel = document.getElementById("sky-guide-select");
+  if (gSel) {
+    const upGuide = () => { document.getElementById("sky-guide-body").textContent = guides[Number(gSel.value)]; };
+    gSel.onchange = upGuide; upGuide();
+  }
+
+  // 3. Atenuador de brillo nocturno para observación con telescopio
+  const dimmer = document.getElementById("night-dimmer");
+  if (dimmer) {
+    dimmer.oninput = () => { document.body.style.filter = dimmer.value < 100 ? `brightness(${dimmer.value}%)` : ""; };
+  }
+})();
+
+// 4. Generador de Postal Visual PNG descargable desde cada tarjeta
+document.getElementById("btn-postcard")?.addEventListener("click", () => {
+  const item = STATE.filteredSecrets[STATE.currentIndex];
+  if (!item) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1080;
+  const ctx = canvas.getContext("2d");
+
+  // Fondo degradado cósmico + estrellas
+  const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, "#070b14"); grad.addColorStop(0.5, "#111b36"); grad.addColorStop(1, "#0b132b");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+  for (let i = 0; i < 120; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${(i % 5 + 2) * 0.12})`;
+    ctx.beginPath(); ctx.arc((i * 197) % 1080, (i * 313) % 1080, (i % 2) + 1, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Marco luminoso
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4; ctx.strokeRect(54, 54, 972, 972);
+  ctx.fillStyle = "#38bdf8"; ctx.font = "bold 28px system-ui, sans-serif";
+  ctx.fillText(`SECRETO DEL COSMOS #${item.id}`, 95, 135);
+
+  // Título
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 46px system-ui, sans-serif";
+  const wrapText = (txt, x, y, maxW, lineH) => {
+    const words = txt.split(" "); let line = "", curY = y;
+    words.forEach(w => {
+      const test = line + w + " ";
+      if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line.trim(), x, curY); line = w + " "; curY += lineH; }
+      else line = test;
+    });
+    ctx.fillText(line.trim(), x, curY);
+    return curY + lineH;
+  };
+  let nextY = wrapText(item.title, 95, 220, 890, 58) + 25;
+
+  // Cuerpo
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "33px system-ui, sans-serif";
+  wrapText(item.body, 95, nextY, 890, 48);
+
+  // Sello institucional inferior
+  ctx.fillStyle = "#fbbf24"; ctx.font = "bold 26px system-ui, sans-serif";
+  ctx.fillText("1.000 SECRETOS DEL COSMOS · EDICIONES CHAKANA · VALLE DE ELQUI", 95, 975);
+
+  const link = document.createElement("a");
+  link.download = `secreto-cosmos-${item.id}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+  showBonusToast("¡Postal astronómica descargada en PNG!");
+});

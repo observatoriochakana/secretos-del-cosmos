@@ -38,6 +38,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
         <button id="btn-night-vision" class="tool-btn" title="Visión Nocturna">Luz Roja: OFF</button>
+        <input type="range" id="night-dimmer" min="45" max="100" value="100" title="Brillo nocturno para telescopio" style="width:54px; accent-color:#ef4444; cursor:pointer;" />
         <button id="btn-sound-toggle" class="tool-btn icon-only-btn" title="Alternar Sonido"></button>
         <button id="btn-force-update" class="tool-btn icon-only-btn icon-update-btn" title="Actualizar última versión">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -105,13 +106,15 @@
         </div>
         <h2 id="card-title">Cargando secreto...</h2>
         <p id="card-body" class="card-body"></p>
-        <div class="card-actions-5">
+        <div class="card-actions-6">
           <button id="btn-prev" class="btn-outline">Anterior</button>
           <button id="btn-fav" class="btn-outline">Favorito</button>
           <button id="btn-mark-learned" class="btn-primary">Aprendido (+1 PT)</button>
           <button id="btn-share" class="btn-outline">Copiar</button>
+          <button id="btn-postcard" class="btn-outline">Postal</button>
           <button id="btn-next" class="btn-outline">Siguiente</button>
         </div>
+
         <input type="text" id="card-note-input" placeholder="Escribe una nota personal o regla mnemotécnica para este secreto..." style="margin-top:0.55rem; font-size:0.84rem;" />
       </article>
 
@@ -226,6 +229,24 @@
           <p id="calc-results" style="font-size:0.84rem; color:#dbeafe; line-height:1.45;"></p>
         </div>
       </div>
+
+            <div class="dict-grid" style="margin-bottom:0.8rem;">
+        <div class="card-box" style="border-top:4px solid #10b981; background:linear-gradient(145deg, rgba(16,185,129,0.16), rgba(15,23,42,0.92));">
+          <div class="card-meta"><span>Calendario Celeste del Mes</span><span id="cal-month-badge" class="badge easy">Hoy</span></div>
+          <h3 id="cal-event-title" style="color:#6ee7b7; margin-bottom:0.35rem;">Eventos astronómicos</h3>
+          <p id="cal-event-desc" style="font-size:0.85rem; color:#e2e8f0; line-height:1.45;"></p>
+        </div>
+        <div class="card-box" style="border-top:4px solid #ec4899; background:linear-gradient(145deg, rgba(236,72,153,0.16), rgba(15,23,42,0.92));">
+          <div class="card-meta"><span>Guía de Observación · Hemisferio Sur</span></div>
+          <select id="sky-guide-select" style="margin-bottom:0.45rem; font-size:0.82rem;">
+            <option value="0">1. Ubicar la Cruz del Sur y Alfa Centauri</option>
+            <option value="1">2. Observar el Centro Galáctico y Nubes de Magallanes</option>
+            <option value="2">3. Primeros pasos con Binoculares 10x50</option>
+          </select>
+          <p id="sky-guide-body" style="font-size:0.84rem; color:#e2e8f0; line-height:1.45;"></p>
+        </div>
+      </div>
+
       <div class="card-box">
         <div class="card-meta"><span>Escala Comparativa del Universo</span><span id="scale-name" style="color:var(--accent);">Tierra</span></div>
         <input type="range" id="universe-scale-slider" min="0" max="24" value="8" style="width:100%; margin:0.5rem 0;" />

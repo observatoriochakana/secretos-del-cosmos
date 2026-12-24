@@ -1810,3 +1810,18 @@ document.getElementById("btn-donate-bank-toggle")?.addEventListener("click", () 
   btnInst.title = `Instalar App (${mb} MB)`;
   btnInst.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
 })();
+
+// Conectar Sub-barra de Meta Inmediata (bloques de 50 PTS estilo Kimün App)
+const _vuWithSubGoal = updateVuMeter;
+updateVuMeter = function(delta = 0) {
+  _vuWithSubGoal(delta);
+  const mod = STATE.vuScore % 50;
+  const stars = Math.floor(STATE.vuScore / 50);
+  const lbl = document.getElementById("sub-goal-label");
+  const pts = document.getElementById("sub-goal-pts");
+  const fill = document.getElementById("sub-goal-fill");
+  if (lbl) lbl.textContent = `SIGUIENTE ESTRELLA (${stars} ⭐ GANADAS)`;
+  if (pts) pts.textContent = `${mod} / 50 PTS`;
+  if (fill) fill.style.width = `${(mod / 50) * 100}%`;
+};
+updateVuMeter(0);

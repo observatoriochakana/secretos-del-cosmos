@@ -334,11 +334,11 @@ window.toggleDictTerm = (ev, term) => {
   renderDictionary();
 };
 
-const CHALLENGES = [
+CHALLENGES.splice(0, CHALLENGES.length,
   { id: 1, name: "Reto Relámpago (60s)", desc: "+2 PTS por acierto (+1x bono = 20 PTS si aciertas las 5).", pts: 2, secs: 60 },
   { id: 2, name: "Cazador de Mitos", desc: "+5 PTS por acierto (+1x bono = 50 PTS si aciertas las 5).", pts: 5, secs: 90 },
   { id: 3, name: "Desafío Experto", desc: "+10 PTS por acierto (+1x bono = 100 PTS si aciertas las 5).", pts: 10, secs: 120 }
-];
+);
 
 window.startChallenge = function(id) {
   if (STATE.shields <= 0) return showBonusToast("Sin escudos (0/3). Pulsa 'Recargar repasando'");

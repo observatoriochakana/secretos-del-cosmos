@@ -404,7 +404,7 @@ function renderMedals() {
 
 /* === 6. COSMOS LAB, PÍLDORAS DE NIVEL, PAYWALL Y ARRANQUE === */
 function openPaywallModal(sub) {
-  const mpUrl = "https://mpago.la" + "2iVUkB9";
+  const mpUrl = "https://mpago.la/" + "2iVUkB9";
   if (sub && !STATE.unlocked) document.getElementById("pw-main-sub").textContent = sub;
   document.getElementById("link-mp-chile").href = mpUrl;
   document.getElementById("link-mp-intl").href = mpUrl;
@@ -533,3 +533,40 @@ window.addEventListener("DOMContentLoaded", () => {
   applyCardFilters(); renderDictionary(); hydrateQuizPool();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 });
+
+  // Restaurar buscador/edición de Mi Panel Admin, copia bancaria, sincronización y Swipe móvil
+  on("btn-copy-bank", "onclick", () => {
+    navigator.clipboard.writeText(document.getElementById("pw-bank-text")?.textContent || "").catch(() => {});
+    const b = document.getElementById("btn-copy-bank"); if (b) { b.textContent = "¡Datos copiados!"; setTimeout(() => b.textContent = "Copiar datos bancarios", 1500); }
+  });
+  on("btn-toggle-sync-acc", "onclick", () => document.getElementById("pw-sync-body")?.classList.toggle("hidden"));
+  on("btn-pw-export", "onclick", () => document.getElementById("btn-export-data")?.click());
+  on("btn-pw-import", "onclick", () => document.getElementById("input-import-data")?.click());
+
+  function renderAdminList() {
+    const q = (document.getElementById("admin-search-input")?.value || "").toLowerCase().trim();
+    const list = q ? ALL_QUIZ_POOL.filter(x => x.q.toLowerCase().includes(q) || (x.info || "").toLowerCase().includes(q)) : ALL_QUIZ_POOL.slice(0, 15);
+    const infoEl = document.getElementById("admin-count-info");
+    if (infoEl) infoEl.textContent = q ? `Mostrando ${Math.min(list.length, 25)} de ${list.length} resultados` : `Busca entre ${ALL_QUIZ_POOL.length} frases:`;
+    const box = document.getElementById("admin-results-list");
+    if (!box) return;
+    box.innerHTML = list.slice(0, 25).map(it => `<div class="admin-item" data-key="${it.key}"><small style="color:var(--accent);">${it.key}</small><textarea rows="2" class="adm-q">${it.q}</textarea><textarea rows="2" class="adm-info">${it.info || ""}</textarea><div class="admin-item-actions"><button class="btn-primary adm-save" style="padding:0.35rem 0.65rem;font-size:0.8rem;">Guardar</button><button class="btn-outline adm-del" style="padding:0.35rem 0.65rem;font-size:0.8rem;color:#f87171;">Eliminar</button></div></div>`).join("");
+    box.querySelectorAll(".adm-save").forEach(b => b.onclick = () => {
+      const card = b.closest(".admin-item"), edits = JSON.parse(localStorage.getItem("cosmos_admin_edits") || "{}");
+      edits[card.dataset.key] = { q: card.querySelector(".adm-q").value.trim(), info: card.querySelector(".adm-info").value.trim() };
+      localStorage.setItem("cosmos_admin_edits", JSON.stringify(edits)); hydrateQuizPool(); showBonusToast("Frase guardada");
+    });
+    box.querySelectorAll(".adm-del").forEach(b => b.onclick = () => {
+      const card = b.closest(".admin-item"), del = JSON.parse(localStorage.getItem("cosmos_admin_deleted") || "[]");
+      if (!del.includes(card.dataset.key)) del.push(card.dataset.key);
+      localStorage.setItem("cosmos_admin_deleted", JSON.stringify(del)); hydrateQuizPool(); renderAdminList();
+    });
+  }
+  on("btn-admin-login", "onclick", () => { if (document.getElementById("admin-pass-input")?.value === "tierra12345") { document.getElementById("admin-login-box")?.classList.add("hidden"); document.getElementById("admin-panel-box")?.classList.remove("hidden"); renderAdminList(); } });
+  on("admin-search-input", "oninput", renderAdminList);
+
+  let touchX = 0; const fc = document.getElementById("flashcard");
+  if (fc) {
+    fc.addEventListener("touchstart", e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    fc.addEventListener("touchend", e => { const dx = e.changedTouches[0].screenX - touchX; if (dx < -60) document.getElementById("btn-next")?.click(); if (dx > 60) document.getElementById("btn-mark-learned")?.click(); }, { passive: true });
+  }

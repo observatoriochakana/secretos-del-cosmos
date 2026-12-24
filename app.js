@@ -707,3 +707,72 @@ document.getElementById("btn-postcard")?.addEventListener("click", () => {
   link.click();
   showBonusToast("¡Postal astronómica descargada en PNG!");
 });
+
+// Garantizar funcionamiento del Atenuador Nocturno (capa real) y del botón Postal PNG
+(function fixDimmerAndPostcard() {
+  // 1. Capa real de atenuación nocturna (compatible con Luz Roja ON/OFF)
+  let overlay = document.getElementById("night-dim-overlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "night-dim-overlay";
+    overlay.style.cssText = "position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9990;transition:opacity 0.12s ease;";
+    document.body.appendChild(overlay);
+  }
+  document.addEventListener("input", e => {
+    if (e.target && e.target.id === "night-dimmer") {
+      const val = Number(e.target.value);
+      overlay.style.opacity = ((100 - val) / 100).toFixed(2);
+    }
+  });
+
+  // 2. Descarga directa de Postal PNG al pulsar "Postal"
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("#btn-postcard");
+    if (!btn) return;
+    const item = STATE.filteredSecrets[STATE.currentIndex];
+    if (!item) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1080;
+    const ctx = canvas.getContext("2d");
+
+    const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+    grad.addColorStop(0, "#070b14"); grad.addColorStop(0.5, "#111b36"); grad.addColorStop(1, "#0b132b");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+    for (let i = 0; i < 120; i++) {
+      ctx.fillStyle = `rgba(255,255,255,${(i % 5 + 2) * 0.12})`;
+      ctx.beginPath(); ctx.arc((i * 197) % 1080, (i * 313) % 1080, (i % 2) + 1, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4; ctx.strokeRect(54, 54, 972, 972);
+    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 28px system-ui, sans-serif";
+    ctx.fillText(`SECRETO DEL COSMOS #${item.id}`, 95, 135);
+
+    const wrapText = (txt, x, y, maxW, lineH) => {
+      const words = txt.split(" "); let line = "", curY = y;
+      words.forEach(w => {
+        const test = line + w + " ";
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line.trim(), x, curY); line = w + " "; curY += lineH; }
+        else line = test;
+      });
+      ctx.fillText(line.trim(), x, curY);
+      return curY + lineH;
+    };
+
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 46px system-ui, sans-serif";
+    const nextY = wrapText(item.title, 95, 220, 890, 58) + 25;
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "33px system-ui, sans-serif";
+    wrapText(item.body, 95, nextY, 890, 48);
+
+    ctx.fillStyle = "#fbbf24"; ctx.font = "bold 25px system-ui, sans-serif";
+    ctx.fillText("1.000 SECRETOS DEL COSMOS · EDICIONES CHAKANA · VALLE DE ELQUI", 95, 975);
+
+    const link = document.createElement("a");
+    link.download = `secreto-cosmos-${item.id}.png`;
+    link.href = canvas.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    showBonusToast("¡Postal astronómica descargada en PNG!");
+  });
+})();

@@ -591,23 +591,42 @@
   </script>
 
   <script>
-      (function iniciarPlanisferioSur() {
+    (function iniciarPlanisferioSur() {
       const cvs = document.getElementById("planisphere-canvas");
       const slider = document.getElementById("planisphere-hour");
       if (!cvs || !slider) return;
       const ctx = cvs.getContext("2d");
       slider.value = new Date().getHours();
 
-      const astrosSur = [
-        { name: "Polo Sur Celeste", r: 0, ang: 0, size: 2, color: "#64748b" },
-        { name: "Cruz del Sur", r: 38, ang: 185, size: 3.5, color: "#38bdf8" },
-        { name: "Alfa Centauri", r: 44, ang: 218, size: 3.8, color: "#fde047" },
-        { name: "Nubes Magallanes", r: 28, ang: 45, size: 4.2, color: "#c084fc" },
-        { name: "Canopus", r: 52, ang: 96, size: 3.6, color: "#ffffff" },
-        { name: "Sirio", r: 88, ang: 101, size: 4.0, color: "#7dd3fc" },
-        { name: "Orión (Rigel/Betelgeuse)", r: 104, ang: 83, size: 3.4, color: "#fb923c" },
-        { name: "Escorpio (Antares)", r: 78, ang: 248, size: 3.6, color: "#f87171" },
-        { name: "Pléyades", r: 118, ang: 56, size: 3.0, color: "#93c5fd" }
+      // Constelaciones detalladas con sus estrellas y trazos reales
+      const constelaciones = [
+        {
+          label: "Cruz del Sur", color: "#38bdf8", labelAt: 0,
+          stars: [{ r: 32, a: 185 }, { r: 44, a: 185 }, { r: 38, a: 176 }, { r: 38, a: 194 }],
+          lines: [[0, 1], [2, 3]]
+        },
+        {
+          label: "Orión (3 Marías)", color: "#fb923c", labelAt: 2,
+          stars: [
+            { r: 96, a: 80 }, { r: 95, a: 87 }, // Betelgeuse y Bellatrix
+            { r: 103, a: 82 }, { r: 104, a: 84 }, { r: 105, a: 86 }, // Cinturón de Orión (3 Marías)
+            { r: 113, a: 81 }, { r: 114, a: 88 } // Saiph y Rigel
+          ],
+          lines: [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]]
+        },
+        {
+          label: "Escorpio", color: "#f87171", labelAt: 1,
+          stars: [{ r: 72, a: 244 }, { r: 78, a: 248 }, { r: 86, a: 253 }, { r: 94, a: 258 }, { r: 96, a: 264 }],
+          lines: [[0, 1], [1, 2], [2, 3], [3, 4]]
+        }
+      ];
+
+      const estrellasSueltas = [
+        { name: "Polo Sur", r: 0, ang: 0, size: 2, color: "#64748b" },
+        { name: "Alfa y Beta Centauri", r: 44, ang: 215, size: 3.6, color: "#fde047" },
+        { name: "Nubes Magallanes", r: 28, ang: 45, size: 4.0, color: "#c084fc" },
+        { name: "Canopus", r: 54, ang: 96, size: 3.4, color: "#ffffff" },
+        { name: "Sirio", r: 88, ang: 101, size: 3.8, color: "#7dd3fc" }
       ];
 
       function dibujarCielo() {
@@ -616,82 +635,98 @@
         const cx = 140, cy = 140;
         ctx.clearRect(0, 0, 280, 280);
 
-        // Círculos de altitud y puntos cardinales
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.15)";
         [45, 90, 132].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke(); });
-
         ctx.fillStyle = "#38bdf8"; ctx.font = "bold 11px system-ui";
         ctx.fillText("S", cx - 4, 14); ctx.fillText("N", cx - 4, 274);
         ctx.fillText("E", 8, cy + 4); ctx.fillText("O", 264, cy + 4);
 
-        // Rotación sideral según hora y mes actual
         const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
         const rotRad = ((hr * 15 + dayOfYear * 0.985) * Math.PI) / 180;
+        const pos = (r, a) => {
+          const th = (a * Math.PI) / 180 + rotRad;
+          return { x: cx + r * Math.cos(th), y: cy + r * Math.sin(th) };
+        };
 
-        astrosSur.forEach(a => {
-          const theta = (a.ang * Math.PI) / 180 + rotRad;
-          const x = cx + a.r * Math.cos(theta);
-          const y = cy + a.r * Math.sin(theta);
-          ctx.fillStyle = a.color;
-          ctx.beginPath(); ctx.arc(x, y, a.size, 0, Math.PI * 2); ctx.fill();
-          ctx.font = "10px system-ui";
-          ctx.fillText(a.name, x + 6, y + 3);
+        // Dibujar líneas y estrellas de cada constelación
+        constelaciones.forEach(c => {
+          const pts = c.stars.map(s => pos(s.r, s.a));
+          ctx.strokeStyle = c.color; ctx.lineWidth = 1.2;
+          c.lines.forEach(([i, j]) => { ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); });
+          pts.forEach(p => { ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2); ctx.fill(); });
+          ctx.fillStyle = c.color; ctx.font = "bold 9.5px system-ui";
+          ctx.fillText(c.label, pts[c.labelAt].x + 6, pts[c.labelAt].y - 4);
+        });
+
+        estrellasSueltas.forEach(a => {
+          const p = pos(a.r, a.ang);
+          ctx.fillStyle = a.color; ctx.beginPath(); ctx.arc(p.x, p.y, a.size, 0, Math.PI * 2); ctx.fill();
+          ctx.font = "9.5px system-ui"; ctx.fillText(a.name, p.x + 5, p.y + 3);
         });
       }
       slider.oninput = dibujarCielo;
       dibujarCielo();
     })();
 
-        (function iniciarSimuladorOrbitas() {
+    (function iniciarSimuladorOrbitas() {
       const cvs = document.getElementById("orbits-canvas");
       if (!cvs) return;
       const ctx = cvs.getContext("2d");
-      let days = 0, running = true, speed = 1;
+      // Días reales desde J2000.0 para iniciar exactamente en la alineación planetaria de HOY
+      const hoyJD = Date.now() / 86400000 + 2440587.5 - 2451545.0;
+      let days = hoyJD, running = false, speed = 1;
 
       const planets = [
-        { name: "Mercurio", r: 24, period: 88, size: 2.5, color: "#94a3b8" },
-        { name: "Venus", r: 38, period: 225, size: 3.5, color: "#fde047" },
-        { name: "Tierra", r: 54, period: 365.25, size: 3.8, color: "#38bdf8" },
-        { name: "Marte", r: 72, period: 687, size: 3.0, color: "#ef4444" },
-        { name: "Júpiter", r: 98, period: 4333, size: 6.0, color: "#fb923c" },
-        { name: "Saturno", r: 124, period: 10759, size: 5.0, color: "#eab308", ring: true }
+        { name: "Mercurio", r: 24, period: 87.97, lon0: 252.25, size: 2.5, color: "#94a3b8" },
+        { name: "Venus", r: 38, period: 224.70, lon0: 181.98, size: 3.5, color: "#fde047" },
+        { name: "Tierra", r: 54, period: 365.256, lon0: 100.46, size: 3.8, color: "#38bdf8" },
+        { name: "Marte", r: 72, period: 686.98, lon0: 355.45, size: 3.0, color: "#ef4444" },
+        { name: "Júpiter", r: 98, period: 4332.59, lon0: 34.40, size: 6.0, color: "#fb923c" },
+        { name: "Saturno", r: 124, period: 10759.22, lon0: 49.94, size: 5.0, color: "#eab308", ring: true }
       ];
 
-      document.getElementById("btn-orbit-toggle").onclick = () => { running = !running; };
-      document.getElementById("btn-orbit-speed").onclick = e => {
+      const btnToggle = document.getElementById("btn-orbit-toggle");
+      btnToggle.textContent = "Iniciar";
+      btnToggle.onclick = () => { running = !running; btnToggle.textContent = running ? "Pausar" : "Iniciar"; };
+
+      const btnSpeed = document.getElementById("btn-orbit-speed");
+      btnSpeed.onclick = () => {
+        if (Math.abs(days - hoyJD) > 1 && !running) {
+          days = hoyJD;
+          btnSpeed.textContent = "Velocidad: 1x";
+          return;
+        }
         speed = speed === 1 ? 5 : speed === 5 ? 20 : 1;
-        e.target.textContent = `Velocidad: ${speed}x`;
+        btnSpeed.textContent = `Velocidad: ${speed}x`;
       };
 
       function loop() {
+        const lbl = document.getElementById("orbit-days-label");
         if (running) {
           days += 0.4 * speed;
-          const lbl = document.getElementById("orbit-days-label");
-          if (lbl) lbl.textContent = `Día ${Math.floor(days)}`;
+          const diff = Math.round(days - hoyJD);
+          if (lbl) lbl.textContent = diff === 0 ? "Hoy" : `+${diff} días`;
+        } else if (lbl && Math.abs(days - hoyJD) < 1) {
+          lbl.textContent = "Posición Actual";
         }
+
         const cx = 140, cy = 140;
         ctx.clearRect(0, 0, 280, 280);
-
-        // Sol central
-        ctx.fillStyle = "#facc15";
-        ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
 
         planets.forEach(p => {
           ctx.strokeStyle = "rgba(255,255,255,0.1)";
           ctx.beginPath(); ctx.arc(cx, cy, p.r, 0, Math.PI * 2); ctx.stroke();
 
-          const ang = (days / p.period) * Math.PI * 2;
-          const x = cx + p.r * Math.cos(ang);
-          const y = cy + p.r * Math.sin(ang);
+          const ang = ((p.lon0 + (days / p.period) * 360) * Math.PI) / 180;
+          const x = cx + p.r * Math.cos(ang), y = cy - p.r * Math.sin(ang);
 
-          ctx.fillStyle = p.color;
-          ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
           if (p.ring) {
             ctx.strokeStyle = "#fde047";
             ctx.beginPath(); ctx.ellipse(x, y, 9, 3, 0.4, 0, Math.PI * 2); ctx.stroke();
           }
-          ctx.fillStyle = "#cbd5e1"; ctx.font = "9px system-ui";
-          ctx.fillText(p.name, x + 6, y + 3);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "9px system-ui"; ctx.fillText(p.name, x + 6, y + 3);
         });
         requestAnimationFrame(loop);
       }

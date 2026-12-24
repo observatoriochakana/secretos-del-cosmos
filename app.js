@@ -240,8 +240,9 @@ function hydrateQuizPool() {
   [...base, ...books].forEach((it, idx) => {
     if (adminDel.includes(it.key)) return;
     if (/[´¨]|créditos:|fotografiada|fotografía|ilustración|cortesía de|imagen de|foto de/i.test(it.q + (it.info || ""))) return;
-    const item = adminEdits[it.key] ? { ...it, ...adminEdits[it.key] } : { ...it };
+    if (!item.key) item.key = `q_auto_${idx}`;
     const m = item.key.match(/^s[tbdv]_(\d+)$/);
+
     if (m) item.block = Math.floor((Number(m[1]) - 1) / 100) + 1;
     if (!item.block) {
       const f = BLOCK_RX.find(b => b.rx.test(item.q + " " + (item.info || "")));

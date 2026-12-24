@@ -570,3 +570,46 @@ window.addEventListener("DOMContentLoaded", () => {
     fc.addEventListener("touchstart", e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
     fc.addEventListener("touchend", e => { const dx = e.changedTouches[0].screenX - touchX; if (dx < -60) document.getElementById("btn-next")?.click(); if (dx > 60) document.getElementById("btn-mark-learned")?.click(); }, { passive: true });
   }
+
+  // Sumar 35 conceptos astronómicos limpios extraídos de los 6 libros básicos
+[
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Asteroides Cercanos (NEA)", def: "Asteroides cuyas órbitas se aproximan a menos de 1,3 Unidades Astronómicas del Sol, acercándose a la Tierra." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Cinturón de Kuiper", def: "Región en forma de disco más allá de la órbita de Neptuno (entre 30 y 50 UA) poblada por miles de cuerpos helados y planetas enanos." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "División de Cassini", def: "Brecha oscura de 4.800 km de ancho que separa los anillos principales A y B de Saturno, causada por resonancia con la luna Mimas." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Elongación", def: "Separación angular aparente entre un planeta interior (Mercurio o Venus) y el Sol vista desde la Tierra." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Libración lunar", def: "Ligero balanceo aparente de la Luna que nos permite observar desde la Tierra hasta un 59 % de su superficie total." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Luz cenicienta", def: "Tenue resplandor visible en la parte oscura de la Luna creciente, producido por la luz solar reflejada desde la Tierra." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Mes draconítico", def: "Tiempo que tarda la Luna en pasar dos veces consecutivas por el mismo nodo de su órbita (27 días, 5 horas y 5 minutos)." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Mes sinódico", def: "Intervalo entre dos fases lunares idénticas consecutivas, como de Luna Nueva a Luna Nueva (29 días, 12 horas y 44 minutos)." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Nutación", def: "Pequeño movimiento periódico de vaivén del eje terrestre superpuesto a la precesión, con un ciclo de 18,6 años." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Precesión de los equinoccios", def: "Lento bamboleo cónico del eje de rotación de la Tierra causado por la gravedad del Sol y la Luna, con un período de 25.765 años." },
+  { theme: "Sistema Solar y Dinámica Orbital", term: "Terminador", def: "Línea móvil que separa el hemisferio iluminado del hemisferio en sombra de la Luna o de un planeta." },
+  { theme: "Estrellas y Evolución Estelar", term: "Astrosismología", def: "Ciencia que estudia la estructura interna de las estrellas analizando las oscilaciones y vibraciones de su superficie." },
+  { theme: "Estrellas y Evolución Estelar", term: "Enana roja", def: "Estrella pequeña, fría y poco masiva de la secuencia principal que consume su hidrógeno tan despacio que vive billones de años." },
+  { theme: "Estrellas y Evolución Estelar", term: "Estrella T Tauri", def: "Estrella muy joven rodeada aún por restos de su nube molecular y disco protoplanetario antes de entrar en la secuencia principal." },
+  { theme: "Estrellas y Evolución Estelar", term: "Eyección de masa coronal", def: "Expulsión masiva de miles de millones de toneladas de plasma magnetizado desde la corona del Sol hacia el espacio." },
+  { theme: "Estrellas y Evolución Estelar", term: "Heliosismología", def: "Rama de la física solar que investiga el interior del Sol mediante las ondas acústicas que recorren su superficie." },
+  { theme: "Estrellas y Evolución Estelar", term: "Lucero del alba", def: "Nombre popular que recibe un planeta brillante (habitualmente Venus) cuando es visible al este antes del amanecer." },
+  { theme: "Estrellas y Evolución Estelar", term: "Objeto Herbig-Haro", def: "Nebulosidad brillante producida cuando chorros de gas expulsados por una estrella recién nacida chocan contra el medio interestelar." },
+  { theme: "Estrellas y Evolución Estelar", term: "Protuberancia solar", def: "Enorme bucle de gas relativamente frío suspendido sobre la fotosfera solar por intensos campos magnéticos." },
+  { theme: "Galaxias y Cosmología", term: "Arqueoastronomía", def: "Disciplina que estudia cómo las civilizaciones antiguas observaban, comprendían y alineaban sus monumentos con los astros." },
+  { theme: "Galaxias y Cosmología", term: "Candela estándar", def: "Objeto astronómico de luminosidad intrínseca conocida (como las Cefeidas o supernovas Ia) usado para medir distancias cósmicas." },
+  { theme: "Galaxias y Cosmología", term: "Radio de Schwarzschild", def: "Radio crítico al que debe comprimirse una masa para que su velocidad de escape iguale a la velocidad de la luz, formando un agujero negro." },
+  { theme: "Galaxias y Cosmología", term: "Región H II", def: "Nube brillante de gas hidrógeno ionizado por estrellas jóvenes y calientes donde se forman nuevas generaciones estelares." },
+  { theme: "Observación e Instrumentos", term: "Almucantarat", def: "Círculo imaginario de la esfera celeste paralelo al horizonte del observador." },
+  { theme: "Observación e Instrumentos", term: "Anillo de diamantes", def: "Destello espectacular visible justo antes o después de la totalidad de un eclipse solar cuando el último rayo de Sol brilla tras un valle lunar." },
+  { theme: "Observación e Instrumentos", term: "Asterismo", def: "Figura reconocible formada por estrellas brillantes (como el Carro de la Osa Mayor) que no constituye una de las 88 constelaciones oficiales." },
+  { theme: "Observación e Instrumentos", term: "Catálogo Messier", def: "Lista clásica de 110 objetos brillantes del cielo profundo (galaxias, nebulosas y cúmulos) compilada por Charles Messier." },
+  { theme: "Observación e Instrumentos", term: "Círculo meridiano", def: "Telescopio de alta precisión montado en el eje este-oeste para medir el instante exacto en que los astros cruzan el meridiano local." },
+  { theme: "Observación e Instrumentos", term: "Escala de Danjon", def: "Escala del 0 al 4 que clasifica el brillo y coloración de la Luna durante un eclipse lunar total." },
+  { theme: "Observación e Instrumentos", term: "Estrella circumpolar", def: "Estrella situada tan cerca del polo celeste que nunca se oculta bajo el horizonte del observador a lo largo de toda la noche." },
+  { theme: "Observación e Instrumentos", term: "Filtro H-alfa", def: "Filtro óptico de banda muy estrecha que aísla la luz roja emitida por el hidrógeno para observar protuberancias y filamentos solares." },
+  { theme: "Observación e Instrumentos", term: "Gnomon", def: "Varilla vertical clavada en el suelo cuya sombra permite medir la altura del Sol y determinar el mediodía verdadero." },
+  { theme: "Observación e Instrumentos", term: "Perlas de Baily", def: "Puntos luminosos en el borde lunar durante un eclipse total de Sol causados por la luz solar que pasa entre las montañas de la Luna." },
+  { theme: "Observación e Instrumentos", term: "Planisferio celeste", def: "Mapa estelar circular giratorio ajustable a la fecha y hora que muestra las constelaciones visibles en el cielo." },
+  { theme: "Observación e Instrumentos", term: "Prisma de Porro", def: "Sistema de prismas en zigzag usado en prismáticos astronómicos que ofrece imágenes brillantes y mayor sensación de relieve." }
+].forEach(c => {
+  if (!DICTIONARY.some(d => d.term.toLowerCase() === c.term.toLowerCase())) DICTIONARY.push(c);
+});
+if (typeof renderDictionary === "function") renderDictionary();
+if (typeof hydrateQuizPool === "function") hydrateQuizPool();

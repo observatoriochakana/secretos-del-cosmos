@@ -454,12 +454,16 @@ function initCosmosLab() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+  const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el[ev] = fn; };
   initVuMeter(); updateVuMeter(0); updateShieldsUI(); updateUnlockUI(); initCosmosLab();
+
   BLOCKS.forEach(b => {
-    document.getElementById("block-filter").innerHTML += `<option value="${b.id}">Bloque ${b.id}: ${b.name} (${b.range})</option>`;
-    document.getElementById("quiz-block-filter").innerHTML += `<option value="${b.id}">Bloque ${b.id}: ${b.name}</option>`;
+    const bf = document.getElementById("block-filter"), qf = document.getElementById("quiz-block-filter");
+    if (bf) bf.innerHTML += `<option value="${b.id}">Bloque ${b.id}: ${b.name} (${b.range})</option>`;
+    if (qf) qf.innerHTML += `<option value="${b.id}">Bloque ${b.id}: ${b.name}</option>`;
   });
-  document.getElementById("challenges-list").innerHTML = CHALLENGES.map(c => `<div class="challenge-card"><h3>${c.name}</h3><p>${c.desc}</p><button class="btn-primary" onclick="startChallenge(${c.id})">Iniciar (+${c.pts} PTS)</button></div>`).join("");
+  const chList = document.getElementById("challenges-list");
+  if (chList) chList.innerHTML = CHALLENGES.map(c => `<div class="challenge-card"><h3>${c.name}</h3><p>${c.desc}</p><button class="btn-primary" onclick="startChallenge(${c.id})">Iniciar (+${c.pts} PTS)</button></div>`).join("");
 
   [["card-level-filter", applyCardFilters], ["quiz-level-filter", () => { STATE.quizIndex = 0; renderQuiz(); }], ["challenge-level-filter", () => {}]].forEach(([id, fn]) => {
     const sel = document.getElementById(id); if (!sel) return;
@@ -473,53 +477,52 @@ window.addEventListener("DOMContentLoaded", () => {
     const tab = btn.dataset.tab;
     if (!STATE.unlocked && (tab === "retos" || tab === "lab")) return openPaywallModal("Retos y Cosmos Lab son herramientas completas. El Diccionario y los primeros 50 secretos son gratis:");
     document.querySelectorAll(".tab-btn, .tab-panel").forEach(el => el.classList.remove("active"));
-    btn.classList.add("active"); document.getElementById(`tab-${tab}`).classList.add("active");
+    btn.classList.add("active"); document.getElementById(`tab-${tab}`)?.classList.add("active");
   });
 
   const daily = SECRETS[new Date().getDate() % SECRETS.length];
-  document.getElementById("daily-secret-preview").textContent = `Secreto del Día (#${daily.id}): ${daily.title}`;
-  document.getElementById("btn-open-daily").onclick = () => { STATE.filteredSecrets = [...SECRETS]; STATE.currentIndex = daily.id - 1; renderCard(); };
-  document.getElementById("btn-prev").onclick = () => { STATE.currentIndex = (STATE.currentIndex - 1 + STATE.filteredSecrets.length) % STATE.filteredSecrets.length; renderCard(); };
-  document.getElementById("btn-next").onclick = () => { STATE.currentIndex = (STATE.currentIndex + 1) % STATE.filteredSecrets.length; renderCard(); };
-  document.getElementById("btn-fav").onclick = () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (!it) return; const i = STATE.favs.indexOf(it.id); i === -1 ? STATE.favs.push(it.id) : STATE.favs.splice(i, 1); saveState(); updateMasteryCounts(); renderCard(); };
-  document.getElementById("btn-mark-learned").onclick = () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (!it) return; if (!STATE.learned.includes(it.id)) { STATE.learned.push(it.id); recordResult(`s_${it.id}`, true, 1); } renderCard(); };
-  document.getElementById("btn-share").onclick = () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (it) { navigator.clipboard.writeText(`${it.title}: ${it.body}`).catch(() => {}); showBonusToast("Secreto copiado al portapapeles"); } };
-  document.getElementById("card-note-input").oninput = e => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (it) { STATE.notes[it.id] = e.target.value; localStorage.setItem("cosmos_notes", JSON.stringify(STATE.notes)); } };
-  document.getElementById("block-filter").onchange = applyCardFilters;
-  document.getElementById("card-mastery-filter").onchange = applyCardFilters;
-  document.getElementById("card-search").oninput = applyCardFilters;
-  document.getElementById("btn-order-card").onclick = () => { STATE.filteredSecrets.sort((a, b) => a.id - b.id); STATE.currentIndex = 0; renderCard(); };
-  document.getElementById("btn-random-card").onclick = () => { STATE.currentIndex = Math.floor(Math.random() * STATE.filteredSecrets.length); renderCard(); };
-  document.getElementById("quiz-block-filter").onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
-  document.getElementById("quiz-type-filter").onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
-  document.getElementById("quiz-mastery-filter").onchange = () => { STATE.quizIndex = 0; renderQuiz(); };
-  document.getElementById("btn-next-question").onclick = () => { STATE.quizIndex++; renderQuiz(); };
-  document.getElementById("dict-search").oninput = renderDictionary;
-  document.getElementById("btn-clear-dict").onclick = () => { document.getElementById("dict-search").value = ""; renderDictionary(); };
-  document.getElementById("btn-recharge-shields").onclick = () => { if (STATE.shields >= 3) return showBonusToast("Tus 3 escudos ya están completos"); document.querySelector('.tab-btn[data-tab="quiz"]').click(); showBonusToast("Acierta preguntas en el Quiz para recargar escudos"); };
+  const dPrev = document.getElementById("daily-secret-preview");
+  if (dPrev) dPrev.textContent = `Secreto del Día (#${daily.id}): ${daily.title}`;
+  on("btn-open-daily", "onclick", () => { STATE.filteredSecrets = [...SECRETS]; STATE.currentIndex = daily.id - 1; renderCard(); });
+  on("btn-prev", "onclick", () => { STATE.currentIndex = (STATE.currentIndex - 1 + STATE.filteredSecrets.length) % STATE.filteredSecrets.length; renderCard(); });
+  on("btn-next", "onclick", () => { STATE.currentIndex = (STATE.currentIndex + 1) % STATE.filteredSecrets.length; renderCard(); });
+  on("btn-fav", "onclick", () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (!it) return; const i = STATE.favs.indexOf(it.id); i === -1 ? STATE.favs.push(it.id) : STATE.favs.splice(i, 1); saveState(); updateMasteryCounts(); renderCard(); });
+  on("btn-mark-learned", "onclick", () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (!it) return; if (!STATE.learned.includes(it.id)) { STATE.learned.push(it.id); recordResult(`s_${it.id}`, true, 1); } renderCard(); });
+  on("btn-share", "onclick", () => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (it) { navigator.clipboard.writeText(`${it.title}: ${it.body}`).catch(() => {}); showBonusToast("Secreto copiado"); } });
+  on("card-note-input", "oninput", e => { const it = STATE.filteredSecrets[STATE.currentIndex]; if (it) { STATE.notes[it.id] = e.target.value; localStorage.setItem("cosmos_notes", JSON.stringify(STATE.notes)); } });
+  on("block-filter", "onchange", applyCardFilters); on("card-mastery-filter", "onchange", applyCardFilters); on("card-search", "oninput", applyCardFilters);
+  on("btn-order-card", "onclick", () => { STATE.filteredSecrets.sort((a, b) => a.id - b.id); STATE.currentIndex = 0; renderCard(); });
+  on("btn-random-card", "onclick", () => { STATE.currentIndex = Math.floor(Math.random() * STATE.filteredSecrets.length); renderCard(); });
+  on("quiz-block-filter", "onchange", () => { STATE.quizIndex = 0; renderQuiz(); });
+  on("quiz-type-filter", "onchange", () => { STATE.quizIndex = 0; renderQuiz(); });
+  on("quiz-mastery-filter", "onchange", () => { STATE.quizIndex = 0; renderQuiz(); });
+  on("btn-next-question", "onclick", () => { STATE.quizIndex++; renderQuiz(); });
+  on("dict-search", "oninput", renderDictionary);
+  on("btn-clear-dict", "onclick", () => { const ds = document.getElementById("dict-search"); if (ds) ds.value = ""; renderDictionary(); });
+  on("btn-recharge-shields", "onclick", () => { if (STATE.shields >= 3) return showBonusToast("Tus 3 escudos están completos"); document.querySelector('.tab-btn[data-tab="quiz"]')?.click(); });
 
   let fScale = Number(localStorage.getItem("cosmos_font_scale") || 100); document.documentElement.style.fontSize = fScale + "%";
-  document.getElementById("btn-font-inc").onclick = () => { fScale = Math.min(125, fScale + 5); document.documentElement.style.fontSize = fScale + "%"; localStorage.setItem("cosmos_font_scale", fScale); };
-  document.getElementById("btn-font-dec").onclick = () => { fScale = Math.max(85, fScale - 5); document.documentElement.style.fontSize = fScale + "%"; localStorage.setItem("cosmos_font_scale", fScale); };
+  on("btn-font-inc", "onclick", () => { fScale = Math.min(125, fScale + 5); document.documentElement.style.fontSize = fScale + "%"; localStorage.setItem("cosmos_font_scale", fScale); });
+  on("btn-font-dec", "onclick", () => { fScale = Math.max(85, fScale - 5); document.documentElement.style.fontSize = fScale + "%"; localStorage.setItem("cosmos_font_scale", fScale); });
   const sBtn = document.getElementById("btn-sound-toggle");
-  const drawSound = () => { sBtn.innerHTML = STATE.soundOn ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>` : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`; sBtn.style.color = STATE.soundOn ? "#34d399" : "#94a3b8"; };
-  drawSound(); sBtn.onclick = () => { STATE.soundOn = !STATE.soundOn; saveState(); drawSound(); };
-  document.getElementById("btn-night-vision").onclick = e => { const on = document.body.classList.toggle("night-vision"); e.target.textContent = on ? "Luz Roja: ON" : "Luz Roja: OFF"; };
-  document.getElementById("btn-force-update").onclick = async () => { if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } location.reload(); };
-  document.getElementById("btn-unlock-status").onclick = () => openPaywallModal();
-  document.getElementById("btn-close-paywall").onclick = () => document.getElementById("paywall-modal").classList.add("hidden");
-  document.getElementById("btn-pw-toggle-eye").onclick = () => { const i = document.getElementById("pw-key-input"); i.type = i.type === "password" ? "text" : "password"; };
-  document.getElementById("btn-pw-activate").onclick = () => { if (document.getElementById("pw-key-input").value.trim() === "tierra12345") { STATE.unlocked = true; localStorage.setItem("cosmos_full_unlocked", "true"); updateUnlockUI(); playTone("ok"); document.getElementById("paywall-modal").classList.add("hidden"); } else { document.getElementById("pw-key-msg").textContent = "Clave no válida."; playTone("err"); } };
-  document.getElementById("btn-pw-request-key").onclick = () => { const c = "edicioneschalkana" + "@" + "gmail.com"; location.href = "mailto:" + c + "?subject=" + encodeURIComponent("Solicitud clave - 1.000 Secretos del Cosmos"); };
-  document.getElementById("btn-toggle-bank").onclick = () => document.getElementById("pw-bank-details").classList.toggle("hidden");
-  document.getElementById("btn-open-manual").onclick = () => document.getElementById("manual-modal").classList.remove("hidden");
-  document.getElementById("btn-close-manual").onclick = () => document.getElementById("manual-modal").classList.add("hidden");
-  document.getElementById("btn-donate").onclick = () => document.getElementById("donate-modal").classList.remove("hidden");
-  document.getElementById("btn-close-donate").onclick = () => document.getElementById("donate-modal").classList.add("hidden");
-  document.getElementById("btn-open-admin").onclick = () => document.getElementById("admin-modal").classList.remove("hidden");
-  document.getElementById("btn-close-admin").onclick = () => document.getElementById("admin-modal").classList.add("hidden");
-  document.getElementById("btn-admin-login").onclick = () => { if (document.getElementById("admin-pass-input").value === "tierra12345") { document.getElementById("admin-login-box").classList.add("hidden"); document.getElementById("admin-panel-box").classList.remove("hidden"); } };
-  document.getElementById("btn-reset-progress").onclick = () => { if (confirm("¿Reiniciar todo tu progreso?")) { localStorage.clear(); location.reload(); } };
+  const drawSound = () => { if (!sBtn) return; sBtn.innerHTML = STATE.soundOn ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>` : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`; sBtn.style.color = STATE.soundOn ? "#34d399" : "#94a3b8"; };
+  drawSound(); on("btn-sound-toggle", "onclick", () => { STATE.soundOn = !STATE.soundOn; saveState(); drawSound(); });
+  on("btn-night-vision", "onclick", e => { const x = document.body.classList.toggle("night-vision"); e.target.textContent = x ? "Luz Roja: ON" : "Luz Roja: OFF"; });
+  on("btn-force-update", "onclick", async () => { if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } location.reload(); });
+  on("btn-unlock-status", "onclick", () => openPaywallModal());
+  on("btn-close-paywall", "onclick", () => document.getElementById("paywall-modal")?.classList.add("hidden"));
+  on("btn-pw-toggle-eye", "onclick", () => { const i = document.getElementById("pw-key-input"); if (i) i.type = i.type === "password" ? "text" : "password"; });
+  on("btn-pw-activate", "onclick", () => { if (document.getElementById("pw-key-input")?.value.trim() === "tierra12345") { STATE.unlocked = true; localStorage.setItem("cosmos_full_unlocked", "true"); updateUnlockUI(); playTone("ok"); document.getElementById("paywall-modal")?.classList.add("hidden"); } else { const m = document.getElementById("pw-key-msg"); if (m) m.textContent = "Clave no válida."; playTone("err"); } });
+  on("btn-pw-request-key", "onclick", () => { const c = "edicioneschalkana" + "@" + "gmail.com"; location.href = "mailto:" + c + "?subject=" + encodeURIComponent("Solicitud clave - 1.000 Secretos del Cosmos"); });
+  on("btn-toggle-bank", "onclick", () => document.getElementById("pw-bank-details")?.classList.toggle("hidden"));
+  on("btn-open-manual", "onclick", () => document.getElementById("manual-modal")?.classList.remove("hidden"));
+  on("btn-close-manual", "onclick", () => document.getElementById("manual-modal")?.classList.add("hidden"));
+  on("btn-donate", "onclick", () => document.getElementById("donate-modal")?.classList.remove("hidden"));
+  on("btn-close-donate", "onclick", () => document.getElementById("donate-modal")?.classList.add("hidden"));
+  on("btn-open-admin", "onclick", () => document.getElementById("admin-modal")?.classList.remove("hidden"));
+  on("btn-close-admin", "onclick", () => document.getElementById("admin-modal")?.classList.add("hidden"));
+  on("btn-admin-login", "onclick", () => { if (document.getElementById("admin-pass-input")?.value === "tierra12345") { document.getElementById("admin-login-box")?.classList.add("hidden"); document.getElementById("admin-panel-box")?.classList.remove("hidden"); } });
+  on("btn-reset-progress", "onclick", () => { if (confirm("¿Reiniciar todo tu progreso?")) { localStorage.clear(); location.reload(); } });
 
   applyCardFilters(); renderDictionary(); hydrateQuizPool();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});

@@ -791,3 +791,5 @@ select option { background-color: #0f172a; color: #f1f5f9; }
   font-weight: 700;
 }
 .dict-learn-btn.learned { background: #10b981; color: #04130d; border-color: #10b981; }
+
+.dict-item.collapsed .dict-learn-btn { display: none; }

@@ -1939,3 +1939,51 @@ if (typeof renderDictionaryWithPills === "function") {
     };
   });
 })();
+
+// Píldoras táctiles de Nivel en Tarjetas y Retos + botón limpiar (✕) en buscador de Tarjetas
+(function upgradeCardsAndRetosPills() {
+  const levels = [
+    { val: "all", label: "Todos los niveles" },
+    { val: "easy", label: "Nivel: Fácil" },
+    { val: "hard", label: "Nivel: Difícil" },
+    { val: "very-hard", label: "Nivel: Muy difícil" }
+  ];
+
+  function attachPills(selectId, onSelect) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    const bar = document.createElement("div");
+    bar.className = "level-pills-bar";
+    bar.innerHTML = levels.map(l => `<button type="button" class="lvl-pill ${sel.value === l.val ? "active" : ""}" data-lvl="${l.val}">${l.label}</button>`).join("");
+    sel.parentElement.parentElement.insertBefore(bar, sel.parentElement);
+    sel.style.display = "none";
+    bar.querySelectorAll(".lvl-pill").forEach(btn => {
+      btn.onclick = () => {
+        sel.value = btn.dataset.lvl;
+        bar.querySelectorAll(".lvl-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        onSelect();
+      };
+    });
+  }
+
+  attachPills("card-level-filter", () => applyCardFilters());
+  attachPills("challenge-level-filter", () => {});
+
+  // Botón limpiar (✕) en el buscador de Tarjetas
+  const cardSearch = document.getElementById("card-search");
+  if (cardSearch && !document.getElementById("btn-clear-card-search")) {
+    const wrap = document.createElement("div");
+    wrap.className = "search-clear-wrap";
+    wrap.style.flex = "1";
+    cardSearch.parentNode.insertBefore(wrap, cardSearch);
+    wrap.appendChild(cardSearch);
+    const btnX = document.createElement("button");
+    btnX.type = "button";
+    btnX.id = "btn-clear-card-search";
+    btnX.className = "btn-clear-x";
+    btnX.textContent = "✕";
+    btnX.onclick = () => { cardSearch.value = ""; applyCardFilters(); };
+    wrap.appendChild(btnX);
+  }
+})();

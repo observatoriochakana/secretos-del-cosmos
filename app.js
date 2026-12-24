@@ -405,8 +405,8 @@ function renderMedals() {
 /* === 6. COSMOS LAB, PÍLDORAS DE NIVEL, PAYWALL Y ARRANQUE === */
 function openPaywallModal(sub) {
   if (sub && !STATE.unlocked) document.getElementById("pw-main-sub").textContent = sub;
-  document.getElementById("link-mp-chile").href = "https://mpago.la";
-  document.getElementById("link-mp-intl").href = "https://mpago.la";
+  document.getElementById("link-mp-chile").href = "https://mpago.la/2KZsfpn";
+  document.getElementById("link-mp-intl").href = "https://mpago.la/2KZsfpn";
   document.getElementById("pw-bank-text").textContent = "Banco: BancoEstado\nTipo de cuenta: CuentaRUT / Vista\nNombre: Ediciones Chakana\nCorreo comprobante: edicioneschalkana@gmail.com\nMonto: $10.000 CLP (Pago único)";
   document.getElementById("paywall-modal").classList.remove("hidden");
 }

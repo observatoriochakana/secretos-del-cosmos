@@ -111,7 +111,7 @@
           <button id="btn-fav" class="btn-outline">Favorito</button>
           <button id="btn-mark-learned" class="btn-primary">Aprendido (+1 PT)</button>
           <button id="btn-share" class="btn-outline">Copiar</button>
-          <button id="btn-postcard" class="btn-outline">Postal</button>
+          <button id="btn-postcard" type="button" class="btn-outline" onclick="generarPostal()">Postal</button>
           <button id="btn-next" class="btn-outline">Siguiente</button>
         </div>
 
@@ -446,5 +446,69 @@
   <script src="quizzes-libros.js" defer></script>
 
   <script src="app.js"></script>
+
+    <script>
+    window.generarPostal = function() {
+      const num = document.getElementById("card-number")?.textContent || "SECRETO DEL COSMOS";
+      const title = document.getElementById("card-title")?.textContent || "";
+      const body = document.getElementById("card-body")?.textContent || "";
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080; canvas.height = 1080;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, "#070b14"); grad.addColorStop(0.5, "#111b36"); grad.addColorStop(1, "#0b132b");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1080);
+
+      for (let i = 0; i < 120; i++) {
+        ctx.fillStyle = `rgba(255,255,255,${(i % 5 + 2) * 0.12})`;
+        ctx.beginPath(); ctx.arc((i * 197) % 1080, (i * 313) % 1080, (i % 2) + 1, 0, Math.PI * 2); ctx.fill();
+      }
+
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4; ctx.strokeRect(54, 54, 972, 972);
+      ctx.fillStyle = "#38bdf8"; ctx.font = "bold 28px system-ui, sans-serif";
+      ctx.fillText(num.toUpperCase(), 95, 135);
+
+      const wrapText = (txt, x, y, maxW, lineH) => {
+        const words = txt.split(" "); let line = "", curY = y;
+        words.forEach(w => {
+          const test = line + w + " ";
+          if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line.trim(), x, curY); line = w + " "; curY += lineH; }
+          else line = test;
+        });
+        ctx.fillText(line.trim(), x, curY);
+        return curY + lineH;
+      };
+
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 46px system-ui, sans-serif";
+      const nextY = wrapText(title, 95, 220, 890, 58) + 25;
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "33px system-ui, sans-serif";
+      wrapText(body, 95, nextY, 890, 48);
+
+      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 25px system-ui, sans-serif";
+      ctx.fillText("1.000 SECRETOS DEL COSMOS · EDICIONES CHAKANA · VALLE DE ELQUI", 95, 975);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      let modal = document.getElementById("postal-preview-modal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "postal-preview-modal";
+        modal.className = "modal-backdrop";
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove("hidden");
+      modal.innerHTML = `
+        <div class="modal-card" style="max-width:440px; text-align:center;">
+          <h3 style="color:#7dd3fc; margin-bottom:0.6rem;">Postal Lista para Compartir</h3>
+          <img src="${dataUrl}" alt="Postal" style="width:100%; border-radius:10px; border:1px solid #38bdf8; margin-bottom:0.75rem;" />
+          <div style="display:flex; gap:0.5rem; justify-content:center;">
+            <a href="${dataUrl}" download="secreto-cosmos.png" class="btn-primary" style="text-decoration:none; padding:0.6rem 1rem; border-radius:8px;">Descargar PNG</a>
+            <button type="button" class="btn-secondary" onclick="document.getElementById('postal-preview-modal').classList.add('hidden')">Cerrar</button>
+          </div>
+        </div>`;
+    };
+  </script>
+
 </body>
 </html>

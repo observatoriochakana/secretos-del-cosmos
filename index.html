@@ -673,13 +673,12 @@
       dibujarCielo();
     })();
 
-    (function iniciarSimuladorOrbitas() {
+     (function iniciarSimuladorOrbitas() {
       const cvs = document.getElementById("orbits-canvas");
       if (!cvs) return;
       const ctx = cvs.getContext("2d");
-      // Días reales desde J2000.0 para iniciar exactamente en la alineación planetaria de HOY
-      const hoyJD = Date.now() / 86400000 + 2440587.5 - 2451545.0;
-      let days = hoyJD, running = false, speed = 1;
+      const getHoyJD = () => Date.now() / 86400000 + 2440587.5 - 2451545.0;
+      let days = getHoyJD(), running = false, speed = 1;
 
       const planets = [
         { name: "Mercurio", r: 24, period: 87.97, lon0: 252.25, size: 2.5, color: "#94a3b8" },
@@ -691,37 +690,33 @@
       ];
 
       const btnToggle = document.getElementById("btn-orbit-toggle");
-      btnToggle.textContent = "Iniciar";
-      btnToggle.onclick = () => { running = !running; btnToggle.textContent = running ? "Pausar" : "Iniciar"; };
-
       const btnSpeed = document.getElementById("btn-orbit-speed");
-      btnSpeed.onclick = () => {
-              document.getElementById("btn-orbit-now").onclick = () => {
-        days = Date.now() / 86400000 + 2440587.5 - 2451545.0;
-        running = false;
-        btnToggle.textContent = "Iniciar";
-        document.getElementById("orbit-days-label").textContent = "Posición Actual";
+      const btnNow = document.getElementById("btn-orbit-now");
+      const lbl = document.getElementById("orbit-days-label");
+
+      if (btnToggle) btnToggle.onclick = () => {
+        running = !running;
+        btnToggle.textContent = running ? "Pausar" : "Iniciar";
       };
 
-        if (Math.abs(days - hoyJD) > 1 && !running) {
-          days = hoyJD;
-          btnSpeed.textContent = "Velocidad: 1x";
-          return;
-        }
+      if (btnSpeed) btnSpeed.onclick = () => {
         speed = speed === 1 ? 5 : speed === 5 ? 20 : 1;
         btnSpeed.textContent = `Velocidad: ${speed}x`;
       };
 
+      if (btnNow) btnNow.onclick = () => {
+        days = getHoyJD();
+        running = false;
+        if (btnToggle) btnToggle.textContent = "Iniciar";
+        if (lbl) lbl.textContent = "Posición Actual";
+      };
+
       function loop() {
-        const lbl = document.getElementById("orbit-days-label");
         if (running) {
           days += 0.4 * speed;
-          const diff = Math.round(days - hoyJD);
-          if (lbl) lbl.textContent = diff === 0 ? "Hoy" : `+${diff} días`;
-        } else if (lbl && Math.abs(days - hoyJD) < 1) {
-          lbl.textContent = "Posición Actual";
+          const diff = Math.round(days - getHoyJD());
+          if (lbl) lbl.textContent = diff === 0 ? "Posición Actual" : `+${diff} días`;
         }
-
         const cx = 140, cy = 140;
         ctx.clearRect(0, 0, 280, 280);
         ctx.fillStyle = "#facc15"; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();

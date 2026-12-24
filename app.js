@@ -93,8 +93,8 @@ function updateVuMeter(delta = 0) {
   const rIdx = STATE.vuScore >= 850 ? 4 : STATE.vuScore >= 650 ? 3 : STATE.vuScore >= 400 ? 2 : STATE.vuScore >= 150 ? 1 : 0;
   document.getElementById("vu-rank-title").textContent = ranks[rIdx];
   document.getElementById("vu-score-label").textContent = `${STATE.vuScore} / 1000 PTS`;
-  document.getElementById("xp-display").textContent = `${STATE.vuScore} PTS`;
-  document.getElementById("learned-display").textContent = `${STATE.learned.length}/1000`;
+  const xpEl = document.getElementById("xp-display"); if (xpEl) xpEl.textContent = `${STATE.vuScore} PTS`;
+  const lrEl = document.getElementById("learned-display"); if (lrEl) lrEl.textContent = `${STATE.learned.length}/1000`;
 
   const mod = STATE.vuScore % 50, stars = Math.floor(STATE.vuScore / 50);
   document.getElementById("sub-goal-label").textContent = `SIGUIENTE ESTRELLA (${stars} ⭐ GANADAS)`;

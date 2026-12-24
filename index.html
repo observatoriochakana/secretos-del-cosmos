@@ -242,7 +242,15 @@
             <option value="0">1. Ubicar la Cruz del Sur y Alfa Centauri</option>
             <option value="1">2. Observar el Centro Galáctico y Nubes de Magallanes</option>
             <option value="2">3. Primeros pasos con Binoculares 10x50</option>
+            <option value="3">4. Identificar Orión invertido y la Gran Nebulosa M42</option>
+            <option value="4">5. Reconocer el Saco de Carbón (Nebulosa Oscura)</option>
+            <option value="5">6. Observar el Cúmulo Globular Omega Centauri</option>
+            <option value="6">7. Diferenciar Planetas de Estrellas a simple vista</option>
+            <option value="7">8. Observar los cráteres lunares en el Terminador</option>
+            <option value="8">9. Preparar la vista para cielos oscuros (Adaptación)</option>
+            <option value="9">10. Seguir las Lunas Galileanas de Júpiter noche a noche</option>
           </select>
+
           <p id="sky-guide-body" style="font-size:0.84rem; color:#e2e8f0; line-height:1.45;"></p>
         </div>
       </div>
@@ -531,8 +539,16 @@
       const guias = [
         "Busca las cuatro estrellas brillantes en forma de rombo sobre la Vía Láctea austral. Prolongando su eje mayor 4,5 veces hacia abajo encontrarás el Polo Sur Celeste; a su izquierda brillan Alfa y Beta Centauri.",
         "En noches sin Luna, mira hacia Escorpio y Sagitario para ver el bulbo central de la Vía Láctea. Hacia el sur verás dos manchas nubosas separadas: son las Nubes de Magallanes, galaxias satélite a 160.000 años luz.",
-        "Apunta tus binoculares 10x50 hacia el Joyero (NGC 4755) junto a la Cruz del Sur, la Nebulosa de Carina o las cuatro lunas galileanas de Júpiter alineadas como pequeños puntos luminosos."
+        "Apunta tus binoculares 10x50 hacia el Joyero (NGC 4755) junto a la Cruz del Sur, la Nebulosa de Carina o las cuatro lunas galileanas de Júpiter alineadas como pequeños puntos luminosos.",
+        "Desde el Hemisferio Sur, Orión se ve 'cabeza abajo': Rigel brilla arriba y Betelgeuse abajo. En la espada (sobre las Tres Marías) verás a simple vista una manchita difusa: es la Nebulosa de Orión (M42), una guardería de estrellas.",
+        "Justo al lado de la estrella más brillante de la Cruz del Sur (Acrux) notarás una zona sorprendentemente negra sin estrellas: es el Saco de Carbón, una densa nube de polvo interestelar que bloquea la luz detrás de ella.",
+        "En la constelación del Centauro se distingue a simple vista una 'estrella' borrosa: es Omega Centauri, el cúmulo globular más grande de nuestra galaxia, con cerca de 10 millones de estrellas antiguas.",
+        "Las estrellas titilan debido a la turbulencia de nuestra atmósfera porque son puntos de luz lejanos; en cambio, los planetas como Venus, Júpiter, Saturno y Marte brillan con una luz fija y constante.",
+        "No mires la Luna solo cuando está llena: los mejores detalles de cráteres, montañas y sombras alargadas aparecen en Cuarto Creciente o Menguante a lo largo del 'terminador' (la línea entre el día y la noche lunar).",
+        "Apaga pantallas blancas y usa solo luz roja tenue durante al menos 20 minutos; así tus pupilas se dilatarán al máximo y permitirán distinguir la estructura filamentosa de la Vía Láctea.",
+        "Con unos simples binoculares apoyados sobre un muro o trípode, observa Júpiter dos noches seguidas: verás cómo Ío, Europa, Ganímedes y Calisto cambian de posición alrededor del planeta gigante."
       ];
+
       const gs = document.getElementById("sky-guide-select");
       if (gs) {
         const up = () => { document.getElementById("sky-guide-body").textContent = guias[Number(gs.value)]; };

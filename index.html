@@ -272,6 +272,21 @@
         </div>
       </div>
 
+            <div class="dict-grid" style="margin-bottom:0.8rem;">
+        <div class="card-box" style="border-top:4px solid #fb923c; background:linear-gradient(145deg, rgba(251,146,60,0.16), rgba(15,23,42,0.92)); text-align:center;">
+          <div class="card-meta"><span>Lunas Galileanas de Júpiter</span><span id="jupiter-time-lbl" class="badge easy">Ahora</span></div>
+          <canvas id="jupiter-moons-canvas" width="280" height="150" style="max-width:100%; border-radius:10px; border:1px solid rgba(251,146,60,0.35); background:#040812; margin:0.3rem auto; display:block;"></canvas>
+          <input type="range" id="jupiter-hour-offset" min="-48" max="48" value="0" style="width:100%; accent-color:#fb923c; margin-top:0.3rem;" />
+          <p style="font-size:0.76rem; color:var(--muted);">Desliza ±48 hrs para ver tránsitos de Ío, Europa, Ganímedes y Calisto</p>
+        </div>
+        <div class="card-box" style="border-top:4px solid #eab308; background:linear-gradient(145deg, rgba(234,179,8,0.16), rgba(15,23,42,0.92)); text-align:center;">
+          <div class="card-meta"><span>Lunas Principales de Saturno</span><span id="saturn-time-lbl" class="badge hard">Ahora</span></div>
+          <canvas id="saturn-moons-canvas" width="280" height="150" style="max-width:100%; border-radius:10px; border:1px solid rgba(234,179,8,0.35); background:#040812; margin:0.3rem auto; display:block;"></canvas>
+          <input type="range" id="saturn-hour-offset" min="-72" max="72" value="0" style="width:100%; accent-color:#eab308; margin-top:0.3rem;" />
+          <p style="font-size:0.76rem; color:var(--muted);">Desliza ±72 hrs para ubicar Titán, Rea, Tetis, Dione y Encélado</p>
+        </div>
+      </div>
+
       <div class="card-box">
         <div class="card-meta"><span>Escala Comparativa del Universo</span><span id="scale-name" style="color:var(--accent);">Tierra</span></div>
         <input type="range" id="universe-scale-slider" min="0" max="24" value="8" style="width:100%; margin:0.5rem 0;" />
@@ -682,7 +697,76 @@
       }
       loop();
     })();
+
+        (function iniciarSimuladoresLunas() {
+      const jCvs = document.getElementById("jupiter-moons-canvas"), jSl = document.getElementById("jupiter-hour-offset");
+      const sCvs = document.getElementById("saturn-moons-canvas"), sSl = document.getElementById("saturn-hour-offset");
+      if (!jCvs || !sCvs) return;
+
+      // Días Julianos desde J2000.0 para posiciones reales
+      const getJD = (offsetHrs) => (Date.now() + offsetHrs * 3600000) / 86400000 + 2440587.5 - 2451545.0;
+
+      // 1. Júpiter y sus 4 lunas galileanas (períodos sinódicos reales en días)
+      const jMoons = [
+        { name: "Ío", r: 34, p: 1.769138, ph: 1.2, col: "#fde047" },
+        { name: "Europa", r: 52, p: 3.551181, ph: 2.8, col: "#e2e8f0" },
+        { name: "Ganímedes", r: 82, p: 7.154553, ph: 0.5, col: "#38bdf8" },
+        { name: "Calisto", r: 122, p: 16.689018, ph: 4.1, col: "#f472b6" }
+      ];
+
+      function drawJupiter() {
+        const off = Number(jSl.value);
+        document.getElementById("jupiter-time-lbl").textContent = off === 0 ? "Ahora" : `${off > 0 ? "+" : ""}${off} hrs`;
+        const ctx = jCvs.getContext("2d"), jd = getJD(off);
+        ctx.clearRect(0, 0, 280, 150);
+        // Plano orbital y Júpiter
+        ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.beginPath(); ctx.moveTo(10, 75); ctx.lineTo(270, 75); ctx.stroke();
+        ctx.fillStyle = "#fb923c"; ctx.beginPath(); ctx.arc(140, 75, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fdba74"; ctx.fillRect(128, 71, 24, 3); ctx.fillRect(129, 77, 22, 2);
+
+        jMoons.forEach((m, idx) => {
+          const ang = (jd / m.p) * Math.PI * 2 + m.ph;
+          const x = 140 + m.r * Math.sin(ang);
+          const behind = Math.cos(ang) < 0 && Math.abs(x - 140) < 13;
+          if (!behind) {
+            ctx.fillStyle = m.col; ctx.beginPath(); ctx.arc(x, 75, 3.2, 0, Math.PI * 2); ctx.fill();
+            ctx.font = "9px system-ui"; ctx.fillText(m.name, x - 12, idx % 2 === 0 ? 56 : 102);
+          }
+        });
+      }
+      jSl.oninput = drawJupiter; drawJupiter();
+
+      // 2. Saturno y sus 5 lunas principales
+      const sMoons = [
+        { name: "Encélado", r: 34, p: 1.370218, ph: 0.9, col: "#ffffff" },
+        { name: "Tetis", r: 46, p: 1.887802, ph: 3.1, col: "#cbd5e1" },
+        { name: "Dione", r: 58, p: 2.736915, ph: 5.0, col: "#7dd3fc" },
+        { name: "Rea", r: 78, p: 4.518212, ph: 1.8, col: "#fbbf24" },
+        { name: "Titán", r: 120, p: 15.94542, ph: 2.4, col: "#fb923c" }
+      ];
+
+      function drawSaturn() {
+        const off = Number(sSl.value);
+        document.getElementById("saturn-time-lbl").textContent = off === 0 ? "Ahora" : `${off > 0 ? "+" : ""}${off} hrs`;
+        const ctx = sCvs.getContext("2d"), jd = getJD(off);
+        ctx.clearRect(0, 0, 280, 150);
+        // Anillos y Saturno
+        ctx.strokeStyle = "rgba(253,224,71,0.65)"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(140, 75, 25, 6, -0.22, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#eab308"; ctx.beginPath(); ctx.arc(140, 75, 10, 0, Math.PI * 2); ctx.fill();
+
+        sMoons.forEach((m, idx) => {
+          const ang = (jd / m.p) * Math.PI * 2 + m.ph;
+          const x = 140 + m.r * Math.sin(ang);
+          const y = 75 + (m.r * 0.18) * Math.cos(ang);
+          ctx.fillStyle = m.col; ctx.beginPath(); ctx.arc(x, y, m.name === "Titán" ? 3.8 : 2.8, 0, Math.PI * 2); ctx.fill();
+          ctx.font = "9px system-ui"; ctx.fillText(m.name, x - 12, idx % 2 === 0 ? y - 10 : y + 16);
+        });
+      }
+      sSl.oninput = drawSaturn; drawSaturn();
+    })();
+
   </script>
-  
+
 </body>
 </html>
